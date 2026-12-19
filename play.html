@@ -1195,7 +1195,10 @@ const sounds={"一个也没有，用零表示。":"voice00-0-18000.mp3","一个�
 const speaker=new Audio()
 let context,master,delay,muted=!!saved.muted,autoRead=saved.autoRead!==false,voiceIndex=0
 const icon=(off=false)=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h4l6-5v18l-6-5H2Z"/><path d="'+(off?'M16 9l6 6m-6 0 6-6':'M15 8q4 4 0 8M18 5q7 7 0 14')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+let spokenClip,voiceTurn=0
 function silence(){
+ voiceTurn++
+ if(spokenClip){spokenClip.onended=null;spokenClip.stop();spokenClip=null}
  clearTimeout(delay)
  $('.reading')?.classList.remove('reading')
  speaker.onended=stopReading
@@ -1207,9 +1210,23 @@ function stopReading(){$('#listen')?.classList.remove('talking');$('.reading')?.
 function speak(s,wait=0,reading=false){
  silence()
  if(muted||!sounds[s])return
- function say(){
-  speaker.src=sounds[s]
+ const turn=voiceTurn
+ async function say(){
   if(reading)$('#listen')?.classList.add('talking')
+  if(window.AudioContext)try{
+   prepareAudio()
+   const res=await fetch(sounds[s])
+   const data=await context.decodeAudioData(await res.arrayBuffer())
+   if(turn!==voiceTurn)return
+   const src=context.createBufferSource()
+   src.buffer=data
+   src.connect(context.destination)
+   src.onended=()=>{if(turn===voiceTurn){spokenClip=null;speaker.onended?.()}}
+   src.start()
+   spokenClip=src
+   return
+  }catch{if(turn!==voiceTurn)return}
+  speaker.src=sounds[s]
   speaker.play().catch(()=>{if(speaker.paused)stopReading()})
  }
  if(wait)delay=setTimeout(say,wait)
@@ -1237,7 +1254,7 @@ function toggleRead(el){
  else silence()
 }
 function showHint(){ $('#explain').textContent=current.hint;speak(clean(current.hint)) }
-function tune(kind){
+function prepareAudio(){
  if(muted||!window.AudioContext)return
  if(!context){
   context=new AudioContext()
@@ -1249,6 +1266,10 @@ function tune(kind){
   master.input=filter
  }
  if(context.state==='suspended')context.resume()
+}
+function tune(kind){
+ if(muted||!window.AudioContext)return
+ prepareAudio()
  const notes={foot:[234],tap:[523],spark:[784,1047],right:[523,659,784,1047],win:[523,659,784,1047,988,1175,1319,1568],soft:[493,440]}[kind]
  const base=context.currentTime
  notes.forEach((hz,i)=>{

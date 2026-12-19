@@ -1,4 +1,4 @@
-const name='xiaohu-g1-e5e5da351e'
+const name='xiaohu-g1-f8bb8c7235'
 self.addEventListener('install', ev=>ev.waitUntil(self.skipWaiting()))
 self.addEventListener('activate', ev=>ev.waitUntil(self.clients.claim()))
 async function clip(req,pack,start,size){
