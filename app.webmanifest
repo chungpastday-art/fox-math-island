@@ -1,0 +1,1 @@
+{"name": "小狐数学岛", "short_name": "小狐数学岛", "lang": "zh-CN", "id": "./", "scope": "./", "start_url": "./", "display": "standalone", "theme_color": "#e5f9fc", "background_color": "#e5f9fc", "icons": [{"src": "./fox192.png", "type": "image/png", "sizes": "192x192"}, {"src": "./fox512.png", "type": "image/png", "sizes": "512x512"}]}

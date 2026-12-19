@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="./fox180.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小狐数学岛"><title>小狐数学岛 · 人教版一年级</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f9fe;color:#183b57;font:17px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;background:white;border:0;border-radius:16px;cursor:pointer;font-weight:700;touch-action:manipulation;transition:transform .14s,background .15s}button:active{transform:translateY(2px)}button:focus-visible,a:focus-visible{outline:3px solid #ef8229;outline-offset:3px}button:disabled{cursor:default}h1,h2,p{margin:0}h1,h2,strong,b{font-weight:800}h2{font-size:23px}.row,.between,.center,.nav,.tabs,.action,.answers,.tools,.logo,.smallbtn,.pick,.marks{display:flex;align-items:center;gap:12px}.center,.tools,.answers,.marks{justify-content:center;flex-wrap:wrap}.between,.nav{justify-content:space-between}.nav,main,footer{max-width:1130px;margin:auto;padding:0 28px}.nav{min-height:84px}.bar{background:#fff;border-bottom:1px solid #e0ecf5}.logo{font-size:23px;color:#123c52;gap:6px;padding:0;letter-spacing:1px}.logo .art{width:56px}.tabs{padding:5px;background:#eef4f9;border-radius:30px;gap:3px}.tabs button{background:transparent;padding:8px 21px;border-radius:26px;font-size:16px;color:#496778}.tabs .active{background:#167469;color:#fff;box-shadow:0 2px 4px #0b735322}.smallbtn{font-size:15px;padding:9px 14px;border:1px solid #dde9ee;gap:7px;justify-content:center;min-height:44px}.stars{color:#94510d;background:#fff7d9;border-color:#ffe7a8;font-size:18px}.star{color:#fcaf12;font-size:22px;line-height:1;text-shadow:0 1px #ce7906}.art{display:inline-block;aspect-ratio:1;width:86px;flex-shrink:0;background:var(--badge-sheet) 0 0/400% 400% no-repeat;mix-blend-mode:multiply;vertical-align:middle}
+main{padding-top:24px;padding-bottom:24px}.hero{background:linear-gradient(90deg,#e3f8ff99,transparent 62%),var(--hero) center/100% 100% no-repeat;border-radius:30px;aspect-ratio:3;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden}.hero h1{font-size:clamp(27px,3.35vw,44px);line-height:1.26;margin:10px 0 22px;letter-spacing:.5px;color:#103955}.hero .copy{max-width:55%}.tag{font-size:15px;color:#184d6e;font-weight:bold}.action{background:#096d60;color:white;padding:13px 25px;justify-content:center;min-height:50px;box-shadow:0 4px 0 #064d45;font-size:18px;border-radius:17px}.action.gold{background:#ffca43;color:#4c340b;box-shadow:0 4px #db8617}.arrow{font-size:25px;line-height:1}.head{margin:25px 0 16px}.link{color:#187469;font-size:15px;background:none;padding:8px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.unit{background:white;padding:14px 14px 19px;text-align:left;position:relative;border:1px solid #deebf3;box-shadow:0 3px 0 #dee9f0;border-radius:22px;overflow:hidden}.unit .art{width:84px}.unit h2{font-size:18px;letter-spacing:-.4px;margin:6px 0 12px}.unit .row{gap:6px}.muted,small{color:#557184;font-size:14px}.unit .between{gap:2px}.pill{padding:5px 10px;border-radius:10px;background:var(--wash,#e4f5f1);color:var(--tone,#087569);font-weight:700;font-size:13px}.meter{background:#eaf0f6;flex:1;height:8px;border-radius:10px;overflow:hidden}.meter i{height:100%;display:block;background:#28aa87;border-radius:10px}.unit .arrow{position:absolute;right:15px;top:15px;color:#7e9bae}.unit:hover,.pick:hover,.option:hover:not(:disabled){border-color:#63bfae;transform:translateY(-2px)}footer{text-align:center;color:#577182;font-size:13px;padding-bottom:26px}.panel{max-width:930px;margin:auto}.module{background:white;border:1px solid #dce9f2;border-radius:26px;box-shadow:0 4px 0 #dce8f0;padding:24px;margin:16px 0}.pick{width:100%;text-align:left;min-height:65px;border:1px solid #e0eaf2;padding:10px 15px;margin-top:11px;font-size:18px;gap:14px}.pick b{background:#e6f6f3;color:#087467;padding:6px;border-radius:13px;min-width:40px;text-align:center}.pick small{margin-left:auto;white-space:nowrap}.pick .arrow{color:#7595a3}.book h2{margin:25px 0 9px}.book button{font-size:15px;border:1px solid #d9e5ee;padding:9px 13px;margin:3px}.book .earned{background:#e6f8eb;color:#147558}.book a{color:#0d7063}.subbar{gap:10px;flex-wrap:wrap}.subbar h2{font-size:18px;flex:1}.marks{gap:7px}.marks i{display:block;width:22px;height:9px;border-radius:8px;background:#dce7ec}.marks .pass{background:#28a87d}.marks .now{background:#f8aa23}
+.play{text-align:center}.play h1{font-size:clamp(22px,2.3vw,30px);margin:13px auto 17px;max-width:765px;line-height:1.5}.play .row{justify-content:center}.board{border-radius:22px;min-height:173px;background:#f3f8fb;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:17px 10px;gap:12px;position:relative}.math{font:800 clamp(28px,4vw,48px)/1.34 "Trebuchet MS","Microsoft YaHei",sans-serif;letter-spacing:1px}.answers{margin:20px auto 5px}.option,.tile,.key{border:2px solid #d9e6ee;box-shadow:0 3px 0 #d9e6ee;padding:10px 21px;font-size:23px;min-width:95px;min-height:56px}.option.good,.good,.tile.good,.key.good{background:#d5f7e5;color:#085f4d;border-color:#60c49d;box-shadow:0 3px #60c49d}.option.bad,.bad{background:#fff0e4;border-color:#ffb584;color:#9a4124}.feedback{font-size:17px;line-height:1.6;margin:18px 0 0;color:#8a4919;min-height:30px;font-weight:600}.success{color:#086655}.tools{margin-top:12px;gap:9px}.tools button,.soft{padding:9px 15px;background:#e8f1f7;color:#285679;min-height:44px;font-size:16px}.tools .action{background:#087668;color:white;padding:11px 27px}.items{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;max-width:100%;gap:4px}.items .art{width:clamp(38px,5.4vw,62px)}.tile{min-width:0;padding:4px;box-shadow:none;font-size:18px}.tapped{background:#ddf7ec;outline:2px solid #69bda6}.frames{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;max-width:100%}.tray{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px;background:#ebc08a;border:3px solid #c38c58;border-radius:20px}.slot,.berry{width:clamp(36px,5.3vw,54px);height:clamp(36px,5.3vw,54px);background:#fff7de;border-radius:12px;display:grid;place-items:center;padding:2px}.berry{background:none;touch-action:none}.dot{width:90%;height:90%;background:radial-gradient(circle at 33% 25%,#fff8 0 9%,transparent 10%),linear-gradient(150deg,#ffc552,#ff8729);border-radius:50%;box-shadow:inset 0 -4px #b9591833,0 2px 2px #93631e33;display:inline-block}.blue{background:radial-gradient(circle at 33% 25%,#fff8 0 9%,transparent 10%),linear-gradient(150deg,#3fded6,#048679)}.gone{opacity:.23;position:relative}.gone:before{content:"";width:100%;height:3px;background:#7c3030;position:absolute;top:50%;left:0;transform:rotate(-43deg)}.pool{display:grid;grid-template-columns:repeat(5,auto);gap:3px;min-height:35px}.slot.new{animation:bounce .35s}.note{font-size:17px;font-weight:700;color:#32637a}.counted{font-size:24px;font-weight:800;letter-spacing:1px}.colmath{font:700 36px/1.3 monospace;text-align:right;white-space:pre;letter-spacing:9px}.colmath div:last-child{border-top:3px solid #24455c;color:#087668}.key{min-width:44px;min-height:45px;padding:3px 10px;font-size:21px}.beads{display:flex;gap:18px}.pole{border-radius:14px;border:2px solid #c3d8e7;background:white;padding:8px;min-width:76px}.rod{height:105px;display:flex;flex-direction:column-reverse;align-items:center;background:linear-gradient(90deg,transparent 46%,#caa16e 46% 54%,transparent 54%)}.bead{background:#13a396;width:39px;height:10px;border-radius:8px;border:1px solid white}.ten .bead{background:#f18b47}.diagram{display:block;max-width:100%;height:auto;touch-action:none}.answers .art{width:62px}.help{margin-top:10px;padding:14px 18px;background:#fff7dc;color:#70420f;border-radius:14px}.help:empty{display:none}.table100{display:grid;grid-template-columns:repeat(10,1fr);width:min(100%,385px);gap:2px}.table100 b{font-size:16px;background:white;border-radius:5px;padding:2px 0}.table100 .highlight{background:#18796c;color:white}.shape{width:65px;height:65px;display:inline-block;vertical-align:middle;margin:5px;background:#ee8f42}.shape.s1{width:90px;height:50px;background:#29ac9e}.shape.s2{clip-path:polygon(50% 0,100% 100%,0 100%);background:#597fda}.shape.s3{border-radius:50%;background:#f06d73}.shape.s4{transform:skew(-22deg);width:78px;height:52px;background:#9776d9}.burst{animation:bounce .5s}.finish{padding:34px 12px;text-align:center}.finish .art{width:148px}.finish p{margin:12px 0 23px}.finish .action{margin:auto}.fig{font-size:31px}.cash{padding:11px 13px;border:2px dashed #e8a748;background:#fff4d1;min-height:52px;color:#674321}.guide{max-width:600px;font-size:19px;line-height:1.7}.equation{font-size:26px;font-weight:800}.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.chips b{background:#fff;border-radius:12px;padding:5px 9px}.book .topics{display:flex;flex-wrap:wrap}.book p{margin:5px 0 12px}
+@keyframes bounce{0%{transform:scale(.75)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,1fr)}.nav,main{padding-left:18px;padding-right:18px}.tabs button{padding:8px 16px}.hero{min-height:247px}.hero h1{font-size:30px}.nav{gap:6px}.unit h2{font-size:17px}.module{padding:17px}}
+@media(max-width:720px){.nav{flex-wrap:wrap;padding:8px 14px 12px}.tabs{order:3;width:100%}.tabs button{flex:1;padding:5px}.logo{font-size:20px}.logo .art{width:44px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.hero{min-height:192px;background-size:100% 100%,auto 100%;background-position:64% center;padding:16px;border-radius:22px}.hero .copy{max-width:58%}.hero h1{font-size:23px;margin:7px 0 14px}.tag{font-size:13px}.hero .action{font-size:16px;padding:8px 17px;min-height:42px}.unit{padding:12px}.unit h2{font-size:16px;min-height:46px;margin:4px 0}.unit .art{width:58px}.unit .between{justify-content:start}.unit .arrow{display:none}.unit .pill{padding:4px 6px;font-size:12px}.head{margin:16px 0 10px}.head h2{font-size:20px}main{padding:14px 12px}.module{padding:12px;margin:12px 0}.option{font-size:20px;padding:9px 13px;min-width:70px}.nav .row,.answers{gap:7px}.smallbtn{padding:8px 11px;font-size:14px}.board{min-height:144px;padding:13px 5px}.subbar h2{font-size:16px}.pick{font-size:16px;padding:9px;gap:8px}.play h1{font-size:21px}.guide{font-size:17px}.items .art{width:35px}.math{font-size:29px}.play .marks{gap:4px}.marks i{width:13px}.feedback{font-size:16px}.shape{zoom:.76}.table100 b{font-size:13px}.hero{background-image:linear-gradient(90deg,#d9f6fff7,#dbf4ff99 45%,transparent 70%),var(--hero)}}
+@media(max-width:480px){.hero{background-position:78% center;min-height:176px}.hero h1{font-size:21px}.unit .art{width:52px}.unit .between{flex-wrap:wrap}.grid{gap:9px}.unit{padding:9px}.unit h2{font-size:15px}.pick small{font-size:12px}.subbar{gap:6px}.nav .smallbtn{min-height:39px}.subbar .smallbtn{padding:6px 9px}.row{gap:7px}.hero .tag{font-size:12px}.play .tools button{font-size:15px}.chips{gap:4px}}
+.hero{width:100%}.unit .between{justify-content:flex-start;gap:10px}.art{clip-path:inset(0 0 0 3.6%)}.logo .art{clip-path:inset(0)}.unit .arrow{display:none}.unit .row{gap:9px}.unit .art{margin-left:-3px}
+@media(max-width:720px){.hero{aspect-ratio:auto;background-position:75% center}.beads{gap:5px;width:100%;justify-content:center}.pole{padding:6px 2px;width:31%;min-width:0}.pole .row{gap:3px}.pole .key{min-width:0;width:45%;padding:0}.unit .between{gap:4px}.unit .row{gap:4px}.unit .art{margin-left:0}.items.ordered{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;gap:2px}.ordered .tile{padding:1px;min-height:45px;border-radius:10px;min-width:0}.ordered .art{width:100%;max-width:48px}.hero .copy{max-width:57%}.hero h1{overflow-wrap:anywhere;letter-spacing:0}.hero{background-size:100% 100%,auto 100%}.hero .tag{display:inline-block;background:#effbffb3;border-radius:6px;padding:2px 4px;white-space:nowrap}}
+@media(max-width:420px){.hero{background-position:77% center}.hero h1{font-size:20px}.hero .copy{max-width:53%}.unit .art{width:47px}.unit .pill{font-size:11px}.nav .row{gap:4px}.unit .between{flex-wrap:nowrap}.unit h2{font-size:15px}.nav .smallbtn{padding:7px}.logo{font-size:18px}.logo .art{width:38px}.tag{line-height:1.5}}
+body{--ink:#203c5c;--jade:#078873;--cyan:#0b7f96;color:var(--ink);background:linear-gradient(#bcecf9 0,#ecfbf7 63%,#ebf9da) fixed;min-height:100vh}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{background:radial-gradient(ellipse 110px 60px at 0% 29%,#ffffffa6 97%,transparent),radial-gradient(ellipse 180px 48px at 3% 33%,#ffffffa6 97%,transparent),radial-gradient(ellipse 110px 66px at 95% 16%,#ffffff85 97%,transparent),radial-gradient(ellipse 190px 53px at 97% 20%,#ffffff85 97%,transparent)}
+body:after{background:radial-gradient(ellipse 59% 25% at 94% 109%,#83ce9f 99%,transparent),radial-gradient(ellipse 77% 29% at -6% 111%,#abde95 99%,transparent),radial-gradient(ellipse 57% 26% at 100% 104%,#b5e49a 99%,transparent)}
+.bar{background:#fffef9f5;border:0;box-shadow:0 3px 0 #599ab429}.nav{min-height:72px}.logo{background:none}.tabs{background:#eaf6f3}.tabs .active,.action{background:var(--jade);box-shadow:0 3px #07645a}.smallbtn{border-color:#d1e6eb;box-shadow:0 2px #d1e6eb}.stars{background:#fff3c5;border-color:#ffe198;box-shadow:0 2px #efca7d}
+#sound{padding:8px;color:var(--cyan);width:43px;min-height:42px}
+.hero{border:4px solid #fff;border-radius:32px;box-shadow:0 6px 0 #6eb2bb4f}.hero .tag{display:inline-block;padding:5px 13px;border-radius:20px;color:#0d7063;background:#ffffffc9}.hero h1{font-weight:1000;letter-spacing:1px;margin-bottom:7px;text-shadow:0 3px 0 #fff9}.hero p{margin-bottom:22px;font-size:19px;font-weight:700;color:#295d64}.action.gold,.tools .action{background:linear-gradient(#ffdd5b,#ffbf33);color:#633709;box-shadow:0 5px 0 #e58c1e, inset 0 2px 1px #fff9;padding:12px 31px;border-radius:26px;font-size:20px}
+.head{margin-top:28px}.link{background:#ffffffba;padding:8px 16px;color:#126271}
+.grid{gap:20px}.unit{padding:19px 18px 17px;overflow:hidden;background:linear-gradient(155deg,var(--wash),white 67%);border:3px solid white;box-shadow:0 5px 0 #7dbbb765,0 10px 20px #709fa515;border-radius:26px;display:flex;flex-direction:column;justify-content:space-between}
+.emblem{width:76px;height:76px}.emblem .art,.emblem .sticker{width:100%;margin:0}.pill{background:#fffc;color:var(--tone);font-size:14px;border-radius:14px}.unit h2{font-size:18px;line-height:1.4;margin:9px 0 16px}.unit>.row{width:100%}.meter{height:10px;background:#deebeeb8}.meter i{background:linear-gradient(90deg,#20b993,#6ed693)}.jump{position:absolute;right:16px;top:15px;color:var(--tone);font-size:23px}
+.module{border:3px solid white;box-shadow:0 6px 0 #7dbbc657,0 15px 36px #7097a627;border-radius:30px}
+.panel>.between>b{font-size:16px}.level .row{justify-content:center;background:#e6f8f2;padding:10px;border-radius:22px}.level :is(.art,.sticker){width:72px}
+.pick{border:2px solid #e6eef3;box-shadow:0 2px #e6eef3}.pick b{background:#ffe8a7;color:#7a480a;border-radius:50%}.pick.collected{background:#e6f9f0}.collected b{color:#cc7808}.book h2{font-size:20px}.topics button{min-height:46px}
+body[data-page=play] main,body[data-page=finish] main{padding-top:15px}.subbar{padding:0 6px}.subbar h2{text-align:center;color:#225473}.play{margin:12px auto;padding:18px 28px 20px;border-radius:32px}.play h1{font-size:clamp(24px,2.4vw,32px);margin:12px auto 16px;line-height:1.4}
+.barline{gap:8px;flex-wrap:wrap}.marks{gap:3px}.marks i{font:27px/1 Arial;background:none;height:auto;width:auto;color:#dbe8f0}
+.marks .pass{color:#ffbc19;text-shadow:0 2px #ed8916}.marks .now{color:#fff2a8;-webkit-text-stroke:2px #f7b529}
+.speakrow{display:flex;align-items:center;gap:10px}.auto{padding:6px 11px;color:#567080;font-size:15px;background:#f1f6f9}.auto[aria-pressed=true]{color:#137361;background:#e4f8f0}
+#listen{background:#1583bf;color:white;border:0;box-shadow:0 3px #08619f;font-size:18px;padding:7px 17px;border-radius:20px}.talking svg{animation:wave .7s ease infinite alternate}
+@keyframes wave{to{transform:scale(1.2);opacity:.63}}
+.board{background:linear-gradient(#f4faff,#eaf7ff);border:2px solid #dfedf6;min-height:210px;padding:18px 12px;border-radius:26px;gap:12px}
+.board:has(.prop){background:radial-gradient(ellipse at center,#fffef7 30%,#fff5d8);border-color:#ffedb7}
+.sticker{display:inline-block;width:90px;flex-shrink:0;vertical-align:middle;aspect-ratio:1;background:url(44e3411cb9d112b518.webp) 0 0/400% 400% no-repeat;mix-blend-mode:multiply}
+.prop{padding:0;background:none;mix-blend-mode:multiply;animation:pop .55s ease both}.prop .sticker{width:clamp(146px,21vh,206px)}.prop:active{transform:scale(.97)}
+@keyframes pop{0%{transform:scale(.78)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+.board .items :is(.sticker,.art){width:clamp(48px,6.4vw,75px)}.board>.items>.tile .sticker{width:clamp(58px,7vw,86px)}.items{gap:6px}
+.tile{border:2px solid transparent;background:white;border-radius:20px;position:relative}.tapped:after{content:attr(data-count);position:absolute;bottom:-4px;right:-3px;width:25px;height:25px;line-height:25px;color:white;background:#07977d;border-radius:50%;animation:pop .4s}
+.board>.shape{zoom:1.8}.cut{width:146px;height:146px;background:linear-gradient(45deg,#26b6aa 49%,white 49%,white 51%,#ffaf49 51%)}
+.answers{gap:15px;margin:19px auto 16px}.option{border:2px solid var(--edge);box-shadow:0 5px var(--edge);border-radius:21px;background:var(--bg);min-width:124px;min-height:70px;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.option:nth-child(4n+1){--edge:#8bc6ec;--bg:#f0faff}.option:nth-child(4n+2){--edge:#ffbd77;--bg:#fff7e9}.option:nth-child(4n+3){--edge:#9edab6;--bg:#f0fff2}.option:nth-child(4n){--edge:#c7b4ed;--bg:#f8f3ff}
+.option.illustrated{font-size:21px;padding:8px 13px;min-width:115px;gap:4px}
+.option canvas{width:100px;height:auto}.option .form{height:65px;display:grid;place-items:center}.form .shape{zoom:.73}.option.long{font-size:19px}.option :is(.art,.sticker){width:66px}
+.option.good{border-color:#13ad81;box-shadow:0 4px #13ad81;background:#d2ffdf;animation:pop .45s}.option.bad{box-shadow:none;opacity:.65}
+.tools button{border-radius:24px;padding:9px 20px;background:#eef5f8;font-size:17px}.tools .hint{color:#855017;background:#fff2cb}.feedback:empty{display:none}.feedback{margin-top:12px;font-size:19px}.help{font-size:18px}.note{font-size:18px}.chips b{border:1px solid #cbe7f5;min-width:44px}.key{min-width:51px;min-height:52px}.tray{box-shadow:0 4px #ba8759}.slot:enabled:hover,.berry:hover{transform:scale(1.06)}
+.lineup{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:100%;gap:6px 0}.lineup :is(.sticker,.art){width:100%;max-width:80px}
+.scene,.queue,.sample,.picrow,.minis,.bundles{display:flex;align-items:center;justify-content:center;gap:14px;max-width:100%}.scene{flex-wrap:wrap}.sample{padding:10px 14px;background:#fff;border-radius:18px;gap:3px;flex-direction:column;font-size:20px}.sample strong{font:800 56px/1.5 Arial;color:#08786c}
+.side{transform:rotate(90deg)}.minis{flex-wrap:wrap;gap:1px}.picrow{width:100%}.picrow strong{flex:none;color:#39607e}.picrow .minis{justify-content:flex-start;width:80%}.minis :is(.sticker,.art){width:clamp(36px,5vw,62px)}
+.crossout{position:relative;opacity:.55}.crossout:after{content:"";position:absolute;top:50%;width:100%;height:3px;background:#60211d;transform:rotate(-55deg);left:0}
+.bundles{flex-wrap:wrap;gap:7px}.bundles .minis{padding:7px;display:grid;grid-template-columns:repeat(5,auto);background:#fff;border:2px dashed #78bfab;border-radius:13px}.bundles .sticker{width:27px}.stick{width:7px;height:43px;background:#fa9945;border-radius:3px;margin:1px}
+.minis i,.queue i,.ball{width:27px;aspect-ratio:1;border-radius:50%;background:#458fc7}.sample .minis{width:85px}.queue{gap:5px}.queue .sample{padding:3px;min-width:0}.queue :is(.art,.sticker,.sample>svg){width:100%;max-width:56px;height:auto}.queue i{width:clamp(18px,5vw,35px);margin:auto}.ball{background:radial-gradient(circle at 30% 20%,white,#f45042 33%,#ba1f2c);width:44px}.sky{background:radial-gradient(circle at 30% 20%,white,#52b9fd 33%,#136bb6)}
+.bread{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bread i{border:2px dashed #94aabd;border-radius:24px 24px 8px 8px;width:49px;height:35px}.bread .baked{background:linear-gradient(117deg,#ffc053 32%,#ffe9b0 33% 39%,#ed9a42 40% 55%,#ffe9b0 56% 62%,#d08b2e 63%);border:2px solid #d18532}
+.pack{width:62px;height:70px;background:#ffc449;border-radius:25px 25px 10px 10px;box-shadow:inset 0 -27px #e19736;border:3px solid #e19736}.bluebag{filter:hue-rotate(170deg)}
+.plate{height:108px;width:211px;border-radius:50%;background:white;border:13px solid #6eb7e1;box-shadow:inset 0 7px 4px #d5e7ed,0 8px #488eb9}
+.ticket{padding:10px 13px;font-size:22px;border-radius:9px;color:#875312;background:#ffe4ab;border:3px double #e79d38}.bars{width:80%;max-width:400px;text-align:left}.bars b{display:block;margin:7px 0;padding:8px 13px;border-radius:12px;background:#ffb9ae}.bars b+b{width:69%;background:#ace2ff}
+.sparks{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:100}.sparks i{position:absolute;border-radius:3px;width:10px;height:17px;font:26px/1 Arial}
+.medal{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;top:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;border:2px solid #ffca4c;border-radius:22px;padding:6px 18px;color:#80450a;background:#fff7cd;box-shadow:0 4px 12px #9e5f1426;animation:floatUp 2.4s both;pointer-events:none}
+.medal .sticker,.banked .sticker{width:40px}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,22px) scale(.6)}18%,77%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
+.finish{max-width:610px;margin:15px auto;background:linear-gradient(#fff6d4,white 55%);padding:26px 18px}.reward{width:min(94%,360px);aspect-ratio:1.5;background:url(58befd3d05d384ebb6.webp) center/contain no-repeat;mix-blend-mode:multiply;margin:10px auto;animation:pop .6s}
+.ribbon{display:inline-block;border-radius:22px;background:#f5733d;color:white;font-size:18px;font-weight:bold;padding:7px 24px;box-shadow:0 3px #ce5125}.finish h1{color:#a9550a;font-size:36px}.finish p{margin:3px auto 10px}.finish .action{min-width:210px}.finish .tools{margin-top:20px}.banked{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 17px;color:#0c7361}
+@media(max-width:980px){.unit{padding:14px}.emblem{width:59px;height:59px}.option{min-width:98px;padding:10px 14px}.answers{gap:11px}.hero p{font-size:17px}.play{padding:14px}.jump{display:none}.nav{min-height:65px}}
+@media(max-width:720px){
+ .nav{padding:5px 10px 8px;gap:6px}.nav .row{gap:5px}.logo{font-size:18px;letter-spacing:0;gap:2px}.logo .art{width:37px}.nav .smallbtn,#sound{font-size:14px;padding:6px 8px;min-height:35px;gap:4px}#sound{width:35px;padding:4px}.tabs{padding:3px}.tabs button{font-size:15px;padding:3px 0}.nav .star{font-size:18px}
+ .hero{border-radius:23px;min-height:198px;padding:15px 12px;background-position:73% center}.hero .copy{max-width:58%}.hero .tag{font-size:12px;padding:3px 8px}.hero h1{letter-spacing:0;font-size:clamp(18px,4.9vw,24px);margin:9px 0 5px}.hero p{margin-bottom:14px;font-size:14px;line-height:1.4}.hero .action.gold{padding:7px 18px;font-size:16px}.head{margin:17px 0 11px}.link{font-size:13px;padding:6px 10px}.grid{gap:13px 10px}.unit{border-radius:22px;padding:10px}.emblem{width:49px;height:49px}.unit h2{font-size:16px;min-height:0;margin:7px 0 12px}.unit .pill{font-size:12px;padding:4px 7px}.unit small{font-size:12px}
+ main,body[data-page=play] main,body[data-page=finish] main{padding:10px 9px 16px}.panel>.between>b{font-size:14px}.subbar{padding:0 3px}.subbar h2{font-size:15px}.subbar .smallbtn{min-height:35px}.play,.module{padding:12px 10px;border-radius:24px}.play h1{font-size:22px;margin:13px auto}.board{border-radius:19px;padding:14px 6px;min-height:183px}.barline{justify-content:space-between}.marks{gap:2px}.marks i{font-size:clamp(13px,4.5vw,20px)}.speakrow{gap:5px}.speakrow button.auto{font-size:13px;padding:7px}#listen{font-size:15px;padding:6px 10px;min-height:36px;gap:3px}
+ .option{font-size:24px;min-width:clamp(70px,22vw,97px);min-height:60px;padding:9px 12px;border-radius:16px}.answers{gap:11px 8px;margin-top:15px}
+ .answers:has(.illustrated){display:grid;grid-template-columns:repeat(auto-fit,minmax(23%,1fr));gap:10px 6px}
+ .option.illustrated{width:100%;min-width:0;font-size:17px;padding:8px 2px;gap:3px}.option canvas{width:100%;max-width:84px}.option .form{height:43px}.form .shape{zoom:.47}.option.long{font-size:17px}
+ .items{gap:3px}.board .items :is(.art,.sticker){width:clamp(30px,10vw,54px)}.board>.items>.tile .sticker{width:clamp(38px,12vw,58px)}
+ .board>.ordered>.tile .sticker{width:100%;max-width:52px}.board .ordered{gap:3px}
+ .note,.feedback,.help,.tools button{font-size:16px}.tools .action{font-size:18px;padding:9px 25px}.tools button{padding:9px 14px}.board .tools button{padding:7px 10px}
+ .scene{gap:6px}.scene .sample{padding:9px 6px;font-size:16px}.scene :is(.sticker,.art){width:70px}.scene .ticket{font-size:18px;padding:6px}.sample strong{font-size:43px}
+ .picrow{gap:3px;font-size:15px}.picrow .minis{width:84%}.minis :is(.sticker,.art),.ball{width:clamp(23px,6.6vw,38px)}.queue{gap:2px}.queue .sample{padding:1px;font-size:15px}
+ .bundles .sticker{width:19px}.bundles .minis{padding:5px}.sample .minis{width:63px}.minis i{width:20px}
+ .answers:has(.key){display:grid;grid-template-columns:repeat(5,1fr);max-width:365px;gap:8px}.key{min-width:0;padding:3px 8px}.finish h1{font-size:30px}.finish{padding:19px 10px}.medal{font-size:15px;padding:5px 10px}.level h2,.book h2{font-size:18px}.level :is(.art,.sticker){width:52px}
+}
+@media(max-width:376px){.nav .smallbtn{font-size:13px;padding:5px}.logo{font-size:16px}.logo .art{width:32px}.unit{padding:8px}.unit h2{font-size:15px}.emblem{width:41px;height:41px}.play h1{font-size:20px}.play{padding:10px 7px}.marks i{font-size:14px}.prop .sticker{width:135px}.option.illustrated{font-size:15px}.hero .copy{max-width:63%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important;transition:none!important}.medal{display:none}}
+.marks i.pass,.marks i.now{background:none}.marks i.now{color:#ffdd66;-webkit-text-stroke:1px #f39821}
+.lineup{width:min(100%,calc(var(--n)*80px))}.queue{width:min(100%,520px)}.queue .sample{flex:1}.queue .sample i{margin:0;max-width:100%}
+.unit h2{text-wrap:balance}
+@media(max-width:720px){
+ .answers:has(.illustrated:nth-child(5)){display:flex;gap:10px 6px}.answers:has(.illustrated:nth-child(5)) .option{width:31%;min-height:90px;font-size:clamp(14px,4vw,17px)}
+ .lineup{width:min(100%,calc(var(--n)*17vw))}.items:has(.fig){gap:3px}.picrow .minis{display:grid;grid-template-columns:repeat(5,1fr);width:78%;max-width:320px}.picrow .minis :is(.sticker,.art,.ball){width:100%;max-width:49px}
+ .picrow .minis .ball{width:80%}.crossout{min-width:0}
+}
+body[data-page=home]{background:radial-gradient(ellipse at 20% 0,#effffd88,transparent 52%),linear-gradient(#6edcf3,#30bcdd 48%,#1daccf) fixed}
+body[data-page=home]:before{background:radial-gradient(ellipse 22px 4px at 60% 60%,#fff6,transparent),radial-gradient(ellipse 35px 2px at 12% 13%,#fff5,transparent);background-size:117px 96px,146px 147px;animation:current 16s linear infinite}
+body[data-page=home]:after{display:none}
+@keyframes current{to{background-position:117px 0,146px 0}}
+[data-page=home] main{max-width:1480px;padding:16px 20px 12px}
+[data-page=home] footer{color:#084a6d}
+.world{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,50px)}
+.atlas{position:relative;flex:none;width:min(64vw,max(554px,calc(100svh - 136px)),970px);aspect-ratio:1;border:5px solid #f4ffff;border-radius:8%;box-shadow:0 7px 0 #097eac99,0 22px 45px #07517645;background-size:100%;container-type:inline-size}
+.island0{background-image:url(b2f2b2279698f124d1.webp)}.island1{background-image:url(0302c1858f08db16d5.webp)}
+.pin{padding:0;background:none;display:flex;align-items:flex-end;justify-content:center;position:absolute;width:29%;height:20%;transform:translate(-50%,-84%);border-radius:15%}
+.sign{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 10px 4px 5px;border-radius:50px;background:linear-gradient(#fffef7,#fff5ce);box-shadow:0 3px #b46921,0 6px 8px #432b1766;border:2px solid #ffd876;color:#592f0c;white-space:nowrap;transition:scale .16s;font-size:clamp(14px,2.65cqw,22px);font-weight:900}
+.sign b{color:white;background:#208878;display:grid;place-items:center;width:1.47em;height:1.47em;line-height:1;border-radius:50%;font-size:.92em}
+.pin:hover .sign,.pin:focus-visible .sign{scale:1.1}.pin:active .sign{scale:.96}.pin.here .sign{background:linear-gradient(#ffe97b,#ffbc31);border-color:white;box-shadow:0 3px #d17512,0 0 0 4px #ffaa2a70,0 5px 9px #7d4814a6}.pin.here .sign b,.pin.won b{background:#e4552b}.pin.won b{color:#ffe964}
+.walker{position:absolute;bottom:38%;left:13%;height:clamp(35px,8cqw,68px);aspect-ratio:1;background:white;border:3px solid #ffae2a;border-radius:50%;box-shadow:0 3px 6px #99481455;animation:floatFox 1.8s ease-in-out infinite}
+.walker:after{content:"";position:absolute;bottom:-8px;left:38%;border-top:9px solid #ffae2a;border-right:6px solid transparent;border-left:6px solid transparent}.walker .art{width:100%;clip-path:none}
+@keyframes floatFox{50%{translate:0 -5px;rotate:-6deg}}
+.runmeter{position:absolute;width:50%;bottom:-9px;background:#fff;height:8px;padding:2px;border-radius:8px;box-shadow:0 1px 4px #47522a88}.runmeter i{display:block;height:100%;background:#27bc8d;border-radius:9px}
+.passport{width:clamp(305px,30vw,422px);background:#fffdf4;border-radius:32px;border:4px solid #fff;box-shadow:0 6px #1688b866,0 22px 45px #09698a44;overflow:hidden}
+.welcome{background:var(--hero) 79% 50%/cover;min-height:clamp(127px,12vw,161px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6%;color:#145672}
+.welcome strong{font-size:clamp(29px,3vw,43px);text-shadow:0 3px #fff9}.welcome small{font-weight:bold;color:#1c5c73}.plan{padding:20px 6%}.where{color:#07786b;font-size:16px;font-weight:800}.plan h2{margin:6px 0;font-size:clamp(19px,1.7vw,24px);text-wrap:balance}.plan p{font-weight:600;color:#586e7b;font-size:16px}
+.launch{display:grid;gap:13px;margin-top:20px}.launch .action{border-radius:25px;font-size:18px;min-height:50px;padding:9px 12px}
+.collection{padding:12px 6% 17px;border-top:2px dashed #efd293}.collection .link{padding:4px 0;background:none}.stamps{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.stamps button{display:grid;place-items:center;color:#bb985d;background:#f6e9ca;border:2px dashed #d9c49b;border-radius:50%;font-size:17px;aspect-ratio:1;padding:0;width:12%;max-width:40px;line-height:1}
+.stamps .stamped{background:#ffde74;border:2px solid #f99c25;box-shadow:0 2px #ca7921}
+.stamps :is(.art,.sticker){width:100%}
+.level .bonus{background:#fff4c7;border-color:#ffd36c;box-shadow:0 3px #edba50;color:#824303}
+.badgePrize{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 20px}.badgePrize :is(.art,.sticker){width:64px}
+.reading{outline:4px solid #2995ef;outline-offset:2px}
+.arcade .board{min-height:235px}.arcade h1{font-size:clamp(21px,3vw,32px)}
+.board.orchard,.board.river{height:clamp(302px,46vh,406px);background-size:100% 100%;padding:0;gap:0;justify-content:space-between;border:0;box-shadow:inset 0 1px 6px #325e5144}
+.board.orchard{background-image:url(061494db442bb4837d.webp)}
+.treetop{height:63%;width:90%;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center}
+.treetop button{padding:0;width:95%;max-width:95px;aspect-ratio:1;border-radius:50%;rotate:var(--tilt);background:#ffffffe0;box-shadow:0 5px 7px #25461166;transition:scale .15s}
+.treetop button:nth-child(even){translate:0 10%}.treetop button:hover{scale:1.08}
+.treetop .sticker,.basket .sticker{width:100%}.basket{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;background:repeating-linear-gradient(38deg,#e29447 0 7px,#ffc371 7px 13px);border:5px solid #a65924;border-top:10px solid #96522b;border-radius:8px 8px 38px 38px;min-height:24%;margin-bottom:8px;padding:5px;width:80%;max-width:550px;box-shadow:0 5px 10px #572a2066}
+.basket button{background:#fff6d4;border-radius:50%;padding:0;width:16%;max-width:46px}
+.board.river{background-image:url(7fa7293892a96dde4b.webp);justify-content:center}.crossing{width:100%;height:100%;position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:0 15%}
+.crossing .art{width:13%;position:absolute;top:50%;translate:-50% -50%;border-radius:50%;background-color:#fff;mix-blend-mode:normal;box-shadow:0 4px 4px #20546566;transition:transform .6s;z-index:2}
+.crossing .art:last-child{left:94%}.stones{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10%;text-shadow:0 2px #b17821;color:#ffcf21;font-size:35px}
+.stones button,.stones:empty:after,.stones.past{color:#20394e;font-size:25px;font-weight:900;background:linear-gradient(#fffbe7,#e4dfcb);border-radius:51% 47% 46% 55%;border:3px solid #fffef2;box-shadow:0 6px #a49176,0 10px #1c879744;min-height:51px;width:min(90%,112px)}
+.stones:empty:after{content:"";opacity:.7}.stones.past{align-self:center;justify-self:center;color:#ffbc0c}.stones .safe{background:#96efb5}.arcade .loot{touch-action:none;padding:4px;background:white;border:2px solid #87c6da;box-shadow:0 4px #87c6da;width:25%;max-width:152px}.loot .sticker{width:85%}.arcade .loot.good{background:#c3f8d5}.arcade #ctrl{margin:18px auto 7px;font-weight:800}
+@media(max-width:950px) and (min-width:761px){.atlas{width:57vw}.passport{width:36vw}.plan,.collection{padding:10px 14px}.launch{gap:9px;margin-top:9px}.collection small{font-size:12px}.launch .action{font-size:16px;min-height:43px}.welcome{min-height:100px}}
+@media(max-width:760px){
+ [data-page=home] main{padding:8px 5px}.world{flex-direction:column;gap:14px}.passport,.atlas{width:min(100%,606px)}.atlas{border:3px solid white;border-radius:26px}.passport{border-radius:23px;border:3px solid white}
+ .sign{font-size:clamp(11px,3.38cqw,17px);gap:2px;padding:3px 5px 3px 3px;border:1px solid #ffd876}.walker{height:9cqw;border-width:2px;bottom:44%;left:8%}
+ .welcome{min-height:0;display:flex;align-items:center;justify-content:space-between;flex-direction:row;background:#dbf7e8;padding:6px 14px}.welcome strong{font-size:18px}.welcome small{font-size:13px}
+ .plan{padding:9px 13px 13px}.where{font-size:13px}.plan h2{font-size:18px;margin:3px 0}.plan p{font-size:14px}.launch{grid-template-columns:1fr 1.15fr;gap:8px;margin-top:10px}.launch .action{font-size:16px;min-height:43px;padding:7px 4px;gap:4px}.collection{padding:6px 13px 12px}.collection b{font-size:15px}.stamps{margin:5px 0}.collection small{font-size:13px}
+ .arcade .loot{min-width:0;width:30%;font-size:16px}.arcade .loot .shape{zoom:.65}.arcade .loot .sticker{width:95%}.arcade .tools{gap:8px}.stones button{font-size:22px}.treetop{width:94%}.board.orchard{background-size:135% 100%;background-position:center}.basket{width:85%;min-height:29%}.basket button{width:18%;max-width:38px}.arcade .board{min-height:202px}
+}
+@media(max-width:375px){.sign{font-size:11px}.launch .action{font-size:14px}.stones button{font-size:19px;padding:2px}.tools:has(.hint) button{font-size:14px;padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){.walker,body[data-page=home]:before{animation:none}}
+.pin:active{transform:translate(-50%,-84%)}
+.treetop button,.basket button{background:transparent;box-shadow:none;filter:drop-shadow(0 3px 1px #4b270f66);line-height:0}
+.treetop button{width:87%;max-width:80px}.treetop button:hover{scale:1.09}.treetop button:active{scale:.93}
+.orchard .sticker{clip-path:polygon(52% 27%,48% 15%,51% 14%,56% 20%,61% 15%,69% 12%,77% 11%,83% 15%,87% 23%,76% 23%,66% 28%,75% 30%,82% 35%,86% 42%,87% 51%,85% 62%,81% 74%,74% 85%,69% 90%,62% 92%,45% 92%,36% 89%,28% 80%,22% 69%,18% 55%,18% 45%,21% 38%,27% 31%,35% 28%,44% 27%);scale:1.23;mix-blend-mode:normal}
+.basket{background:repeating-linear-gradient(90deg,#ffd99c44 0 8px,#7a481326 8px 14px),repeating-linear-gradient(0deg,#dd9039 0 6px,#fab853 6px 12px);border-color:#9d4e1b;border-top:9px solid #e89d48;box-shadow:inset 0 5px 8px #75331366,0 0 0 3px #88431b,0 6px 7px #4a361578}
+.stamped :is(.sticker,.art){clip-path:circle(48%)}.stamps .stamped{overflow:hidden}
+.pin.won .sign{border-color:#ffc83b}.pin.arrived .sign{animation:getBadge .9s both}.stamps .earnedNow{animation:getBadge .85s .4s}
+@keyframes getBadge{0%{scale:.75}40%{scale:1.22;rotate:5deg}70%{scale:.98;rotate:-4deg}100%{scale:1}}
+.arcade .loot{min-height:95px}.mapStars{display:inline-block;margin-left:8px;font-size:.9em;color:#9c5810}
+@media(max-width:720px){.arcade .loot{min-height:81px}.treetop button{width:96%}}
+@media(max-width:360px){.arcade .loot .shape{zoom:.55}.tools:has(.hint){gap:6px}.arcade .loot{padding:2px}}
+:root{--hero:url(89b2c75f2bbe05c069.webp);--badge-sheet:url(b7d45a413799f98563.webp)}
+.roadmap,.traveler,.arrival{position:absolute;pointer-events:none}
+.roadmap{inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.roadmap path{stroke:transparent;stroke-width:6}
+.roadmap path.traveled{stroke:#fff5bd;filter:drop-shadow(0 1px 2px #aa5925)}
+.roadmap path:first-child{opacity:.35}
+.traveler{width:12%;aspect-ratio:1;transform:translate(-50%,-95%);z-index:4}
+.pin .sign{font-family:inherit;position:relative}
+.pin.locked .sign{background:linear-gradient(#fff,#e1e8f1);color:#475c71;border-color:#cddced;box-shadow:0 3px #73859b,0 6px 9px #17344554}
+.pin.locked b{background:#536981}
+.padlock{width:1em;height:1em;vertical-align:-.1em;display:inline-block;color:inherit}
+.pin.locked:hover .sign{scale:1.03}
+.pin.here .sign{border:2px solid white}
+.pin.here,.pin .sign,.pin .runmeter{z-index:2}
+.moving .sign{opacity:.38;transition:opacity .25s}
+.moving .here .sign{opacity:1}
+.pin.won:not(.here) .sign{color:#175950;background:#dbfff1;border-color:#fafff1;box-shadow:0 3px #1a927a,0 5px 8px #21423166}
+.pin.won:not(.here) b{background:#068d74;color:#fff08a}
+.arrival{opacity:0;z-index:5;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 18px;border-radius:30px;background:#174167f5;color:#fff;font-size:clamp(15px,3cqw,24px);font-weight:bold;border:2px solid #fff;box-shadow:0 3px 12px #32536977}
+.arrival.show{animation:arrive 2.5s ease}
+@keyframes arrive{0%,100%{opacity:0;translate:0 12px}12%,82%{opacity:1;translate:0 0}}
+.notice{position:fixed;z-index:8;left:50%;bottom:7vh;translate:-50%;padding:13px 23px;background:#163b59f5;color:white;border:2px solid #fff;border-radius:23px;box-shadow:0 8px 20px #18465155;font-size:18px;font-weight:800;max-width:94%;width:max-content;pointer-events:none;animation:pop .3s}
+.notice svg{color:#ffe080;margin-right:8px}
+.listenMap{background:#d9f6f6;color:#086784;display:grid;place-items:center;width:38px;height:36px}
+.mission{display:flex;align-items:center;justify-content:space-between;max-width:300px;margin-top:12px;font-size:15px;font-weight:800;color:#406078;gap:5px}
+.mission span{color:#924f11;display:flex;align-items:center;gap:6px;background:#ffefc2;border-radius:14px;padding:4px 10px;min-height:33px}
+.mission .art,.pick.bonus .art{width:28px}.pick.bonus b{height:42px}
+.badgePrize .art,.banked .art{width:39px}.banked{flex-wrap:wrap;gap:5px}
+.stamps button[aria-disabled=true]{color:#7e8584;border-color:#d1d7d8;background:#edf1ef}
+.stamps button[aria-disabled=true] svg{width:48%;height:48%}
+.topic{display:flex;align-items:center;gap:7px}.topic small{white-space:nowrap;font-weight:normal}
+.sealed{background:#f1f5f9;color:#617488;border-color:#dee8ee}.sealed b{color:#52657c;background:#e1e9f2}.topic b{background:none}
+.pick.ready,.book .topic.ready{background:#fffbe6;border-color:#f8bf51}
+.book .topic.collected{background:#e5f8ee;color:#086547}
+.book .topics{gap:6px}.book .topic{margin:0;text-align:left}
+.kid{display:inline-block;aspect-ratio:1;width:90px;background-image:url(39e64c3ef0790e1a94.webp);background-repeat:no-repeat;background-size:400% 400%;mix-blend-mode:multiply;vertical-align:middle}
+.board>.kid{width:148px}.option .kid{width:94px}.picturePair{display:flex;justify-content:center;align-items:center}.picturePair .kid{width:60px}
+.direction{font-size:35px;color:#17739c;font-weight:900;line-height:1.35}
+.boxPose{border-bottom:4px solid #af7c43;padding:6px 10px 0}.boxPose.tilted .sticker{transform:rotate(42deg)}
+.coins{display:flex;gap:2px}.coins i{display:inline-block;width:21px;height:21px;border:3px double #db8f19;border-radius:50%;background:#ffda5d}
+.option.numbered{position:relative;min-width:130px;padding:17px 14px 10px;line-height:1.36}
+.option.numbered:before{content:attr(data-index);display:grid;place-items:center;position:absolute;top:-11px;left:-6px;border:2px solid white;width:32px;height:32px;border-radius:50%;color:white;background:#18699f;font:900 20px/1 Arial;box-shadow:0 2px 3px #15335444}
+.option.numbered:nth-child(2):before{background:#c25c16}
+.option.numbered:nth-child(3):before{background:#08796a}
+.option.numbered:nth-child(4):before{background:#7353ac}
+.option.numbered:nth-child(5):before{background:#a83d6c}
+.option.numbered.reading:before{transform:scale(1.15);background:#16569f}
+.answers.withNumbers{margin-top:28px;align-items:stretch;row-gap:22px}
+.answers.withNumbers:has(.kid:not(.picturePair .kid)) .illustrated{min-width:165px}
+.option.reading{box-shadow:0 0 0 6px #62bcff55;background:#fffbdb}
+.marks{max-width:100%}
+@media(max-width:760px){
+ .traveler{width:12.8%}
+ .plan{position:relative}.plan .listenMap{position:absolute;right:13px;top:8px;width:39px;height:35px}
+ .plan h2{padding-right:28px}.plan p{font-size:14px}.mission{margin-top:7px;font-size:14px;justify-content:flex-start;gap:7px}.mission span{padding:1px 9px;min-height:26px}.mission .art{width:21px}
+ .notice{font-size:16px}
+ .option.numbered,.answers.withNumbers:has(.kid:not(.picturePair .kid)) .illustrated{min-width:0}
+ .option.numbered,.answers:has(.illustrated:nth-child(5)) .numbered{padding:19px 3px 8px;font-size:clamp(16px,4.4vw,19px);min-height:73px}
+ .option.numbered:before{font-size:17px;width:26px;height:26px;left:-3px;top:-10px}
+ .answers.withNumbers,.answers.withNumbers:has(.illustrated){display:flex;justify-content:center;gap:21px 8px}
+ .answers.withNumbers .option{width:calc((100% - 8px) / 2);max-width:200px;text-wrap:balance}
+ .answers.withNumbers:has(:nth-child(3)) .option{width:calc((100% - 16px) / 3)}
+ .answers.withNumbers:has(:nth-child(4)):not(:has(:nth-child(5))) .option{width:calc((100% - 24px) / 4)}
+ .answers.withNumbers:has(:nth-child(5)) .option{width:calc((100% - 16px) / 3);font-size:clamp(14px,4vw,17px)}
+ .option .kid{width:min(90px,90%)}.picturePair .kid{width:44%}.picturePair{width:100%}.direction{font-size:28px}.board>.kid{width:121px}
+ .play .barline:has(.marks i:nth-child(9)) .marks{max-width:43%}
+ .play .barline:has(.marks i:nth-child(9)) .marks i{font-size:14px}
+ .play .barline:has(.marks i:nth-child(9)) .speakrow{margin-left:auto}
+ .option.long{font-size:16px}.answers.withNumbers .option:only-child{width:100%}.book .topic{width:100%}.topic small{margin-left:auto}
+}
+@media(max-width:360px){.answers.withNumbers:has(:nth-child(4)):not(:has(:nth-child(5))) .option{width:calc(50% - 4px)}.arcade .loot{min-height:89px}}
+.mission span.art{background-color:transparent;padding:0;border-radius:0;display:inline-block}
+.mission .art{background-image:var(--badge-sheet);background-size:400% 400%}
+.arrival{top:42%;bottom:auto}
+.moving .runmeter{opacity:0}
+.family{background:#edf8f7;border-radius:15px;margin-top:16px;padding:12px 17px;line-height:1.65;color:#205369}
+.family summary{cursor:pointer;font-weight:bold;color:#156b64}.family summary span{float:right}
+.family p{margin:10px 0}.focus{color:#41677b;font-size:16px}
+.tens{display:flex;gap:1px;border-radius:8px;padding:4px 6px;background:#fff4d8;position:relative}
+.tens:after{content:"";position:absolute;top:39%;left:3%;width:94%;height:8px;border-radius:3px;background:#2d93cf}
+.tens .stick{width:5px;height:62px}.bundles:has(.tens){max-width:520px}
+.subtractTable{grid-template-columns:repeat(4,1fr)}.subtractTable b{font-size:22px}
+.talkingKid{display:flex;gap:3px;align-items:flex-start}.talkingKid .art{width:130px}.talkingKid span:not(.art){padding:7px 14px;border-radius:18px 18px 18px 2px;background:white;font-size:25px}
+@media(max-width:720px){
+.tens{gap:0;padding:1px 2px}.tens .stick{width:3px;height:48px}.bundles:has(.tens){gap:4px}.family{font-size:15px}
+}
+
+
+.traveler .foxFigure{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.traveler.left .foxFigure{transform:scaleX(-1)}
+.traveler .foxInk{filter:drop-shadow(0 1.6px white) drop-shadow(0 -1.6px white) drop-shadow(1.6px 0 white) drop-shadow(-1.6px 0 white) drop-shadow(0 2px 2px #4d1e1470)}
+.traveler .foxTail{transform-origin:53px 91px;animation:foxSway 2.6s ease-in-out infinite}
+.traveler .foxHead{transform-origin:70px 64px;animation:foxNod 4s ease-in-out infinite}
+.traveler .foxEyes{transform-origin:77px 42px;animation:foxBlink 3.6s infinite}
+.traveler .foxBob{animation:foxBounce 2s ease-in-out infinite}
+.traveler.walking .foxBob{animation-duration:.33s}
+.traveler.walking .foxTail{animation-duration:.66s}
+.traveler.walking .foxHead{animation-duration:1.32s}
+.traveler.walking .foxLegB,.traveler.walking .foxLegF{transform-origin:51px 89px;animation:foxStep .66s linear infinite}
+.traveler.walking .foxLegB{transform-origin:68px 89px;animation-delay:-.33s}
+.traveler.walking .foxArmF,.traveler.walking .foxArmB{transform-origin:56px 74px;animation:foxSwing .66s ease-in-out infinite}
+.traveler.walking .foxArmB{transform-origin:71px 73px;animation-delay:-.33s}
+@keyframes foxSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+@keyframes foxStep{
+ 0%,100%{transform:translateY(5px) rotate(-34deg)}
+ 25%{transform:none}
+ 50%{transform:translateY(4px) rotate(32deg)}
+ 66%{transform:translateY(-4px) rotate(42deg)}
+ 82%{transform:translateY(-8px) rotate(-4deg)}
+}
+@keyframes foxSwing{0%,100%{transform:rotate(40deg)}50%{transform:rotate(-44deg)}}
+@keyframes foxNod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
+@keyframes foxBlink{0%,39%,44%,100%{transform:scaleY(1)}41.5%{transform:scaleY(.08)}}
+@keyframes foxBounce{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.traveler .foxFigure g{animation:none!important}}
+
+</style>
+<body><header class="bar"><div class="nav" id="nav"></div></header><main id="app"></main><footer id="footer"></footer>
+<script>
+
+'use strict'
+const $=sel=>document.querySelector(sel)
+const art=n=>n===1?sticker(4):'<span aria-hidden="true" class="art" style="background-position:'+((n%4)*100/3)+'% '+(Math.floor(n/4)*100/3)+'%"></span>'
+const range=n=>Array.from({length:n},(_,i)=>i)
+const repeat=(n,f)=>range(n).map(f).join('')
+const html=(cls,s)=>'<div class="'+cls+'">'+s+'</div>'
+const math=s=>html('math',s)
+const note=s=>html('note',s)
+const pics=(n,id=1)=>html('items',repeat(n,()=>art(id)))
+const shape=n=>'<span class="shape s'+n+'"></span>'
+const names=['正方形','长方形','三角形','圆','平行四边形']
+const shuffle=a=>{let b=a.slice();for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[k],b[j]]=[b[j],b[k]]}return b}
+function choices(a){
+ let list=[a]
+ for(const d of shuffle([1,-1,2,-2,3,-3]))if(a+d>=0&&a+d<=100&&list.length<3)list.push(a+d)
+ return list
+}
+const pages=[[1,12,34,67,73,88,103],[1,8,23,43,56,69,77,83]]
+const sticker=n=>'<span class="sticker spt'+n+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/3+'%" aria-hidden="true"></span>'
+const object=(n,alt)=>'<button type="button" class="prop" data-object="'+n+'" aria-label="'+alt+'，点一下动一动" onclick="wiggle(this)">'+sticker(n)+'</button>'
+const group=(pic,caption)=>html('sample',pic+'<b>'+caption+'</b>')
+const scene=(...list)=>html('scene',list.map(([n,txt])=>group(typeof n==='number'?sticker(n):n,txt)).join(''))
+const two=(a,b)=>scene([art(7),a],[10,b])
+const cardMoney=s=>'<b class="ticket">'+s+'</b>'
+const tiny=(n,pic)=>html('minis',repeat(n,()=>pic))
+const lineUp=(a,b,j)=>'<div class="lineup" style="--n:'+Math.max(a,b)+'">'+repeat(a,i=>j(i,0))+repeat(Math.max(a,b)-a,()=>'<i></i>')+repeat(b,i=>j(i,1))+'</div>'
+const rowPic=(tag,n,pic,off=0)=>html('picrow','<strong>'+tag+'</strong>'+html('minis',repeat(n,i=>i<n-off?pic:'<span class="crossout">'+pic+'</span>')))
+const svg=(content,w=100,h=100)=>'<svg width="'+w+'" height="'+h+'" viewBox="0 0 100 100" aria-hidden="true">'+content+'</svg>'
+const tree=svg('<path d="M48 47v42" stroke="#9f6538" stroke-width="12"/><path d="M50 5C30 5 0 70 30 70H70C102 70 70 5 50 5" fill="#36ad70"/><circle fill="#ff9952" cx="45" cy="30" r="7"/>',44,50)
+function visualize(t){
+ const [a,b]=(t.match(/\d+/g)||[]).map(Number)
+ const fox=art(7)
+ if(t.startsWith('足球'))return object(0,'黑白足球')
+ if(t.includes('薯片罐'))return object(1,'直筒薯片罐')
+ if(t.includes('骰子'))return object(3,'彩色骰子')
+ if(t.includes('盒子怎样'))return object(2,'蓝色盒子')
+ if(t.includes('积木横放'))return html('scene','<span class="side">'+sticker(1)+'</span>'+sticker(1))
+ if(t.includes('整面贴紧'))return '<canvas class="diagram" width="280" height="150" data-join></canvas>'
+ if(t.includes('对角线'))return html('cut','')
+ if(t.includes('椅子'))return lineUp(5,4,(i,r)=>r?sticker(15):fox)
+ if(t.includes('吃光'))return html('plate','')
+ if(t.includes('草莓')){
+  const add=t.includes('采')
+  if(a+b<=20&&add)return rowPic('先采',a,sticker(5))+rowPic('又采',b,sticker(5))
+  if(a<=15&&!add)return rowPic('原有',a,sticker(5),b)+note('划掉的 '+b+' 颗已经吃掉啦')
+  return scene([art(5),(add?'先采 ':'原有 ')+a+' 颗'],[5,(add?'又采 ':'吃掉 ')+b+' 颗'])
+ }
+ if(t.includes('只鸟')){
+  if(t.includes('兔子'))return rowPic('原来',8,sticker(8),3)+rowPic('树下',2,sticker(9))
+  return rowPic(t.startsWith('飞走')?'飞走':'树上',a,sticker(8))+rowPic(t.startsWith('飞走')?'还剩':'地上',b,sticker(8))
+ }
+ if(t.includes('车上'))return scene([14,'原来 7 人'],['<strong>↓</strong>','下车 3 人'],['<strong>↑</strong>','上车 4 人'])
+ if(t.includes('排第'))return html('queue',repeat(9,i=>group(i===3?fox:i===8?sticker(10):'<i></i>',i+1)))
+ if(t.includes('棵树'))return html('queue',repeat(6,i=>group(tree,i+7)))
+ if(t.includes('算上自己'))return scene([tiny(8,'<i></i>'),'前面 8 人'],[fox,'我'],[tiny(5,'<i></i>'),'后面 5 人'])
+ if(t.includes('在跑'))return scene([fox,'跑步 9 只'],[fox,'休息 6 只'])
+ if(t.includes('背黄包'))return scene(['<i class="pack"></i>','黄包 8 只'],['<i class="pack bluebag"></i>','蓝包 7 只'])
+ if(t.includes('本书，还剩'))return rowPic('送出',7,sticker(6))+rowPic('还剩',6,sticker(6))
+ if(t.includes('来了 4 只'))return rowPic('现在',14,fox)+note('最后 4 只是新来的')
+ if(t.includes('地上有'))return rowPic('树上',6,sticker(8))+rowPic('地上',5,sticker(8))
+ if(t.includes('个红球'))return rowPic('红球',7,'<i class="ball"></i>')+rowPic('蓝球',7,'<i class="ball sky"></i>')
+ if(t.includes('个面包'))return html('bread',repeat(16,i=>'<i class="'+(i<9?'baked':'')+'"></i>'))+note('虚线是还要做的面包')
+ if(t.includes('其余是黄花'))return scene([12,'红花 8 朵'],[13,'黄花 ？朵'])+note('共 13 朵')
+ if(t.includes('个苹果，每'))return html('bundles',repeat(Math.ceil(a/b),i=>tiny(Math.min(b,a-i*b),sticker(4))))
+ if(t.includes('小棒，每'))return html('bundles',repeat(3,i=>tiny(8,'<i class="stick"></i>')))
+ if(t.includes('对齐 35'))return html('colmath','<div>35</div><div>＋ 6</div><div>??</div>')
+ if(t.includes('贴纸'))return scene([7,'送出 18 枚'],[7,'还剩 25 枚'])
+ if(t.includes('颗星'))return scene([t.includes('小熊')?fox:sticker(10),a+' ★'],[t.includes('小熊')?11:8,b+' ★'])
+ if(t.startsWith('红队'))return html('bars','<b>红队 38 人</b><b>蓝队 26 人</b>')
+ if(t.includes('小兔有'))return scene([9,'12 朵'],[12,'多 5 朵'],[fox,'？朵'])
+ if(t.startsWith('小狐有 21'))return two('21 朵','少 6 朵')
+ if(t.startsWith('小狐有 17'))return two('比小鹿多 5 朵，共 17 朵','？朵')
+ if(t.startsWith('红花'))return scene([12,'12 朵'],[13,'少 4 朵'])
+ if(t.includes('读了'))return scene([10,'23 页'],[11,'多读 6 页'])
+ if(t.includes('一队 32'))return html('bars','<b>一队 32 人</b><b>二队少 7 人</b>')
+ if(t.includes('标价'))return scene([6,cardMoney('5 元')])
+ if(t.includes('面额最大'))return html('scene',['20 元','50 元','10 元'].map(cardMoney).join(''))
+ if(t.includes('换几个')||t.includes('换成')||t.includes('多少角'))return html('scene',cardMoney(t.startsWith('2 元')?'2 元 3 角':t.startsWith('20')?'20 元':t.slice(0,3))+'<strong>→</strong>'+cardMoney(t.startsWith('20')?'？张 5 元':t.startsWith('1 角')?'？分':'？角'))
+ if(t.includes('球 9 元'))return scene([6,'7 元'],[art(12),'5 元'],[0,'9 元'])
+ if(t.includes('元的书'))return scene([cardMoney('20 元'),'我有'],[6,'8 元'],[art(12),'5 元'])
+ if(t.includes('小狐 34 分'))return two('34 分','少 8 分')
+ if(t.includes('满 50 元'))return scene([6,'28 元'],[0,'24 元'])+note('满 50 元减 10 元')
+ throw Error('缺少配图 '+t)
+}
+function wiggle(el){
+ if(el.dataset.object==='0')el.animate([{transform:'translateX(0) rotate(0)'},{transform:'translateX(-25%) rotate(-34deg)'},{transform:'translateX(25%) rotate(34deg)'},{transform:'none'}],{duration:900,easing:'ease-in-out'})
+ else el.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg) translateY(-10px)'},{transform:'none'}],450)
+ tune('tap')
+}
+
+const kid=n=>'<span class="kid" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/3+'%" aria-hidden="true"></span>'
+const Q=(title,board,answer,hint,options,explain)=>({title,board,answer,hint,options:options||choices(answer),explain})
+const custom=(type,title,data,hint)=>({type,title,data,hint})
+const story=(title,answer,hint,show=visualize(title))=>Q(title,show,answer,hint)
+const facts=rows=>rows.map(([title,answer,options,hint,board])=>Q(title,board||visualize(title),answer,hint,options))
+const chapters=[[],[]]
+let term=0,chapter
+function unit(label,name,icon){chapter={label,name,icon,lessons:[]};chapters[term].push(chapter)}
+function lesson(name,tasks){chapter.lessons.push({name,tasks})}
+function calc(...rows){return rows.map(([a,b,c=0])=>{
+ let step=x=>x<0||Object.is(x,-0)?' − '+(-x):' ＋ '+x
+ let expr=a+step(b)+(c?step(c):'')
+ let h=c?'从左往右算，先算 '+a+step(b)+'，再用得数'+step(c)+'。':b>0?(a%10+b%10>=10?'先凑成下一个整十数，再加剩下的。':'把几个十、几个一分开算，再合起来。'):(a%10<(-b)%10?'个位不够减，拆开 1 个十来帮忙。':'相同数位上的数相减。')
+ if(a<=10&&a+b<=10&&!c)h=b===0?'加上零或减去零，原来的数不变。':b>0?'从 '+a+' 开始，往后数 '+b+' 个。':'从 '+a+' 开始，往前数 '+(-b)+' 个。'
+ return Q('算一算，得数是多少？',math(expr+' ＝ ?'),a+b+c,h,undefined,expr+' ＝ '+(a+b+c))
+})}
+const compare=(...rows)=>rows.map(([a,b])=>Q('中间应该放哪个符号？',math(a+'　?　'+b),a===b?'＝':a>b?'＞':'＜','开口朝向大数，一样大用等号。',['＞','＜','＝']))
+const seq=(...rows)=>rows.map(([a,d,pos=2])=>Q('按顺序，问号里填几？',html('chips counted',repeat(5,i=>'<b>'+(i===pos?'?':a+i*d)+'</b>')),a+pos*d,'每次'+(d>0?'往后':'往前')+'数 '+Math.abs(d)+'。'))
+const parts=(...rows)=>rows.map(([a,b])=>Q(a+' 可以分成 '+b+' 和几？',pics(a,1)+math(b+' ＋ ? ＝ '+a),a-b,'总数里拿出 '+b+' 个，数一数还剩几个。'))
+const pair=(a,b)=>[Q('两排苹果合起来有几个？',pics(a)+pics(b),a+b,'把两队的数量加起来。',undefined,a+' ＋ '+b+' ＝ '+(a+b)),Q('合起来有 '+(a+b)+' 个，拿走 '+a+' 个，还剩几个？',math((a+b)+' − '+a+' ＝ ?'),b,'从总数里减掉拿走的部分。')]
+const make=(...rows)=>rows.map(([a,b])=>custom('ten',a+' ＋ '+b+'，先填满十格盘',[a,b],'点绿色珠子或把它拖进空格。满 10 后，再加盘外剩下的。'))
+const take=(...rows)=>rows.map(([a,b])=>custom('take',a+' − '+b+'，从十格盘里拿走 '+b+' 颗',[a,b],'把十几拆成 10 和几，先从 10 里减，再加盘外的珠子。'))
+const beads=(...rows)=>rows.map(n=>custom('beads','拨一拨，摆出 '+n,n,'从右往左是个位、十位、百位。1 颗十位珠表示 10。'))
+const writing=(...rows)=>rows.map(n=>custom('write','跟着浅色数字写一写',n,'用手指或鼠标在田字格里描写，写好后对照范字。'))
+const count=(...rows)=>rows.map(n=>custom('count','数一数，一共有几个苹果？',n,'从左到右，每个苹果点一次，再选出总数。'))
+const solid=(...rows)=>rows.map(([n,t,opts,h])=>Q(t,'<canvas class="diagram" data-solid="'+n+'" width="210" height="145"></canvas>',n,h,opts))
+const solids=['正方体','长方体','圆柱','球']
+const cubes=(...rows)=>rows.map(d=>custom('cube','一共用了几块小正方体？',d,'可以转一转，再把每层分开数，别漏掉后面的小方块。'))
+const digit=(...rows)=>rows.map(([a,b])=>custom('column','从个位算起，完成竖式',[a,b],'相同数位对齐。加法满十进一，减法个位不够减就从十位退一。'))
+const coin=(...rows)=>rows.map(([title,cost])=>custom('cash',title,cost,'点面额放入钱袋，点钱袋里的钱可以取回。1 元等于 10 角，1 角等于 10 分。'))
+
+
+const order=(n,k,rev=false)=>custom('order','从'+(rev?'右':'左')+'数，点第 '+k+' 个苹果',[n,k,rev],'先找到起点，起点的苹果是第 1 个。')
+const put=(t,a,b)=>story(t,a,b)
+const cmpOpts=['上面多','下面多','一样多']
+const more=(a,b)=>Q('比一比，哪排苹果多？',lineUp(a,b,()=>sticker(4)),cmpOpts[a===b?2:a>b?0:1],'上下两个苹果配一对，看看哪排有多余的。',cmpOpts)
+const mixed=(a,b)=>html('items',repeat(a,()=>art(1))+repeat(b,()=>art(7)))
+const at=(prompt,answer,list,hint,board)=>Q(prompt,board,answer,hint,list)
+const pattern=(a,b)=>at('照这样排，接下来放什么？',a,['苹果','小狐','奖杯'],'先找重复出现的一组。',html('items',repeat(2,()=>b.map(art).join(''))+'<strong class="fig">?</strong>'))
+const pickShape=n=>Q('这是什么图形？',shape(n),names[n],'留意边的数量、长短和角的样子。',names)
+const num=(a,t,ans)=>story(t,ans,'从右边数第一位是个位，第二位是十位，第三位是百位。',math(a))
+const namesOf=(expr,which,n)=>Q('算式里的'+which+'是多少？',math(expr),n,'加数加加数等于和。被减数减减数等于差。',expr.match(/\d+/g).map(Number))
+const samples=(...args)=>args.map(([a,b])=>Q('找出得数相同的算式',math(a),b,'把每一道算式都算一遍，找出得数相同的。',[b,'1＋2','3＋2']))
+const beans=(...args)=>args.map(([n,p])=>custom('split','把 '+n+' 颗珠子分成两组，左边放 '+p+' 颗',[n,p],'点珠子，把它移到另一边，再数数右边剩下几颗。'))
+const double=(a,b)=>[at('看图，哪道加法表示总数？',a+'＋'+b,[a+'＋'+b,(a+b)+'−'+a,(a+b)+'＋'+b],'把两部分合起来。',mixed(a,b)),at('一共有 '+(a+b)+' 个，拿走 '+b+' 只小狐玩偶，求剩下的数量，选哪道算式？',(a+b)+'−'+b,[(a+b)+'−'+b,a+'＋'+b,(a+b)+'−'+a],'从总数里去掉小狐的数量。',mixed(a,b)),...calc([b,a],[a+b,-a])]
+const flat=['长方形','正方形','圆']
+const noteRow=(items)=>html('items',items.map(art).join(''))
+const table=(n)=>Q('百数表中藏起来的是几？',html('table100',repeat(100,i=>'<b class="'+(i+1===n?'highlight':'')+'">'+(i+1===n?'?':i+1)+'</b>')),n,'横着每格差 1，竖着每格差 10。')
+const nearest=(n)=>Q(n+' 更接近哪个整十数？',math('← '+(n-n%10)+'　'+n+'　'+(n-n%10+10)+' →'),Math.round(n/10)*10,'比一比往前和往后各要走几步。',[n-n%10,n-n%10+10])
+const problem=(a,b)=>[at('从图中选出求总数的算式。',a+'＋'+b,[a+'＋'+b,a+'−'+b,(a+b)+'＋'+a],'两部分合起来用加法。',pics(a)+pics(b)),...calc([a,b])]
+const wNames=['零','一','二','三','四','五','六','七','八','九','十']
+function word(n){if(n===100)return '一百';if(n<=10)return wNames[n];return (n>=20?wNames[Math.floor(n/10)]:'')+'十'+(n%10?wNames[n%10]:'')}
+const read=(...ns)=>ns.map(n=>Q('这个数怎样读？',math(n),word(n),'从最高位读起，末尾的零不用读。',choices(n).map(word)))
+const scale=(...rows)=>rows.map(([a,b,c])=>at('哪一个数比 '+a+c+'？',b[0],b,'先看比它大还是小，再比较相差的多少。',math(a)))
+const match=(n,opts,title,hint)=>at(title,n,opts,hint,visualize(title))
+const unitReview=(tasks)=>lesson('整理和复习',tasks)
+const storyAdd=(a,b)=>put('小狐采了 '+a+' 颗草莓，又采了 '+b+' 颗。现在有几颗？',a+b,'把两次采到的合起来。',5)
+const storySub=(a,b)=>put('篮里有 '+a+' 颗草莓，吃了 '+b+' 颗，还剩几颗？',a-b,'从原来的总数里去掉吃掉的。',5)
+unit('起始活动','数学游戏',0)
+lesson('在校园里找一找',[...count(3,5),Q('图中有几只小狐？',mixed(2,4),4,'只数小狐，每只数一次。'),more(3,4)])
+lesson('在操场上玩一玩',[more(5,3),more(4,4),put('5 只小狐，4 把椅子，每只坐一把。几只没座位？',1,'一把椅子配一只小狐。',7),...seq([1,1])])
+lesson('在教室里认位置',[
+ at('苹果在小狐的哪边？','左边',['左边','右边'],'想一想自己的左手在哪边。',noteRow([1,7])),
+ at('书本在小狐的哪里？','下面',['上面','下面'],'从上往下看。',art(7)+sticker(6)),
+ at('队伍向左走，谁在小狐后面？','苹果',['苹果','奖杯'],'朝着箭头的方向是前面。',html('items','<b class="fig">←</b>'+[6,7,1].map(art).join(''))),
+ at('图里小狐的右边是什么？','书本',['苹果','书本'],'以你看图的方向为准。',html('items',art(1)+art(7)+sticker(6)))])
+lesson('在教室里玩一玩',[order(4,2),order(5,2,true),pickShape(3),pattern('苹果',[1,7])])
+lesson('学习准备与整理',[...facts([['课前要先准备什么？','书本和铅笔',['书本和铅笔','玩具和糖果'],'看看今天要用什么学习。',kid(7)],['同学正在发言，你可以怎样做？','先听，再举手',['直接打断','先听，再举手'],'认真听别人的想法。',kid(7)]]),Q('按种类分一分，一共有几类？',mixed(2,3),2,'把所有苹果放一组，小狐放另一组。')])
+unit('第一单元','5 以内数的认识和加、减法',1)
+lesson('认识 1～5，顺着数和倒着数',[...count(1,2,4),...seq([1,1,3],[5,-1,1]),...read(3,5)])
+lesson('写一写 1～5',writing(1,2,3,4,5))
+lesson('比大小，认识 ＞、＜、＝',[more(2,3),...compare([3,2],[4,5],[3,3])])
+lesson('几个和第几',[order(5,3),order(5,1,true),Q('从左数第 2 个到第 4 个，共几个？',pics(5),3,'两个端点都要数。')])
+lesson('5 以内的分与合',[...beans([3,1],[4,2],[5,3]),...parts([2,1],[5,1],[5,4])])
+lesson('合起来，用加法',[...problem(2,1),...calc([2,2],[3,2]),storyAdd(1,4)])
+lesson('去掉一部分，用减法',[storySub(5,2),...calc([4,-1],[5,-1],[3,-2])])
+lesson('0 的意义和加减法',[put('小狐吃光了苹果，盘里还有几个？',0,'一个也没有，用 0 表示。',7),...writing(0),...calc([4,-4],[3,0],[5,-0],[0,5],[0,0]),...seq([0,1,0])])
+unitReview([order(5,4,true),...parts([5,2]),...compare([0,3]),storySub(5,5),storyAdd(2,3)])
+unit('第二单元','6～10 的认识和加、减法',2)
+lesson('认识 6～9，读数和写数',[...count(6,7,8,9),...writing(6,7,8,9)])
+lesson('数序、比大小和第几',[...seq([5,1],[9,-1,3]),...compare([7,8],[9,6]),order(8,6,true)])
+lesson('6～9 的分与合',[...beans([6,2],[7,3],[8,4],[9,5]),...parts([9,2],[8,6])])
+lesson('6 和 7 的加减法',[...double(4,2),...pair(3,4),...calc([7,-5],[1,6])])
+lesson('8 和 9 的加减法',[...double(5,3),...pair(4,5),...calc([9,-6],[2,7])])
+lesson('一图四式与看图解决问题',[...double(6,3),put('树上原有 8 只鸟，飞走 3 只。树下有 2 只兔子。树上还剩几只鸟？',5,'只找和鸟有关的两个数。',0)])
+lesson('认识 10，找朋友凑成 10',[...count(10),...writing(10),...parts(...range(9).map(i=>[10,i+1]))])
+lesson('10 的加减法',[...pair(4,6),...calc([3,7],[10,-8],[10,-10],[5,5])])
+lesson('连加和连减',calc([2,3,4],[1,6,3],[10,-3,-5],[9,-2,-4]))
+lesson('加减混合与两步故事',[...calc([5,3,-4],[8,-5,6]),put('车上有 7 人，先下去 3 人，又上来 4 人。车上有几人？',8,'先减去下车的人，再加上车的人。',0)])
+unitReview([...parts([9,6]),...calc([5,5,-2],[10,-4,-2]),storyAdd(4,5),storySub(9,2)])
+unit('第三单元','认识立体图形',3)
+lesson('分一分，认识四种立体图形',solid(...solids.map(n=>[n,'这是哪一种立体图形？',solids,'看它有没有平面、曲面，几个面是不是一样。'])))
+lesson('生活中的形状与搭稳积木',facts([['足球最像哪种形状？','球',solids,'从各个方向看都是圆鼓鼓的。'],['这个薯片罐最像哪种形状？','圆柱',solids,'上下是两个一样大的圆，侧面是弯的。'],['这个骰子最像哪种形状？','正方体',solids,'看看它的六个面，是一样大的正方形。'],['长方体盒子怎样放更稳？','大面朝下',['大面朝下','一个角朝下'],'平平的大面贴着桌面更稳。'],['哪种积木横放会滚，竖放能站稳？','圆柱',solids,'想想饮料罐。']]))
+lesson('拼一拼，转一转，数积木',cubes([2,1,1],[2,2,1],[2,2,2],[3,2,2]))
+lesson('拼搭和排列规律',[match('长方体',['球','长方体','圆柱'],'两个一样的小正方体，整面贴紧拼成什么？','看看它是不是变长了。'),pattern('奖杯',[6,7,7]),pattern('小狐',[7,1])])
+unit('第四单元','11～20 的认识',4)
+lesson('10 个一组成 1 个十',[num(10,'1 个十里面有几个一？',10),...beads(10,20),num(20,'20 里面有几个十？',2)])
+lesson('11～20 的组成、读写与数位',[...read(11,14,20),...beads(13,18),...writing(12,19),num(16,'个位上的数字是几？',6),num(15,'十位上的 1 表示多少？',10)])
+lesson('数的顺序、相邻数、大小与远近',[...seq([11,1],[20,-1,1]),...compare([17,16],[12,19]),nearest(13),nearest(18)])
+lesson('十加几和十几加减几',calc([10,7],[18,-8],[19,-10],[12,5],[16,-4],[11,8]))
+lesson('加数、和、被减数、减数与差',[namesOf('12＋5＝17','第二个加数',5),namesOf('10＋4＝14','和',14),namesOf('16−4＝12','被减数',16),namesOf('17−5＝12','减数',5),namesOf('19−6＝13','差',13)])
+lesson('排队问题，数中间和两端',[story('小狐排第 4，小鹿排第 9。它们中间有几个伙伴？',4,'只数第 5、6、7、8 位。'),story('从第 7 棵到第 12 棵树，两头都浇，共浇几棵？',6,'从 7 开始数，数到 12 为止。'),story('前面有 8 人，后面有 5 人，算上自己，这一队有几人？',14,'别忘了自己也占一个位置。')])
+unitReview([...beads(17),...seq([16,1]),...calc([19,-7],[10,6]),...compare([20,12])])
+unit('第五单元','20 以内的进位加法',5)
+lesson('9 加几，动手凑十',make([9,5],[9,7],[9,2],[9,9]))
+lesson('8、7、6 加几',make([8,5],[7,6],[6,8],[8,8]))
+lesson('5、4、3、2 加几',make([5,7],[4,9],[3,8],[2,9]))
+lesson('交换加数与加法表',[...samples(['9＋4','4＋9'],['6＋7','7＋6']),Q('一个加数不变，另一个加数多 1，和多几？',math('8＋5＝13')+math('8＋6＝14'),1,'比较两个得数。'),...calc([8,7],[7,9])])
+lesson('从不同角度求一共',[storyAdd(8,7),story('9 只小狐在跑，6 只在休息。一共有几只？',15,'按活动分成两组，再合起来。'),story('同一群小狐里，8 只背黄包，7 只背蓝包。共有几只？',15,'换一种分法，总数不变。')])
+lesson('求原来有多少',[put('送出 7 本书，还剩 6 本。原来有几本？',13,'送出的和剩下的合起来就是原来的。',12),story('飞走 8 只鸟，还剩 9 只。原来有几只？',17,'把飞走的和剩下的合起来。'),story('来了 4 只小狐，现在有 14 只。原来有几只？',10,'从现在的总数中去掉新来的。')])
+unitReview([...make([7,8]),...calc([9,8],[5,9],[8,6]),storyAdd(9,6)])
+unit('第六单元','复习与关联',6)
+lesson('数与运算',[...seq([19,-1]),...beads(16),...parts([10,7]),...calc([9,6],[10,-6,3])])
+lesson('数量关系与提出问题',[storySub(9,5),storyAdd(8,4),match('一共有几只？',['一共有几只？','飞走了几只？'],'树上有 6 只鸟，地上有 5 只。可以解决哪个问题？','只用已经知道的信息。')])
+lesson('图形的认识',[...solid(['圆柱','认一认，这是什么？',solids,'上下各有一个圆面。']),...cubes([2,1,2]),pattern('小狐',[7,7,6])])
+lesson('应用提升与找规律',[...seq([1,2],[10,2]),...cubes([2,2,2]),story('有 7 个红球，蓝球和红球一样多。合起来有几个球？',14,'两组各 7 个。')])
+term=1
+unit('第一单元','认识平面图形',8)
+lesson('认一认，五种平面图形',range(5).map(pickShape))
+lesson('从立体到平面，描一描',[...['圆柱的底面','正方体的一个面','长方体纸盒上长长的面'].map((s,i)=>at('沿着'+s+'描一圈，得到什么？',flat[2-i],flat,'想想贴着纸的面是什么形状。','<canvas class="diagram" data-solid="'+['圆柱','正方体','长方体'][i]+'" width="210" height="145"></canvas>'))])
+lesson('拼组、折分与七巧板',[custom('puzzle','把两块三角形拼成正方形',0,'点选或拖动三角形，放进形状相同的空位。'),custom('puzzle','把四块三角形拼成一个长方形',1,'先拼两个小正方形，再合起来。'),match(2,[2,3,4],'正方形沿一条对角线剪开，得到几个三角形？','从一个角直直剪到对面的角。'),Q('一副标准七巧板里有几个三角形？','<canvas class="diagram" data-tan width="210" height="210"></canvas>',5,'数一数两块大的、一块中等的和两块小的。')])
+lesson('在点子图上围图形',[0,1,2,4].map(n=>custom('trace','在点子图上连出'+names[n],n,'按虚线依次点亮各个顶点，最后回到起点。')))
+lesson('按特征分类与数图形',[Q('图里有几个三角形？',html('items',[0,2,2,4,3,2].map(shape).join('')),3,'找有三条直边的图形。'),Q('大小和颜色先不管，图里共有几种形状？',html('items',[0,1,2,0,2].map(shape).join('')),3,'形状相同的放一组。'),Q('图中有几条斜边？',shape(4),2,'看看左右两边。')])
+unit('第二单元','20 以内的退位减法',9)
+lesson('十几减 9，破十法',take([12,9],[15,9],[18,9]))
+lesson('十几减 8、7、6',take([13,8],[14,7],[11,6]))
+lesson('十几减 5、4、3、2',take([13,5],[12,4],[11,3],[11,2]))
+lesson('想加算减和连减法',[...parts([13,9],[15,8]),Q('先减到 10，再减几？',math('14 − 6')+note('14 − 4 ＝ 10'),2,'把 6 拆成 4 和几？'),...calc([14,-4,-2],[15,-7])])
+lesson('筛选条件，解决还差多少的问题',[put('要做 16 个面包，已做好 9 个，还要做几个？',7,'目标总数减去做好的个数。',9),story('有 13 朵花，其中 8 朵红花，其余是黄花。送给 3 个班。黄花有几朵？',5,'求黄花数量，用不到班级数。'),storySub(12,7)])
+unitReview([...take([16,8]),...calc([12,-6],[15,-8],[11,-5]),Q('下一道算式的得数是多少？',note('11−9＝2　12−9＝3')+math('13−9＝?'),4,'减数不变，被减数每次多 1。')])
+unit('第三单元','100 以内数的认识',10)
+lesson('数到 100，几个一和几个十',[...seq([28,1],[96,1,4],[60,10,4],[40,5]),num(100,'1 个百里有几个十？',10),story('99 再添 1 是几？',100,'满十个十，就有一百。',math('99 ＋ 1 ＝ ?'))])
+lesson('百位、十位、个位与读写',[...beads(26,60,99,100),...read(30,56,100),...writing(50,82,100),num(72,'7 在十位上，表示多少？',70)])
+lesson('数轴上的位置和估数',[12,36,58,84].map(n=>Q('小旗大约在哪个数的位置？','<div style="width:89%;margin:34px auto;position:relative;height:4px;background:#297b87">'+repeat(11,i=>'<b style="position:absolute;left:'+i*10+'%;transform:translateX(-50%);font-size:13px;top:-5px">|<br>'+i*10+'</b>')+'<b style="position:absolute;left:'+n+'%;top:-36px;font-size:29px;color:#e95a2a;line-height:36px">⚑</b></div>',n,'先看小旗在哪两个整十数之间，再看它靠近哪一端。',[n,n-10,n+10])))
+lesson('数的顺序与百数表',[table(27),table(50),table(81),...seq([98,-1],[12,10])])
+lesson('比大小，接近哪个整十数',[...compare([42,39],[56,59],[70,70],[99,100]),nearest(67),nearest(42)])
+lesson('多一些、少一些、多得多、少得多',scale([28,[31,83,21],'多一些'],[76,[72,12,87],'少一些'],[26,[91,28,15],'多得多'],[88,[21,85,99],'少得多']))
+lesson('估一估，按十个一组数',[Q('每捆有 10 根，还有 2 根散的。小棒总数最接近几？',pics(4,4)+note('还有 2 根散的'),40,'先按整捆估一估。',[20,40,80]),put('67 个苹果，每 10 个装一袋，能装满几袋？',6,'看十位数字。',1),put('67 个苹果，每 10 个装一袋，装满后还剩几个？',7,'看个位数字。',1)])
+lesson('几个十相加减',calc([10,20],[30,-20],[40,50],[90,-40]))
+lesson('整十数加一位数和相应的减法',calc([30,6],[9,70],[46,-6],[46,-40],[90,8]))
+lesson('摆一摆，想一想',[...beads(2,11,20),...range(3).map(i=>Q('用 '+(i+2)+' 颗珠子，在十位和个位能摆出几个不同的数？',art(10),i+3,'十位可以从 0 颗开始，每次多放 1 颗，一直摆到全部放在十位。'))])
+unitReview([table(63),...compare([86,68]),...calc([61,-60],[40,8]),...beads(90)])
+unit('第四单元','100 以内的口算加、减法',11)
+lesson('整十数相加减与算式比大小',[...calc([30,50],[90,-40],[60,40],[100,-20]),...[[39,4,38],[18,20,38],[72,-6,70]].map(([a,b,c])=>at('问号里应该填什么符号？',a+b===c?'＝':a+b>c?'＞':'＜',['＞','＜','＝'],'先计算左边的得数，再和右边的数比较。',math(a+(b>0?'＋':'−')+Math.abs(b)+'　?　'+c)))])
+lesson('两位数加一位数、整十数（不进位）',calc([32,5],[4,53],[25,30],[60,24]))
+lesson('口算两位数加减两位数（不进位、不退位）',calc([24,32],[31,26],[47,-25],[86,-34]))
+lesson('两位数加一位数（进位）',calc([36,7],[58,2],[9,74],[97,3]))
+lesson('两位数减一位数、整十数（不退位）',calc([58,-3],[76,-30],[92,-2],[96,-6]))
+lesson('两位数减一位数（退位）',calc([32,-8],[50,-6],[74,-9],[81,-5]))
+lesson('连续分组与剩余',[put('25 个苹果，每 6 个装一盒，最多装满几盒？',4,'反复减去 6，看看最多能减几次。',1),put('25 个苹果，每 6 个装一盒，装满后剩几个？',1,'4 盒一共装了 24 个。',1),put('24 根小棒，每 8 根一捆，可以捆几捆？',3,'从 24 里连续去掉 8。',4)])
+unitReview([...calc([65,8],[43,-6],[80,-40]),storyAdd(37,9),storySub(60,8)])
+unit('第五单元','100 以内的笔算加、减法',12)
+lesson('相同数位对齐，从个位算起',[match('个位',['个位','十位'],'写竖式时，一位数 6 应该对齐 35 的哪一位？','6 表示 6 个一。'),...digit([35,4],[54,-3])])
+lesson('两位数加两位数（不进位）',digit([24,32],[43,26],[31,45]))
+lesson('两位数加两位数（进位）',digit([26,37],[49,25],[36,44],[58,42]))
+lesson('两位数减两位数（不退位）',digit([58,-23],[76,-34],[89,-49]))
+lesson('两位数减两位数（退位）',digit([52,-26],[80,-43],[61,-54],[93,-55]))
+lesson('检查竖式与生活问题',[at('小狐算 38＋24＝52，哪里错了？','忘了进一',['忘了进一','完全正确'],'个位 8 加 4 满十，十位还要加 1。',math('38 ＋ 24 ＝ 52 ?')),storyAdd(38,24),storySub(83,37)])
+unitReview([...digit([28,36],[70,-42]),...compare([56,65]),storyAdd(47,33)])
+unit('第六单元','数量间的加减关系',13)
+lesson('总数、部分与另一部分',[storyAdd(23,17),storySub(49,16),story('送出了 18 枚贴纸，手里还剩 25 枚，原来有几枚？',43,'把送出的和剩下的合起来。')])
+lesson('相差多少，谁多谁少',[story('小狐有 15 颗星，小熊有 9 颗。小狐多几颗？',6,'把一样多的部分去掉。'),story('小鹿有 24 颗星，小鸟有 31 颗。小鹿少几颗？',7,'用多的减去少的。'),story('红队 38 人，蓝队 26 人。蓝队再来几人就一样多？',12,'两队相差多少，就补多少。')])
+lesson('求比一个数多几或少几的数',[story('小兔有 12 朵花，小狐比它多 5 朵。小狐有几朵？',17,'一样多的部分再加上多出的。'),story('小狐有 21 朵花，小鹿比它少 6 朵。小鹿有几朵？',15,'从 21 里减掉少的部分。'),story('小狐有 17 朵花，比小鹿多 5 朵。小鹿有几朵？',12,'小鹿的花更少，求较小数。')])
+lesson('先求一个量，再求总数',[story('红花 12 朵，黄花比红花少 4 朵。两种花共几朵？',20,'先算黄花有几朵，再加上红花。'),story('小鹿读了 23 页，小熊比它多读 6 页。两人共读几页？',52,'先求小熊读了几页。'),story('一队 32 人，二队比一队少 7 人。两队共几人？',57,'先算 32 减 7，再加 32。')])
+unit('综合实践','欢乐购物街',14)
+lesson('认识人民币与面额',[match('元',['元','角','分'],'标价 5 元，用的是什么单位？','看数字后面的字。'),match('50 元',['20 元','50 元','10 元'],'哪张纸币的面额最大？','单位相同，比较前面的数。'),...coin(['拿出 1 元 5 角',150],['拿出 8 分',8])])
+lesson('元角分换算与换钱',[story('1 元可以换几个 1 角？',10,'10 角正好是 1 元。'),story('1 角可以换几个 1 分？',10,'10 分正好是 1 角。'),story('2 元 3 角等于多少角？',23,'2 元就是 20 角。'),story('20 元换成 5 元，能换几张？',4,'5 元、10 元……一直数到 20 元。')])
+lesson('买家付款与卖家找零',coin(['买本子，正好付 3 元 2 角',320],['买一盒彩笔，付 12 元',1200],['收了 10 元，商品 6 元 5 角，找给顾客多少钱？',350],['收了 20 元，书价 13 元，找给顾客多少钱？',700]))
+lesson('购物预算与记录',[match('书和笔',['书和笔','书和球','笔和球'],'书 7 元，笔 5 元，球 9 元。12 元正好买哪两样？','把每一对价格相加。'),at('一袋苹果 6 元，哪条购物记录正确？','付 10 元，找 4 元',['付 10 元，找 4 元','付 10 元，找 3 元'],'付款减去价格就是找零。',scene([4,'一袋 6 元'])),put('一共有 20 元，买 8 元的书和 5 元的笔，还剩几元？',7,'先算花了多少，再算还剩多少。',12)])
+lesson('人民币小讲堂',facts([['怎样爱护人民币？','平整收好',['随手涂画','平整收好'],'要爱护人民币。',art(14)],['买完东西，怎样检查找零？','价格加找零等于付款',['价格加找零等于付款','只数硬币个数'],'可以用加法检查减法。',art(13)],['人民币上的建筑和风景能帮助我们了解什么？','祖国的名胜',['祖国的名胜','商品的价格'],'找一找纸币上的风景。',cardMoney('山川风景　10 元')]]))
+unit('第七单元','复习与关联',15)
+lesson('数与运算',[table(46),...beads(83),...take([13,7]),...digit([47,25],[60,-24]),...calc([73,9])])
+lesson('数量关系',[storySub(75,28),storyAdd(29,44),story('小狐 34 分，小鹿比小狐少 8 分。小鹿得了几分？',26,'从小狐的成绩减去 8 分。')])
+lesson('图形的认识',[pickShape(4),...solid(['长方体','这是什么立体图形？',solids,'可以看到平平的长方形面。']),custom('puzzle','拼出一个长方形',1,'两两配对，拼成两个小正方形。')])
+lesson('应用提升与综合实践',[put('满 50 元减 10 元。买 28 元和 24 元的两件商品，实付几元？',42,'先相加，看够不够 50 元，再算优惠。',14),...coin(['付款 50 元，消费 42 元，找零多少？',800]),...seq([18,10]),...cubes([2,2,2])])
+
+
+const praise=['答对啦！送你一颗小星星。','太棒了，给你击个掌！','你观察得真仔细！','真不错，你找到答案啦！','做得好，继续加油哦！']
+const again=['没关系，咱们再试一次。','别着急，看看小提示吧。','慢慢来，你可以的。']
+const pass=['闯关成功！这一关的小星星，送给认真思考的你！','太棒啦！又闯过一关，和小狐击个掌吧！','恭喜你！这一关的题目，你都完成啦！','真了不起！这学期的星星，你全部集齐啦！']
+const other=['对啦，足球像球，往哪个方向都能滚。','对啦，薯片罐像圆柱，竖着能站稳，横着能滚动。','真棒，骰子的六个面都是一样大的正方形。','先填满十格盘，再看看外面还剩几颗。','从十里面拿走，再把剩下的两部分合起来。','数完啦。现在，选一选吧！','想一想，应该选哪一个呢？']
+function clean(s){return s.replace(/ /g,'').replace(/＋/g,'加').replace(/−/g,'减').replace(/＝/g,'等于').replace(/\?/g,'几').replace(/＞/g,'大于').replace(/＜/g,'小于').replace(/(\d+)/g,n=>word(+n))}
+function spoken(q){
+ if(q.say)return clean(q.say)
+ const t=q.title, b=(q.board||'').replace(/<[^>]+>/g,' ').trim()
+ let s=t
+ if(t.startsWith('足球'))return '仔细看一看，这个足球，最像哪一种形状呢？'
+ if(q.type==='column')s=q.data[0]+(q.data[1]<0?'减':'加')+Math.abs(q.data[1])+'。'+t+'。'
+ if(q.type==='write')s='伸出小手，跟着浅色的数字，写一写，'+q.data+'。'
+ if(q.type==='count')s='点一点，数一数，一共有几个苹果呢？'
+ if(q.type==='split')s+='。点一点珠子，移到左边吧。'
+ if(q.type==='cash')s+='。点一点，选出合适的钱。'
+ if(t.startsWith('算一算'))s='算一算，'+b+'呢？'
+ if(t.startsWith('中间应该')||t.startsWith('问号里应该'))s='比一比，'+b.replace('?','和')+'。'+t
+ if(t.startsWith('按顺序'))s='按顺序读一读，'+b.split(/\s+/).join('，').replace('?', '空格')+'。空格里填几呢？'
+ if(t.startsWith('找出得数'))s='哪道算式，和'+b+'的得数相同呢？'
+ if(t.startsWith('算式里'))s=b+'。'+t
+ if(t.startsWith('个位上的')||t.startsWith('十位上的'))s='看一看，'+b+'，'+t
+ if(t.startsWith('先减到'))s='十四减六，先减四，得到十。还要再减几呢？'
+ if(t.startsWith('下一道算式'))s='十一减九等于二，十二减九等于三。那么，十三减九等于几呢？'
+ if(t.startsWith('哪张纸币'))s='二十元，五十元，十元。'+t
+ return clean(s)
+}
+const gameVoice=['点一点红苹果，把它们装进篮子。装够了，就点装好了。','找一找，哪件物品和上面的立体图形最像？把它送回家吧。','算一算，点亮写着正确答案的石头，帮小狐过河。','找一找和上面形状相同的图形，点一下，送它回家。','小狐要去购物啦！看一看钱包里的钱，正好可以买哪一样？','你帮小狐拿到了探险徽章！回到岛上看一看吧！','小狐在等你，一起出发吧！','再数数看，少了就添上，多了可以点篮子里的苹果拿回来。']
+const askAmount=n=>'收集'+word(n)+'个苹果。'
+const readChoice=s=>clean(s)+'。'
+
+
+const promptChoice=(n,i)=>word(i+1)+'号，'+clean(String(n)).replace(/[。？]$/,'')+'。'
+const hasWords=q=>q.options?.some(n=>typeof n==='string')
+const journeyLines=['先在小狐这里，集齐星星和徽章，再去下一站吧！','星星集齐啦！再玩一次小游戏，拿到徽章就能出发啦。','拿到徽章啦！把这一站的星星收集齐吧！','这一站通关啦！跟着小狐，去下一站吧！','真棒！整座岛都点亮啦！你最喜欢哪一题呢？讲给家人听吧。','先完成亮起来的这一关吧！','出发啦！','这道题有几个答案可以选。听完，点一下你选的那一张。']
+const hereVoice=name=>'到啦！欢迎来到'+name+'。'
+const mapTalk=(j,n)=>'第'+word(j+1)+'站，'+n+'。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。'
+
+;(()=>{
+  const add=(j,k,...tasks)=>chapters[0][j].lessons[k].tasks.push(...tasks)
+  const readAs=(q,say)=>({...q,say})
+  const grid=(cols,cells,w=340)=>'<div style="display:grid;grid-template-columns:repeat('+cols+',minmax(0,1fr));width:min(100%,'+w+'px);gap:3px;align-items:center">'+cells+'</div>'
+  const tile=(value,hot=false)=>'<b style="font-size:clamp(16px,4vw,21px);background:'+(hot?'#ffe2a0':'white')+';padding:4px 0;border-radius:7px">'+value+'</b>'
+  const icon=n=>sticker(n).replace('style="','style="width:100%;')
+  const strip=items=>grid(items.length,items.map(icon).join(''),items.length*68)
+  const figurine=(s,w=310,h=90)=>'<svg style="width:min(100%,'+w+'px);display:block" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+s+'</svg>'
+  const spot=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'
+  const label=(x,y,n,c='#254466')=>'<text font-size="20" font-weight="bold" fill="'+c+'" x="'+x+'" y="'+y+'" text-anchor="middle">'+n+'</text>'
+  const blue='#259dd9',red='#ed6651',mint='#19ac86'
+  const ruler=(base,blank)=>figurine('<rect x="2" y="15" width="306" height="68" rx="8" fill="#ffe59f"/>'+repeat(26,i=>'<path d="M'+(20+i*10.8)+' 15v'+(i%5?11:24)+'" stroke="#72421a" stroke-width="2"/>')+repeat(6,i=>label(20+54*i,65,base+i===blank?'?':base+i,base+i===blank?'#a52d26':'#254466')))
+  const discs=(n,r,b=0)=>grid(5,repeat(n,i=>'<i style="display:block;aspect-ratio:1;border-radius:50%;width:80%;margin:4px auto;background:'+(i<r?red:i<r+b?blue:'#fff')+';border:2px solid #6094ae"></i>'),260)
+  const pieces=(sum,gap)=>grid(2,repeat(sum-1,i=>tile(i+1)+tile(i+1===gap?'?':sum-1-i,true)),190)
+  const gap=(top,bottom)=>html('equation',top)+html('equation',bottom)
+  const chart=(sign,a,b)=>grid(5,repeat(25,i=>{
+    const row=Math.floor(i/5),col=i%5
+    if(!row||!col)return tile(row?a+row-1:col?b+col-1:sign,true)
+    const result=a+row-1+(sign==='＋'?1:-1)*(b+col-1)
+    return tile(i===13?'?':result,i===13)
+  }),315)
+
+  // 数学游戏。按规则行动、对应、定位。
+  add(0,0,Q('小鸟站在从左数第几格？',strip([9,10,8,11]),3,'左边的小兔站在第一格。',[2,3,4]))
+  add(0,1,Q('见到红花拍一下手，一共拍几下？',strip([12,13,12,12,13]),3,'看见黄花就停一下，只数红花。',[2,3,4]))
+  add(0,2,Q('小熊在小兔的前面。它们中间有几只小动物？',strip([11,8,10,9]),2,'小熊和小兔都不用数。',[1,2,3]))
+  add(0,3,Q('从左边数，前 3 个格子里有几个苹果？',strip([4,4,5,4,5]),2,'先用手指遮住最后两个格子。',[1,2,3]))
+  add(0,4,Q('书本放在左上角。右下角有几颗星星？',grid(2,icon(6)+icon(0)+icon(4)+strip([7,7]),196),2,'从足球下面找一找。',[1,2,3]))
+
+  // 5 以内。接着数、倒着数、分合表、数尺。
+  add(1,0,Q('五格里还有几个空位？',discs(5,3),2,'只数白色的圈。',[1,2,3]))
+  add(1,2,Q('每只兔子分一颗草莓，还缺几颗？',grid(4,repeat(4,()=>icon(9))+repeat(2,()=>icon(5)),245),2,'上下对起来看，几只兔子还没有草莓？',[1,2,3]))
+  add(1,4,Q('每行合起来是 5。问号里填几？',pieces(5,2),3,'左边每次多一个，右边就少一个。',[2,3,4]))
+  add(1,5,Q('从 3 开始，再往后数 2 个数，数到几？',html('chips counted',tile(3)+tile('→')+tile(4)+tile('→')+tile('?',true)),5,'三的后面是四，再接着数一个。',[3,4,5]))
+  add(1,6,Q('5 只小鸟飞走 2 只，还剩几只？',rowPic('原有',5,sticker(8),2),3,'从五往回数两步，划掉的两只飞走了。',[2,3,4],'5 − 2 ＝ 3'))
+  add(1,7,Q('尺子从几开始？',ruler(0,0),0,'看一看，一前面的数是什么？',[0,1,2],'尺子上的 0 表示起点。'))
+  add(1,8,readAs(Q('加号后面填几？',discs(5,2,3)+math('2 ＋ ? ＝ 5'),3,'两颗红珠子和几颗蓝珠子合起来是五颗？',[2,3,4]),'二加几等于五？看一看红珠子和蓝珠子。'))
+
+  // 6～10。五和几、有序分、数的组成与算式关系、过程检查。
+  add(2,0,Q('上面 5 颗，下面 3 颗。合起来有几颗？',discs(10,5,3),8,'从五接着数下面的三颗蓝珠子。',[7,8,9]))
+  add(2,1,Q('9 前面的一个数是几？',ruler(5,8),8,'在数尺上从九往左走一格。',[7,8,10]))
+  add(2,2,Q('每行合起来是 6。问号里填几？',pieces(6,4),2,'数一数黄色格子里的数，每次少几？',[1,2,3]),
+    readAs(Q('把两边换一换，问号里填几？',gap('8 ＝ 3 ＋ 5','8 ＝ 5 ＋ ?'),3,'两个数换个位置，合起来的数量不变。',[2,3,4]),'八可以分成三和五。换一换，八还可以分成五和几？'))
+  add(2,3,readAs(Q('哪一个数不见了？',gap('7 − 4 ＝ 3','7 − ? ＝ 4'),3,'七可以分成四和几？',[2,3,5]),'七减四等于三，那么，七减几等于四？'))
+  add(2,5,readAs(Q('篮子里有几颗草莓？',scene([5,'盘中 3 颗'],[art(5),'篮里 ？颗'])+note('一共 8 颗'),5,'总数里去掉盘子里的三颗。',[3,5,8],'8 − 3 ＝ 5'),'盘子和篮子里一共有八颗草莓，盘子里有三颗。篮子里有几颗？'),
+    readAs(Q('检查一下，两部分合起来应该是几？',gap('9 − 4 ＝ 5','5 ＋ 4 ＝ ?'),9,'把拿走的和剩下的合起来，检查是不是原来的总数。',[8,9,10]),'小狐算出九减四等于五。再把五和四加起来，应该得到几？'))
+  add(2,7,Q('十格盘里还要添几颗才满？',discs(10,7),3,'先数空格，再想七和几能凑成十。',[2,3,4]))
+  add(2,8,readAs(Q('先算第一步，得几？',gap('<span style="border-bottom:4px solid '+mint+'">2 ＋ 4</span> ＋ 3','?　 ＋ 3'),6,'只算绿线上的两个数。',[6,7,9]),'二加四再加三，只算第一步，得几？'),
+    Q('9 本书先借走 2 本，再借走 3 本，还剩几本？',rowPic('原有',9,sticker(6),5),4,'先从九里拿走两本，再从剩下的里面拿走三本。',[3,4,5],'9 − 2 − 3 ＝ 4'))
+  add(2,9,readAs(Q('第一步算好后，还剩几个？',gap('<span style="border-bottom:4px solid '+mint+'">8 − 3</span> ＋ 2','?　 ＋ 2'),5,'加减混合也从左往右算。',[3,5,7]),'八减三再加二。先算八减三，还剩几个？'))
+  add(2,10,Q('减法表的问号里填几？',chart('−',7,1),5,'看问号左边这一行的第一个数，减去上面这一列的第一个数。',[4,5,6],'8 − 3 ＝ 5'))
+
+  // 分类与形状规律，判断拼搭所需的最少积木。
+  add(3,0,Q('同样的形状放一组，可以分成几组？',strip([0,1,2,0,1]),3,'足球、罐子和盒子的形状各不相同。',[2,3,4]))
+  const block=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'"/>'
+  const towers=figurine(
+    block(10,91,74,24,blue)+block(10,65,74,24,red)+
+    block(117,91,74,24,blue)+block(142,15,24,74,red)+
+    spot(264,98,17,mint)+block(227,55,74,24,red)+
+    '<path d="M5 117h300" stroke="#895024" stroke-width="4"/>'+label(47,144,'1')+label(154,144,'2')+label(264,144,'3'),310,150)
+  add(3,1,Q('选一选，哪一座搭得稳，还比第 1 座高？',towers,2,'先看下面的积木会不会滚，再比一比谁高。',[1,2,3],'底部放得平稳，上面的积木竖起来就更高。'))
+  add(3,3,Q('照上面的顺序摆，第 6 个要选下面的几号物品？',grid(6,[0,2,2,0,2].map(icon).join('')+tile('?',true))+grid(3,[1,0,2].map(icon).join('')+[1,2,3].map(i=>tile(i)).join(''),210),3,'每三个物品一组，先放一个球，接着放两个盒子。',[1,2,3],'第 6 个是盒子，像长方体。'))
+
+  // 11～20。小棒、计数单位、数尺、相邻位置。
+  const bundle=figurine(repeat(10,i=>'<rect x="'+(11+i*8)+'" y="7" width="6" height="76" rx="3" fill="#e58b33"/>')+'<rect x="8" y="39" width="84" height="13" rx="5" fill="#209ada"/>'+repeat(4,i=>'<rect x="'+(124+i*18)+'" y="7" width="7" height="76" rx="3" fill="#e58b33"/>'),200,90)
+  add(4,0,Q('一捆是 10 根。这里一共几根小棒？',bundle,14,'先数一捆，再从十接着数旁边散开的小棒。',[11,14,15]),
+    Q('1 个十，0 个一，写成几？',math('1 个十 ＋ 0 个一'),10,'十位写一，个位上没有散的，用零占位。',[1,10,11]))
+  add(4,1,Q('红色的 1 表示多少？',math('<span style="color:#cb352c">1</span>1'),10,'从右边看，第一位是个位，第二位是十位。',[1,10,11],'左边的 1 表示 1 个十，右边的 1 表示 1 个一。'))
+  add(4,2,Q('数尺上的 16 再往右走一格，是几？',ruler(14,17),17,'往右走一格，数就多一。',[15,17,18]))
+  add(4,3,...calc([6,10],[14,-10]))
+  add(4,4,namesOf('11＋7＝18','第一个加数',11))
+  add(4,5,Q('第 11 个和第 16 个之间，有几个伙伴？',
+    figurine(repeat(6,i=>spot(23+52*i,27,15,i===0||i===5?red:blue)+label(23+52*i,75,11+i))),4,'两头的红点不算，只数中间的蓝点。',[4,5,6]))
+
+  // 凑十的中间步骤、交换加数、同图不同分法。
+  add(5,0,readAs(Q('先凑成 10，外面还剩几颗？',discs(10,9)+discs(4,0,4),3,'先从四颗蓝珠子里借一颗填满十格。',[2,3,4],'9 ＋ 4 ＝ 10 ＋ 3'),'九加四。先把十格盘填满，外面还剩几颗蓝珠子？'))
+  add(5,1,readAs(Q('把 7 分成 2 和几？',gap('8 ＋ 7','8 ＋ 2 ＋ ?'),5,'八和二先凑十，七拿出二以后还剩几？',[4,5,6]),'八加七。先让八凑成十，需要把七分成二和几？'))
+  add(5,2,readAs(Q('让 9 先凑成 10，4 要拿出几？',gap('4 ＋ 9 ＝ 9 ＋ 4','9 ＋ ? ＝ 10'),1,'九再添几就到十？',[1,2,3]),'四加九，换成九加四。从四里拿出几，可以先让九凑成十？'))
+  add(5,3,readAs(Q('每道题的得数都是 13，问号填几？',gap('9 ＋ 4　　8 ＋ 5','7 ＋ 6　　6 ＋ ?'),7,'前一个加数少一，另一个就要多一。',[6,7,8]),'这四道加法的得数都是十三。最后一道，六加几等于十三？'))
+  const flowers=grid(6,[12,12,12,12,13,13,12,12,12,13,13,13].map(icon).join(''),285)
+  add(5,4,Q('按排看，每排 6 朵，两排共有几朵？',flowers,12,'数完上面六朵，再加下面六朵。',[11,12,13],'6 ＋ 6 ＝ 12'),
+    Q('换种分法，7 朵红花和几朵黄花合起来是 12 朵？',flowers,5,'把两排黄花放在一起数。',[4,5,6],'7 ＋ 5 ＝ 12，花的总数不变。'))
+
+  // 复习与关联。数表上下左右相邻规律、加法表、拼成更大的正方体。
+  const stair=grid(10,repeat(100,i=>{
+    const n=1+Math.floor(i/10)+i%10
+    return '<b style="font-size:clamp(13px,3.5vw,18px);background:'+(i===75?'#ffbd47':n===13?'#b5f1e5':'white')+';border-radius:4px">'+(i===75?'?':n)+'</b>'
+  }),355)
+  add(6,0,Q('数表里，向右走一格，数会多几？',stair,1,'先看第一行，再看第二行。',[1,2,10]))
+  add(6,2,Q('用一样大的小正方体拼成一个更大的正方体，至少需要几块？',
+    figurine(repeat(2,i=>repeat(4,k=>'<rect x="'+(32+136*i+38*(k%2))+'" y="'+(6+38*Math.floor(k/2))+'" width="36" height="36" rx="3" fill="'+(i?mint:blue)+'"/>'))+label(138,52,'＋'),276,90)+note('每层摆成正方形，叠两层'),8,'每层摆两排，每排两块，最少要叠两层。',[4,6,8],'4 ＋ 4 ＝ 8'))
+  add(6,3,Q('从上往下数第 8 行，从左往右第 6 格，应该填几？',stair,13,'从这一行的第一个数开始，往右每走一格多一。',[12,13,14],'同样的数排成一条斜线。'),
+    Q('加法表的问号里填几？',chart('＋',6,2),11,'把问号左边的行头和上面的列头相加。',[10,11,12],'7 ＋ 4 ＝ 11'))
+})()
+
+// 人教版一年级下册，按现有关卡补充练习。
+;(()=>{
+ const add=(j,k,...qs)=>chapters[1][j].lessons[k].tasks.push(...qs)
+ const voiced=(q,say)=>Object.assign(q,{say})
+ const draw=(body,w=240,h=130)=>'<svg viewBox="0 0 '+w+' '+h+'" style="width:min(100%,'+w+'px)" aria-hidden="true">'+body+'</svg>'
+ const cards=(...nums)=>html('chips counted',nums.map(n=>'<b>'+n+'</b>').join(''))
+ const blank='<span style="color:#bd4917">?</span>'
+ const vertical=(a,sign,b,c)=>html('colmath','<div>'+a+'</div><div>'+sign+b+'</div><div>'+c+'</div>')
+
+ // 1—7 页。对折、拼图、七巧板、图案规律。
+ add(0,2,
+  Q('正方形沿虚线对折，折好后像什么图形？',draw('<rect x="60" y="5" width="120" height="120" rx="1" fill="#29b99d"/><path d="M120 5v120" stroke="white" stroke-width="4" stroke-dasharray="8 5"/><path d="M88 58Q120 32 150 58l-14-2m14 2l-3-13" stroke="#163e5a" stroke-width="4" fill="none"/>'),'长方形','想一想，左边盖住右边后，露出的那一半是什么形状？',['长方形','正方形','三角形']),
+  Q('这两块三角形合在一起，外面一圈是什么形状？',draw('<path fill="#fc9c48" d="M80 14H225L15 116Z"/><path fill="#1eaa99" d="M15 116H160L225 14Z"/><path d="M15 116L225 14" fill="none" stroke="white" stroke-width="3"/>'),'平行四边形','沿最外面走一圈。看看上面和下面，再看两条斜边。',['三角形','平行四边形','长方形']),
+  Q('用这两块一样的三角形拼在一起，外面有几条直边？',draw('<path fill="#ef8649" d="M18 116L120 14V116Z"/><path fill="#199aab" d="M120 14V116H222Z"/><path d="M120 14V116" stroke="white" stroke-width="3"/>'),3,'中间白线是拼缝，最下面连起来是一条直边。',[3,4,5],'拼出一个大三角形，外面有 3 条直边。'))
+ add(0,4,Q('照这样排，问号处放什么图形？',draw(repeat(2,i=>'<g transform="translate('+(i*120)+' 0)"><circle cx="20" cy="24" r="16" fill="#ef765a"/><path fill="#4a84d7" d="M60 7L77 40H43Z"/><rect x="84" y="8" width="32" height="32" fill="#2ca88d"/></g>')+'<circle cx="260" cy="24" r="16" fill="#ef765a"/><text x="288" y="35" fill="#9b530d" font-size="30">?</text>',320,48),'三角形','看第一个圆的后面跟着谁。',['圆','三角形','正方形']))
+
+ // 8—22 页。想加算减、同数相减规律、混合计算、读表、间隔和排队。
+ add(1,0,voiced(Q('想加法，算减法。问号里填几？',math('9 ＋ 8 ＝ 17')+math('17 − 8 ＝ ?'),9,'两个数加起来是总数，从总数里减去一个，还剩另一个。',[7,8,9]),'九加八等于十七。想一想，十七减八等于几？'))
+ add(1,3,...calc([8,6,-9],[13,-7,5]))
+ add(1,4,
+  Q('看借书记录，故事书还剩几本？',draw('<rect x="0" width="300" height="119" rx="10" fill="#fff"/><rect x="0" y="40" width="300" height="40" fill="#ffecb4"/>'+[['书名','原有','借出','还剩'],['故事书',14,8,'?'],['图画书',16,7,9]].map((row,i)=>row.map((v,j)=>'<text x="'+(46+72*j)+'" y="'+(27+40*i)+'" text-anchor="middle" font-size="19" fill="#174967">'+v+'</text>').join('')).join(''),300,120),6,'沿着故事书这一行，从原有的本数里减去借出的本数。',[5,6,9],'14 − 8 ＝ 6（本）'),
+  Q('一排有 14 人。小狐左边有 8 人，右边有几人？',scene([tiny(8,'<i></i>'),'8 人'],[art(7),'小狐'],[blank,'？人']),5,'从整排人数里，先去掉左边的，再去掉小狐自己。',[5,6,7],'14 − 8 − 1 ＝ 5（人）'))
+ add(1,5,
+  voiced(Q('两边得数相同，问号里填几？',math('13 − 6 ＝ 14 − ?'),7,'左边第一个数增加了 1，要让得数不变，减去的数也要增加 1。',[5,6,7]),'十三减六，和十四减几的得数一样？'),
+  Q('每两朵相邻的红花中间，放一朵黄花。要几朵黄花？',draw(repeat(8,i=>'<g transform="translate('+(20+40*i)+',29)"><path stroke="#2b9e61" stroke-width="4" d="M0 0V25"/>'+repeat(5,j=>'<circle transform="rotate('+(j*72)+')" cy="-9" r="7" fill="#f76352"/>')+'<circle r="6" fill="#ffc83b"/></g>'),320,65),7,'数一数花与花之间的空隙，两端不放。',[6,7,8],'8 朵红花的中间有 7 个空隙。'))
+
+ // 23—42 页。满十、数的组成、数字卡片、百数表局部、估数和有序思考。
+ const dots=(n,color)=>repeat(n,i=>'<circle cx="'+(12+i%5*20)+'" cy="'+(12+Math.floor(i/5)*20)+'" r="7.5" fill="'+color+'"/>')
+ const bundle=n=>draw(repeat(Math.ceil(n/10),i=>'<g transform="translate('+(i%3*108)+' '+(Math.floor(i/3)*52)+')"><rect width="104" height="44" rx="11" fill="#fff" stroke="#6db8ae"/>'+dots(Math.min(10,n-i*10),i===Math.floor(n/10)?'#f8a034':'#189f93')+'</g>'),324,100)
+ add(2,0,
+  Q('每个满框有 10 颗珠子。一共有多少颗？',bundle(46),46,'先数有几个满框，再数不满一框的珠子。',[40,46,64],'4 个十和 6 个一合起来是 46。'),
+  Q('再添几颗，正好是 30 颗？',bundle(27),3,'看看最后一框里还有几个空位。',[2,3,7],'27 ＋ 3 ＝ 30。'))
+ add(2,1,
+  Q('五个十，一个一也没有。写成哪个数？',bundle(50),50,'十位上写几个十，个位上没有，也要写一个零。',[5,50,51]),
+  Q('选出十位和个位上的数字加起来等于 9 的数。',math('□ ＋ □ ＝ 9'),63,'把每张卡片的两个数字分别加一加。',[53,63,73]))
+ add(2,3,Q('百数表的一小块。问号里填几？','<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">'+[36,37,38,46,47,48,56,57,'?'].map(n=>'<b style="font-size:23px;padding:5px 14px;background:#fff;border-radius:9px">'+n+'</b>').join('')+'</div>',58,'右边比左边多 1，下边比上边多 10。',[49,58,68]))
+ add(2,4,
+  Q('这两张卡片都用上，能摆出的最大两位数是几？',cards(3,8),83,'让大的数字站在十位上。',[38,83,88]),
+  Q('按从小到大排，哪一个数排在中间？',cards(63,36,60),60,'先看十位，十位一样大，再看个位。',[36,60,63]))
+ add(2,6,Q('左边有 10 颗。估一估，右边大约有多少颗？',draw('<g transform="translate(3 41)">'+dots(10,'#2b9d90')+'</g><text x="52" y="114" text-anchor="middle" font-size="20" fill="#255a74">10</text><path d="M118 6V124" stroke="#95c5d4" stroke-width="2" stroke-dasharray="5 4"/>'+repeat(39,i=>'<circle cx="'+(142+i%8*20+Math.sin(i)*3)+'" cy="'+(19+Math.floor(i/8)*22+Math.cos(i)*4)+'" r="7.5" fill="#2b9d90"/>'),306,132),40,'看看右边大约有几组这样的十颗。',[10,40,90],'右边有 39 颗，大约是 40 颗。'))
+ add(2,9,Q('用 9 颗珠子，在十位和个位能摆出几个不同的数？',draw('<g transform="translate(15 23)">'+dots(9,'#1a9b8f')+'</g><path d="M155 4V70M228 4V70" stroke="#ce9053" stroke-width="7"/><path d="M123 70H260" stroke="#245972" stroke-width="8"/><text x="135" y="100" font-size="20" fill="#245972">十位　 个位</text>',266,110),10,'十位上可以放零颗、一颗，一直到九颗。别忘了零颗也算一种。',[8,9,10],'可以摆出 9、18、27、36、45、54、63、72、81、90。'))
+
+ // 43—55 页。说清口算方法、相同加数连加、按条件选组合。
+ add(3,3,voiced(Q('先把 38 凑成 40，还要加几？',math('38 ＋ 7')+math('40 ＋ ?'),5,'把七拆开，先给三十八补足四十。',[2,5,7],'7 分成 2 和 5，40 ＋ 5 ＝ 45。'),'三十八加七。先把三十八凑成四十，还要加几？'))
+ add(3,5,voiced(Q('从十位拿出 1 个十，和个位合在一起是几？',math('54 − 8')+math('54 ＝ 40 ＋ ?'),14,'把一个十和四个一合起来。',[4,10,14],'先算 14 − 8 ＝ 6，再算 40 ＋ 6 ＝ 46。'),'五十四减八。先从十位拿出一个十，和个位上的四合起来是几？'))
+ add(3,6,
+  Q('每盒装 7 颗草莓，3 盒共有几颗？',html('bundles',repeat(3,()=>tiny(7,sticker(5)))),21,'把每盒的草莓数一个一个加起来。',[10,14,21],'7 ＋ 7 ＋ 7 ＝ 21（颗）'),
+  Q('车里有 48 个空座。小兔班有 23 人，再来哪个班能一起坐下？',scene([9,'23 人'],[14,'48 个空座']),24,'先留出小兔班的座位，再看剩下的空座够哪个班坐。',[24,26,28],'48 − 23 ＝ 25，24 人的班坐得下。'))
+
+ // 56—68 页。个位对齐、进退位、补竖式、比较两道算式、验算。
+ add(4,0,...digit([7,35],[42,-6]))
+ add(4,2,voiced(Q('被挡住的个位数字是几？',vertical('3'+blank,'＋',26,64),8,'个位和六相加，得数的个位是四，别忘了向十位进一。',[2,4,8],'8 ＋ 6 ＝ 14，所以 38 ＋ 26 ＝ 64。'),'看竖式，一个三十几的数，加二十六，等于六十四。被挡住的个位数字是几？'))
+ add(4,5,voiced(Q('小狐忘了退位，正确的得数是多少？',vertical(70,'−',34,'<s>46</s>'),36,'个位不够减，从十位退一。十位还剩几个十？',[36,44,46],'10 − 4 ＝ 6，6 个十减 3 个十是 3 个十。'),'小狐算七十减三十四，忘了在十位减去借走的一个十。正确的得数是多少？'))
+ add(4,6,
+  voiced(Q('左右各算一算，中间放哪个符号？',html('equation','37 ＋ 18　?　81 − 26'),'＝','两边分别算出得数，再比较大小。',['＞','＜','＝'],'两边都是 55。'),'三十七加十八，和八十一减二十六，比一比，中间放哪个符号？'),
+  voiced(Q('用上面的加法，帮下面的减法找答案。',math('27 ＋ 35 ＝ 62')+math('62 − 27 ＝ ?'),35,'从两个数的和里减去一个数，得到另一个数。',[27,35,45]),'二十七加三十五等于六十二。六十二减二十七等于几？'))
+
+ // 69—76 页。逆向求部分、用图比较、逆向求多、前后相连的两个问题。
+ const strip=(first,second)=>'<div style="width:min(100%,290px)">'+[[first,'#b0e8d9','78%'],[second,'#ffdc96','100%']].map(([n,bg,w])=>'<div style="font-weight:bold;font-size:18px;margin:7px 0;padding:6px 3px;border-radius:8px;width:'+w+';background:'+bg+'">'+n+'</div>').join('')+'</div>'
+ add(5,0,Q('原来有 54 本书，借走一些，还剩 29 本。借走几本？',scene([6,'原有 54 本'],[6,'剩 29 本']),25,'借走的和剩下的合起来是原来的本数。',[25,35,83],'54 − 29 ＝ 25（本）'))
+ add(5,1,Q('红队比蓝队多 7 人。蓝队比红队少几人？',strip('蓝队','红队　多 7 人'),7,'多出来的一段和少的那一段一样长。',[0,7,14],'红队多 7 人，也就是蓝队少 7 人。'))
+ add(5,2,Q('小兔有 18 颗星，比小熊少 6 颗。小熊有几颗？',strip('小兔 18 颗','小熊　？颗'),24,'小兔少，小熊就多。把少的六颗补上。',[12,18,24],'18 ＋ 6 ＝ 24（颗）'))
+ add(5,3,Q('小鹿有 26 颗星。小兔比小鹿少 7 颗，小熊比小兔多 3 颗。小熊有几颗？',scene([10,'26 颗'],[9,'少 7 颗'],[11,'再多 3 颗']),22,'先算小兔有几颗，再从小兔的数量往上加。',[16,22,29],'26 − 7 ＝ 19，19 ＋ 3 ＝ 22（颗）'))
+
+ // 77—82 页。认钱、换钱、卖家记账、同一预算多种买法。
+ const coinPic=s=>'<span style="display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:4px double #a67937;background:#ffdd96;font-weight:bold;font-size:16px;color:#5e410e">'+s+'</span>'
+ add(6,0,Q('把纸币和硬币合起来，一共是几角？',html('scene',cardMoney('1 元')+coinPic('5 角')+coinPic('1 角')),16,'先把一元换成角，再把硬币加上去。',[7,15,16],'10 角 ＋ 5 角 ＋ 1 角 ＝ 16 角。'))
+ add(6,1,Q('用 1 张 5 元和几张 1 元，能换 1 张 10 元？',html('scene',cardMoney('5 元')+'＋'+cardMoney('？张 1 元'))+note('共 10 元'),5,'从十元里去掉五元，剩下的都用一元来凑。',[4,5,10],'1 张 5 元和 5 张 1 元正好是 10 元。'))
+ add(6,3,
+  Q('小狐卖出一本书，收了 20 元，找回 7 元。这本书卖了几元？',scene([6,'售价 ？元'],[cardMoney('20 元'),'收钱'],[cardMoney('7 元'),'找零']),13,'从收到的钱里，去掉找给顾客的钱。',[7,13,27],'20 − 7 ＝ 13（元）'),
+  Q('从这四件商品里选两件，正好花 14 元。有几种选法？',scene([4,'4 元'],[6,'6 元'],[0,'8 元'],[11,'10 元']),2,'从最便宜的开始搭配。交换两件的顺序，只算一种。',[1,2,3],'4 ＋ 10 ＝ 14，6 ＋ 8 ＝ 14，共两种。'))
+
+ // 83—89 页。从零开始的百数表、混合计算、规律与图形综合。
+ add(7,0,
+  Q('这张表从 0 开始。第 4 行从右数第 3 个数是几？',html('table100',repeat(100,i=>'<b class="'+(i===37?'highlight':'')+'">'+(i===37?'?':i)+'</b>')),37,'最上面是第一行。找到第四行，最右边的数是三十九。',[36,37,38],'第 4 行从右数，依次是 39、38、37。'),
+  ...calc([64,-27,16],[83,-25,-19]))
+ add(7,3,
+  ...seq([85,-5,3]),
+  Q('每辆小车用 2 个圆。摆 4 辆小车，已有 5 个圆，还缺几个？',draw(repeat(4,i=>'<g transform="translate('+(i*79+4)+' 8)"><rect y="15" width="66" height="24" rx="4" fill="#3098b4"/><rect x="11" width="40" height="21" rx="3" fill="#f0ae38"/>'+[16,50].map((x,j)=>'<circle cx="'+x+'" cy="39" r="10" fill="'+(2*i+j<5?'#214465':'white')+'" stroke="#214465" stroke-width="2" stroke-dasharray="4 2"/>').join('')+'</g>'),316,66),3,'数一数轮子的位置，再减去已经有的圆。',[2,3,5],'2 ＋ 2 ＋ 2 ＋ 2 ＝ 8，8 − 5 ＝ 3（个）'))
+})()
+
+const family=[
+ ['和家人轮流发口令。举起右手，摸摸左耳，再说说自己的前面、后面分别有什么。','拿五支笔，分给两个人，每人至少一支。按顺序摆一摆，说说有几种分法。','拿六个圆片，正面朝上四个，反面朝上两个。看着圆片，说出两道加法和两道减法。','找一找家里能滚动的物品。试着把它们搭在一起，怎样放得又高又稳？','把十根小棒捆成一捆，再添三根。说说写数时，哪个数字表示一捆，哪个表示三根。','摆出九颗红豆和六颗绿豆。移动一颗绿豆凑成十，再换一种方法算一算。','挑一道你最喜欢的题，先说知道了什么，再说你是怎样想的。让家人也出一道吧。'],
+ ['用纸描一描盒子的面。再把正方形纸沿不同的方向对折，比一比能折出哪些图形。','拿出十三根小棒，去掉八根。先试试破十法，再用加法检查。','抓一把小棒，先估计有多少根。再十根一捆数一数，看看估得准不准。','和家人轮流出一道口算题。讲一讲你是怎样把几十和几分开算的。','在方格纸上竖着写一道两位数加法，用减法检查。说一说个位满十了怎么办。','画两排小星星，一排八颗，一排五颗。你能提出两个不同的数学问题吗？','在家里开个小商店，给物品标价。轮流当顾客和店员，付钱、找零，再把买卖记下来。','选一张做过的题卡，换几个数，给家人讲一个新的数学故事。']
+]
+const yearTopics=[
+ ['数数与对应、前后左右、听口令、学习准备','读写与顺序、大小和序数、分合、加减含义、0 和起点','6～10 的组成、一图四式、连加连减、混合运算、信息筛选','辨认和分类、滚动与稳定、拼搭、数积木、排列规律','十进制、十位和个位、数尺、算式各部分、排队','接着数、凑十法、交换加数、加法表、求一共与原来','数表与运算、提问与解题、图形、规律与拼搭'],
+ ['平面图形、描面、分类、拼折、七巧板、点子图','破十法、想加算减、连减法、退位减法表、筛选条件','计数单位、读写、百数表、估数、比较、整十数、摆珠','整十数、两位数口算、进位与退位、连续分组','数位对齐、从个位算、进位和退位、验算、实际问题','整体与部分、相差、比多比少、逆向思考、两步问题','人民币面额与换算、付款找零、预算、记录、爱护人民币','数与运算、数量关系、图形、规律和综合应用']
+]
+;(()=>{
+ const top=chapters[0],bottom=chapters[1]
+ const strips=n=>html('bundles',repeat(n,()=>html('tens',repeat(10,()=>'<i class="stick"></i>'))))
+ const tweak=(q,board,hint)=>{q.board=board;q.hint=hint}
+ tweak(top[4].lessons[0].tasks[0],strips(1),'数一数，这一捆里有几根小棒。')
+ tweak(top[4].lessons[0].tasks[3],strips(2),'十根捆成一捆，看看这里有几捆。')
+ tweak(bottom[2].lessons[0].tasks[4],strips(10),'一小捆是一个十。看看一百根小棒分成了几捆。')
+ const prep=top[0].lessons[4].tasks
+ prep[1].board=html('talkingKid',art(7)+'<span>•••</span>')
+ top[1].lessons[5].tasks.push({...Q('看一看，哪幅图表示加法？',rowPic('1',3,sticker(4),1)+html('picrow','<strong>2</strong>'+tiny(2,sticker(4))+'＋'+sticker(4)),2,'加法把两个部分合起来。',[1,2]),say:'哪幅图表示两部分合起来呢？点一点图的号码。'})
+ const rev=top[2].lessons[10].tasks
+ rev.push(...[7,8,9,10].map((n,i)=>{const x=[2,3,1,4][i],y=n-x;return {...Q('两边合起来是 '+n+'，问号里填几？',math('? ＋ '+y+' ＝ '+n),x,'从总数里去掉右边的数。',[x-1,x,x+1]),say:'几加'+y+'，等于'+n+'呢？'}}))
+ const storyGroup=top[5].lessons[5].tasks
+ storyGroup.push({...Q('两队都有小朋友。一共 16 人，能算出每队各有几人吗？',html('chips counted','<b>?</b><b>＋</b><b>?</b><b>＝</b><b>16</b>'),'不能确定','九人和七人可以，八人和八人也可以。',['能确定','不能确定']),pictures:{'能确定':'<span class="direction">✓</span>','不能确定':'<span class="direction">?</span>'}})
+ bottom[1].lessons[5].tasks.push({...Q('减法表中，问号里填几？',html('table100 subtractTable',['−',9,8,7,11,2,3,4,12,3,'?',5,13,4,5,6].map(v=>'<b class="'+(v==='?'?'highlight':'')+'">'+v+'</b>').join('')),4,'左边这一行是十二，上面这一列是八。',[3,4,5],'12 − 8 ＝ 4。'),say:'看一看减法表，找到问号。它的左边和上面各是几？这里应该填几呢？'})
+ bottom[3].lessons[4].tasks.push({...Q('拆开算，问号里填几？',math('76 − 30')+html('equation','70 − 30 ＝ ?')+html('equation','? ＋ 6 ＝ 46'),40,'先从七个十里去掉三个十。',[4,40,46]),say:'七十六减三十。先算七十减三十，得几？'})
+})()
+
+
+
+const key='fox-math-grade-one-v1'
+let saved={}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+term=saved.term===1?1:0
+const done=saved.done||{}
+let wonSpot=false
+let u=0,l=0,step=0,current,solved=false,mode='home',quiz,demoTimer
+const total=()=>chapters[term].reduce((n,c)=>n+c.lessons.length,0)
+const code=(j=u,k=l)=>[term,j,k].join('-')
+const score=j=>chapters[term][j].lessons.filter((_,k)=>done[code(j,k)]).length
+const earned=()=>chapters[term].reduce((sum,c,j)=>sum+score(j),0)
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({term,done,medals,travel,muted,autoRead,progress:saved.progress||{}}))}catch{}}
+const app=$('#app')
+const back=s=>'<button class="smallbtn" onclick="'+s+'">‹ 返回</button>'
+const arrow='<span class="arrow">›</span>'
+
+const btn=(s,js,cls='')=>'<button class="'+cls+'" onclick="'+js+'">'+s+'</button>'
+const go=(j,k)=>'start('+j+','+k+')'
+const bar=(n,m)=>'<div class="meter"><i style="width:'+100*n/m+'%"></i></div>'
+function header(page){
+ cancelAnimationFrame(mapFrame);clearTimeout(demoTimer);mode=page;silence()
+ document.body.dataset.page=page
+ document.querySelectorAll('.sparks').forEach(el=>el.remove())
+ $('#nav').innerHTML=btn(art(7)+'小狐数学岛','home()','logo')+
+ '<div class="tabs">'+['上学期','下学期'].map((n,t)=>btn(n,'switchTerm('+t+')',t===term?'active':'')).join('')+'</div>'+
+ html('row',btn('<span class="star">★</span> '+earned()+' / '+total(),'book()','smallbtn stars')+btn('关卡表','book()','smallbtn')+'<button class="smallbtn" id="sound" onclick="flipSound()" aria-label="'+(muted?'开启声音':'静音')+'">'+icon(muted)+'</button>')
+ $('#footer').textContent=page==='home'?'人教版一年级同步练习　·　进度自动保存在本机':''
+ window.scrollTo(0,0)
+}
+function switchTerm(t){term=t;save();if(mode==='book')book();else home()}
+
+const lands=[
+ [['小狐学校',24,79],['苹果园',69,80],['萝卜农场',83,53],['积木城堡',50,53],['小棒磨坊',17,55],['草莓屋',30,20],['星星神殿',72,19]],
+ [['七巧营地',18,82],['饼干屋',50,82],['算盘亭',81,82],['火箭站',82,52],['书本城',50,53],['天平花园',18,52],['购物街',30,24],['星星王宫',74,22]]
+]
+const medals=saved.medals||{}
+const medalId=j=>term+'-'+j
+const miniKind=j=>term?(j===0?3:j===6?4:2):(j<=2?0:j===3?1:2)
+const miniName=j=>['摘苹果','物品找家','小狐过河','图形配对','小小买家'][miniKind(j)]
+const islandCount=()=>lands[term].filter((_,j)=>medals[medalId(j)]).length
+function foxFigure(){
+ return `<svg class="foxFigure" aria-hidden="true" viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#8d3915" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <radialGradient id="fox-fur" cx=".42" cy=".24" r=".83">
+   <stop stop-color="#ffb023"/><stop offset=".56" stop-color="#ff7710"/><stop offset="1" stop-color="#d8480c"/>
+  </radialGradient>
+  <linearGradient id="fox-cream" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".7" stop-color="#fff4d7"/><stop offset="1" stop-color="#ffd391"/>
+  </linearGradient>
+  <linearGradient id="fox-bag" x2=".2" y2="1">
+   <stop stop-color="#3ce0ca"/><stop offset="1" stop-color="#00718c"/>
+  </linearGradient>
+ </defs>
+ <ellipse cx="61" cy="116" rx="30" ry="5" fill="#5d2c12" opacity=".27" stroke="none"/>
+ <g class="foxInk">
+  <g class="foxTail">
+   <path fill="url(#fox-fur)" d="M60 88Q40 87 33 63Q25 43 8 43Q10 50 8 59C1 83 17 111 45 102Q55 100 60 88Z"/>
+   <path fill="url(#fox-cream)" stroke="none" d="M9 44Q12 51 8 67L16 63L16 72L24 63L29 68L30 60Q24 47 9 44Z"/>
+   <path stroke="#ffbc3e" stroke-width="3" d="M15 76Q17 88 29 94"/>
+  </g>
+  <g class="foxLegB" fill="#d75610">
+   <path d="M62 89L72 89L77 106C90 107 89 116 82 117H69Q65 117 64 110Z"/>
+   <path fill="#653123" d="M64 105H77C89 107 89 116 82 117H69Q65 117 64 110Z"/>
+  </g>
+  <g class="foxLegF">
+   <path fill="#ff8a13" d="M44 88H61L57 106C69 108 68 117 61 117H47Q42 117 43 110Z"/>
+   <path fill="#753523" d="M44 105L57 106C69 108 68 117 61 117H47Q42 117 43 110Z"/>
+   <path stroke="#b96a41" d="M57 110L60 111"/>
+  </g>
+  <g class="foxBob">
+   <g class="foxArmB" fill="#e2691a">
+    <path d="M70 70Q80 70 86 84Q88 96 77 94L68 85Z"/>
+    <path fill="#653123" d="M76 85L85 82Q92 94 80 94L75 91Z"/>
+   </g>
+   <g stroke="#114d5e">
+    <path fill="url(#fox-bag)" d="M50 65Q29 60 27 75L26 90Q26 99 41 98L52 94Z"/>
+    <path fill="#36d1b7" d="M28 71L27 81L45 84L48 70Z"/>
+    <rect x="30" y="79" width="8" height="8" rx="2" fill="#ffde55" stroke-width="1.5"/>
+   </g>
+   <path fill="url(#fox-fur)" d="M50 60Q39 75 43 92C45 103 67 105 77 98Q84 90 75 65Z"/>
+   <path fill="url(#fox-cream)" stroke="none" d="M70 68Q58 85 65 99Q82 100 78 85L74 73Z"/>
+   <path d="M48 73Q57 82 52 94" stroke="#047485" stroke-width="5"/>
+   <g class="foxArmF">
+    <path fill="#ff9120" d="M51 73Q42 86 47 94Q54 103 60 94L63 80"/>
+    <path fill="#753523" d="M46 88L61 90Q61 99 54 99Q45 99 46 88Z"/>
+   </g>
+   <path fill="#1bc0ae" stroke="#046563" d="M45 61L48 73Q61 79 73 81L82 65Z"/>
+   <path fill="#ffe769" stroke="#b76517" stroke-width="1.5" d="M69 73L72 78L78 79L73 83L74 89L69 86L64 89L65 83L60 79L66 78Z"/>
+   <g class="foxHead">
+    <path fill="url(#fox-fur)" d="M39 40Q29 26 33 7Q34 3 40 5Q55 10 63 24L81 23Q95 8 105 7Q111 9 104 38Q107 44 114 48L109 50L114 53Q87 77 61 69Q42 65 28 53L33 51L27 48Q34 46 39 40Z"/>
+    <path fill="url(#fox-cream)" stroke="#dc5a1a" d="M42 34Q38 23 39 13Q44 12 55 23ZM88 25L101 15L99 33Z"/>
+    <path fill="url(#fox-fur)" stroke="none" d="M31 48Q45 39 47 30Q51 23 63 20L61 16L68 18L75 13L73 18L82 16L80 20Q96 21 104 42L110 49L68 65Z"/>
+    <path fill="url(#fox-cream)" stroke="none" d="M31 53L38 51Q51 40 70 51Q79 55 87 50Q98 42 108 50L106 51L111 53Q76 85 31 53Z"/>
+    <path d="M55 33L60 31M90 31L94 33" stroke="#9d430d" stroke-width="2.5"/>
+    <g stroke="none">
+     <g class="foxEyes" fill="#361c16">
+      <ellipse cx="61" cy="42" rx="5.4" ry="6.9"/><ellipse cx="94" cy="41.8" rx="4.9" ry="6.5"/>
+      <circle cx="62.7" cy="39.5" r="2.2" fill="white"/><circle cx="95.3" cy="39.5" r="2" fill="white"/>
+     </g>
+     <ellipse cx="49" cy="51" rx="6" ry="3" fill="#ff9c75"/><ellipse cx="102" cy="50" rx="4.7" ry="2.8" fill="#ff9c75"/>
+     <path fill="#45201a" d="M71 48Q78 44 85 48Q84 55 78 55Q72 54 71 48Z"/>
+     <path fill="#662017" d="M69 56Q77 59 86 55Q83 65 78 65Q71 65 69 56Z"/>
+     <path fill="#ff807a" d="M72 61Q77 58 83 61Q78 69 72 61Z"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ </svg>`
+}
+
+// Positions use the same 680 × 680 coordinates as the illustrated maps.
+const routes=[
+ [
+  'M109 588 Q132 549 175 531',
+  'M175 531 C228 519 254 532 298 508 C333 491 313 555 392 549 Q442 544 462 532',
+  'M462 532 C376 561 312 541 310 490 C316 453 229 467 255 420 C284 372 362 389 423 375 Q480 364 481 329 C477 302 537 378 572 348',
+  'M572 348 C536 363 485 306 480 344 C463 390 393 373 345 355',
+  'M345 355 C289 355 263 387 217 350 Q199 343 178 356 Q136 361 125 384',
+  'M125 384 Q132 366 179 353 C236 348 243 315 196 290 Q162 243 205 210 Q234 175 276 170 Q316 151 214 133',
+  'M214 133 Q304 140 284 167 L322 181 Q421 195 437 168 C450 136 486 156 487 123'
+ ],[
+  'M94 587 Q117 570 132 551',
+  'M132 551 C201 548 206 509 229 533 Q252 579 345 556',
+  'M345 556 C448 574 458 525 434 504 C418 485 465 570 551 546',
+  'M551 546 C496 554 433 543 440 519 C439 485 471 503 466 453 L460 397 Q446 339 546 348',
+  'M546 348 Q481 358 469 332 Q468 314 453 324 Q456 352 432 359 Q391 374 351 353',
+  'M351 353 C330 373 263 362 240 338 Q234 330 205 345 Q176 353 132 350',
+  'M132 350 C203 353 256 333 226 298 C200 261 241 253 157 224 Q95 191 160 172 Q212 165 218 151',
+  'M218 151 C257 189 293 158 342 153 C393 154 424 197 494 150'
+ ]
+]
+const padlock='<svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 11V7a6 6 0 0112 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="9" width="20" height="14" rx="4" fill="currentColor"/><path d="M12 14v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
+const firstLesson=j=>chapters[term][j].lessons.findIndex((o,k)=>!done[code(j,k)])
+const cleared=j=>firstLesson(j)<0&&!!medals[medalId(j)]
+function frontier(){
+ const next=chapters[term].findIndex((c,j)=>!cleared(j))
+ return next<0?chapters[term].length:next
+}
+const openStation=j=>j<=frontier()
+const openLesson=(j,k)=>openStation(j)&&(done[code(j,k)]||k===firstLesson(j))
+const travel=saved.travel||{}
+let mapFrame,noticeTimer
+function recordWin(j){
+ if(j===frontier())travel[term]=j
+}
+function blocked(lesson=false){
+ const s=journeyLines[lesson?5:0]
+ let el=$('.notice')
+ if(!el){el=document.createElement('div');el.className='notice';el.setAttribute('role','status');app.append(el)}
+ el.innerHTML=padlock+s
+ clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>el.remove(),3500)
+ tune('soft');speak(s,120)
+}
+function mapPath(j){return document.getElementById('road'+j)}
+function walk(from,to){
+ const map=$('.atlas'),fox=$('.traveler')
+ if(!fox)return
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const place=p=>{fox.style.left=p.x/6.8+'%';fox.style.top=p.y/6.8+'%'}
+ function arrive(){
+  fox.classList.remove('walking','left')
+  map.classList.remove('moving')
+  const pin=map.querySelectorAll('.pin')[to]
+  pin.classList.add('arrived')
+  if(from>=0){
+   tune('spark')
+   if(autoRead)speak(hereVoice(lands[term][to][0]),250)
+   $('.arrival').textContent='第 '+(to+1)+' 站 · '+lands[term][to][0]+' 已解锁！'
+   $('.arrival').classList.add('show')
+  }
+ }
+ function segment(i){
+  const path=mapPath(i),len=path.getTotalLength()
+  let prev=path.getPointAtLength(0),lastSound=0
+  const duration=reduced?0:i===0?930:Math.min(4800,Math.max(2600,len*8))
+  let start
+  function frame(now){
+   start??=now
+   const v=duration?Math.min((now-start)/duration,1):1
+   const p=path.getPointAtLength(len*v)
+   if(Math.abs(p.x-prev.x)>.02)fox.classList.toggle('left',p.x<prev.x)
+   place(p);prev=p
+   path.style.strokeDashoffset=(1-v)*len
+   if(i>0&&now-lastSound>340&&!reduced){tune('foot');lastSound=now}
+   if(v<1)mapFrame=requestAnimationFrame(frame)
+   else if(i<to)segment(i+1)
+   else arrive()
+  }
+  path.style.strokeDasharray=len
+  path.style.strokeDashoffset=len
+  path.classList.add('traveled')
+  place(prev)
+  mapFrame=requestAnimationFrame(frame)
+ }
+ if(from===to){
+  const p=mapPath(to)
+  place(p.getPointAtLength(p.getTotalLength()))
+  return
+ }
+ map.classList.add('moving')
+ fox.classList.add('walking')
+ segment(from+1)
+}
+function home(){
+ header('home')
+ const land=lands[term],at=frontier(),end=at===land.length,j=Math.min(at,land.length-1)
+ const c=chapters[term][j],k=firstLesson(j),hasMedal=medals[medalId(j)]
+ const moved=Number.isInteger(travel[term])&&travel[term]<j
+ const from=moved?travel[term]:j
+ if(travel[term]!=null){delete travel[term];save()}
+ const pins=land.map(([name,x,y],i)=>{
+  const count=score(i),ch=chapters[term][i],won=i<at,locked=i>at
+  const label=locked?'尚未解锁':won?'已通关':'已点亮 '+count+' 颗星'
+  return '<button class="pin '+(i===j?'here ':'')+(locked?'locked':won?'won':'')+'" aria-label="第 '+(i+1)+' 站，'+name+'，'+ch.name+'，'+label+'" aria-disabled="'+locked+'" style="left:'+x+'%;top:'+(y+3)+'%" onclick="unitPage('+i+')">'+
+  '<span class="sign"><b>'+(locked?padlock:won?'★':i+1)+'</b>'+name+'</span>'+
+  (count&&!locked?'<span class="runmeter"><i style="width:'+100*count/ch.lessons.length+'%"></i></span>':'')+'</button>'
+ }).join('')
+ const track='<svg class="roadmap" viewBox="0 0 680 680" aria-hidden="true">'+routes[term].map((d,i)=>'<path id="road'+i+'" class="'+(i<=from?'traveled':'')+'" d="'+d+'"/>').join('')+'</svg>'
+ const nav=html('atlas island'+term,track+pins+html('traveler',foxFigure())+'<div class="arrival" role="status"></div>')
+ const stars=score(j)
+ const lessonButton=btn((k<0?'再练一次':stars||saved.progress?.[code(j,k)]?'继续闯关':'开始闯关')+arrow,go(j,Math.max(k,0)),'action '+(k>=0?'gold':''))
+ const miniButton=btn((hasMedal?'再玩':'小游戏')+' · '+miniName(j),'mini('+j+')','action '+(k<0?'gold':''))
+ const details=html('passport',
+  html('welcome','<strong>'+(term?'樱花岛':'阳光岛')+'</strong><small>人教版 · 一年级'+(term?'下':'上')+'册</small>')+
+  html('plan',html('between','<div class="where">'+(end?'全岛通关！':'第 '+(j+1)+' 站　'+land[j][0])+'</div>'+btn(icon(),'guide()','listenMap'))+
+  '<h2>'+c.name+'</h2><p>'+(end?'所有地点都点亮啦！':k<0?'拿到徽章就能出发啦！':'第 '+(k+1)+' 关　'+c.lessons[k].name)+'</p>'+
+  html('mission','<span>★ '+stars+' / '+c.lessons.length+'</span> ＋ <span>'+art(15)+' '+(hasMedal?'1':'0')+' / 1</span> → '+(end?'🏆':padlock+' 开锁'))+
+  html('launch',k<0?miniButton+lessonButton:lessonButton+miniButton))+
+  html('collection',html('between','<b>探险徽章　'+islandCount()+' / '+land.length+'</b>'+btn('教材对照 ›','book()','link'))+
+  html('stamps',land.map(([name],i)=>'<button aria-label="'+name+'小游戏" onclick="mini('+i+')" aria-disabled="'+(i>at)+'" class="'+(medals[medalId(i)]?'stamped':'')+'">'+(i>at?padlock:medals[medalId(i)]?art(chapters[term][i].icon):'★')+'</button>').join(''))+
+  '<small>每站集齐星星和徽章，小狐就会走到下一站。</small>'))
+ app.innerHTML=html('world',nav+details)
+ $('.listenMap').setAttribute('aria-label','听玩法')
+ walk(from,j)
+}
+function guide(){
+ if(muted)flipSound()
+ const i=frontier()
+ speak(i===lands[term].length?journeyLines[4]:mapTalk(i,lands[term][i][0]))
+}
+function unitPage(j){
+ if(!openStation(j))return blocked()
+ u=j;header('unit')
+ const c=chapters[term][u],land=lands[term][u],k=firstLesson(j)
+ app.innerHTML=html('panel',html('between',btn('‹ 回到岛上','home()','smallbtn')+'<b>'+c.label+' · 第 '+pages[term][u]+' 页起 · '+score(u)+' / '+c.lessons.length+' 关</b>')+
+ html('module level',html('row',art(c.icon)+'<div><small>第 '+(j+1)+' 站 · '+land[0]+'</small><h2>'+c.name+'</h2></div>')+
+ btn('<b>'+art(15)+'</b>小游戏 · '+miniName(j)+'<small>'+(medals[medalId(j)]?'已获徽章':'赢徽章')+'</small>'+arrow,'mini('+j+')','pick bonus')+
+ c.lessons.map((o,i)=>lessonLink(j,i,o,false)).join('')+familyCard(j)))
+}
+function lessonLink(j,i,o,short){
+ const lock=!openLesson(j,i),won=done[code(j,i)]
+ const badge=lock?padlock:won?'★':i+1
+ const cls=(short?'topic':'pick')+(lock?' sealed':won?' collected':' ready')
+ return '<button class="'+cls+'" aria-disabled="'+!!lock+'" onclick="'+go(j,i)+'"><b>'+badge+'</b><span>'+o.name+'</span><small>'+o.tasks.length+' 题</small>'+(short||lock?'':arrow)+'</button>'
+}
+function finish(newStation,miniWin){
+ header('finish')
+ const k=firstLesson(u),all=frontier()===lands[term].length
+ const big=newStation&&all
+ const name=lands[term][u][0]
+ const title=big?'整座岛都点亮啦！':newStation?name+'通关啦！':miniWin?'拿到探险徽章啦！':'闯关成功！'
+ const next=newStation||cleared(u)?'home()':k<0?'mini(u)':go(u,k)
+ const action=big?'看看我的岛':newStation?'和小狐一起出发！':cleared(u)?'回到岛上':k<0?'赢徽章　›':'下一关　›'
+ const line=big?journeyLines[4]:newStation?journeyLines[3]:cleared(u)?pass[2]:miniWin?journeyLines[2]:k<0?journeyLines[1]:pass[(u+l)%3]
+ const detail=big?'你最喜欢哪一题？试着讲给家人听吧。':newStation?'下一站　'+lands[term][Math.min(u+1,lands[term].length-1)][0]:miniWin?miniName(u):quiz.name+' · 完成 '+quiz.tasks.length+' 题'
+ app.innerHTML=html('panel',html('module finish',html('ribbon',name+'　·　'+(miniWin?'小游戏':'第 '+(l+1)+' 关'))+'<div class="reward" role="img" aria-label="小狐抱着一颗金星"></div><h1>'+title+'</h1><p>'+detail+'</p>'+
+ html('banked',sticker(7)+'<b>'+score(u)+' / '+chapters[term][u].lessons.length+' 颗星</b>'+art(15)+'<b>'+(medals[medalId(u)]?'已拿到徽章':'还差徽章')+'</b>')+
+ btn(action,next,'action gold')+html('tools',btn('再玩一次',miniWin?'mini(u)':go(u,l))+btn('回到岛上','home()'))))
+ tune('win');speak(line,750);celebrate(true)
+ if(newStation&&!big)demoTimer=setTimeout(home,4750)
+}
+
+let miniText
+function mini(j){
+ if(!openStation(j))return blocked()
+ header('mini');u=j;wonSpot=false;solved=false
+ const kind=miniKind(j),land=lands[term][j][0]
+ let round=0,locked=false
+ const size=kind===3?5:kind===1?4:3
+ const path=shuffle(range(size))
+ const problems=(term?[
+  [],[[13,-9],[17,-8],[12,-5]],[[7,30],[60,-20],[42,-2]],[[36,7],[65,-8],[53,20]],[[26,37],[52,-26],[48,32]],[[34,-15],[28,12],[40,-7]],[],[[15,-8],[46,27],[65,-39]]
+ ]:[[],[],[],[],[[10,5],[18,-8],[12,6]],[[9,5],[8,7],[6,8]],[[7,5],[18,-6],[8,8]]])[j]
+ app.innerHTML=html('panel',html('between subbar',btn('‹ 回到岛上','home(u)','smallbtn')+'<h2>'+land+' · '+miniName(j)+'</h2>'+btn('选关','unitPage(u)','smallbtn'))+
+ html('module play arcade',html('between', '<div class="marks"></div><button id="listen" class="smallbtn" onclick="readAloud()">'+icon()+'听题</button>')+
+ '<h1></h1><div id="board" class="board"></div><div class="feedback" aria-live="polite" id="msg"></div><div id="ctrl" class="tools"></div>'))
+ const board=$('#board')
+ function playRound(){
+  locked=false
+  $('.marks').innerHTML=repeat(size,i=>'<i class="'+(i<round?'pass':i===round?'now':'')+'">★</i>')
+  msg('');$('#ctrl').innerHTML=''
+  const p=path[round]
+  miniText=gameVoice[kind]
+  if(kind===0){
+   const goal=(j===2?6:j===1?3:1)+p
+   miniText='摘'+word(goal)+'个苹果，放进篮子里。装够了，就点装好了。'
+   $('.arcade h1').textContent='摘 '+goal+' 个苹果，放进篮子里'
+   const n=j===2?10:5
+   board.className='board orchard'
+   board.innerHTML=html('treetop',repeat(n,i=>'<button aria-label="摘苹果" style="--tilt:'+(i%2?7:-7)+'deg">'+sticker(4)+'</button>'))+html('basket','')
+   const basket=$('.basket'),buttons=Array.from(document.querySelectorAll('.treetop button'))
+   function move(i,back){
+    if(locked)return
+    const fruit=buttons[i]
+    fruit.disabled=!back
+    fruit.style.visibility=back?'visible':'hidden'
+    if(!back){
+     const apple=document.createElement('button');apple.setAttribute('aria-label','放回苹果')
+     apple.innerHTML=sticker(4);apple.onclick=()=>{move(i,true);apple.remove()};basket.append(apple)
+     const a=fruit.getBoundingClientRect(),b=apple.getBoundingClientRect()
+     apple.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale(1.6)'},{transform:'none'}],{duration:350,easing:'ease-in'})
+    }
+    msg('')
+   }
+   buttons.forEach((b,i)=>b.onclick=()=>move(i,false))
+   $('#ctrl').innerHTML=btn('装好了','', 'action gold')
+   $('#ctrl button').onclick=()=>judge(basket.children.length===goal,'篮子里有 '+basket.children.length+' 个，再数一数。')
+  }else if(kind===2){
+   const [a,b]=problems[p];miniText=word(a)+(b>0?'加':'减')+word(Math.abs(b))+'，等于几呢？点一下，帮小狐过河。'
+   $('.arcade h1').textContent=a+(b>0?' ＋ ':' − ')+Math.abs(b)+' ＝ ?'
+   board.className='board river'
+   board.innerHTML=html('crossing',art(7)+repeat(3,i=>'<div class="stones '+(i<round?'past':'')+'">'+(i===round?'':i<round?'★':'')+'</div>')+art(6))
+   const pool=document.querySelectorAll('.stones')[round]
+   for(const v of shuffle(choices(a+b))){
+    const btt=document.createElement('button')
+    btt.textContent=v
+    btt.onclick=()=>{if(!locked&&v===a+b){const r=$('.crossing .art'),f=r.getBoundingClientRect(),t=btt.getBoundingClientRect();r.style.transform='translate('+(t.left+t.width/2-f.left-f.width/2)+'px,'+(t.top+t.height/2-f.top-f.height/2)+'px)';btt.classList.add('safe')}
+    judge(v===a+b,'再算一算，试试另一块石头。',btt)}
+    pool.append(btt)
+   }
+   const start=$('.crossing .art')
+   start.style.left=(6+round*22)+'%'
+   $('#ctrl').textContent='点正确的石头，帮小狐过河'
+  }else{
+   const things=[3,2,1,0],price=[5,7,9]
+   const title=kind===1?solids[p]:kind===3?names[p]:price[p]+' 元'
+   miniText=kind===4?'我有'+clean(title)+'，正好可以买哪一样呢？':'仔细看，哪一个像'+title+'呢？把它送回家吧。';$('.arcade h1').textContent=kind===4?'我有 '+title+'，正好买什么？':'找一找，谁像'+title+'？'
+   board.className='board matchgame'
+   board.innerHTML=kind===1?'<canvas width="210" height="145"></canvas>':kind===3?shape(p):cardMoney(title)
+   if(kind===1)drawSolid($('canvas'),title)
+   const opts=kind===4?range(3):[p,...shuffle(range(size).filter(i=>i!==p)).slice(0,2)]
+   for(const i of shuffle(opts)){
+    const b=document.createElement('button')
+    b.className='option loot'
+    b.innerHTML=kind===4?sticker([6,0,4][i])+price[i]+' 元':kind===1?sticker(things[i]):shape(i)
+    b.setAttribute('aria-label',kind===4?price[i]+' 元':kind===1?['骰子','盒子','薯片罐','足球'][i]:names[i])
+    if(kind===3)b.firstChild.style.cssText='background:'+['#fab044','#ef7581','#21bfa5'][i%3]+';transform:'+(i===4?'skew(-22deg) rotate(180deg)':'rotate(20deg)')
+    $('#ctrl').append(b)
+    pointerMove(b,'#board',()=>judge(p===i,'再看看，换一个试试。',b))
+   }
+  }
+  if(autoRead)speak(miniText,0,true)
+ }
+ function judge(ok,tip,el){
+  if(locked)return
+  if(!ok){msg(tip);tune('soft');speak(kind===0?gameVoice[7]:again[round%3],160);el?.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],200);return}
+  silence();locked=true;round++
+  $('.marks .now').className='pass burst'
+  el?.classList.add('good')
+  msg(['装对啦！','找到了！','跳过去啦！','配对成功！','正好够！'][kind])
+  tune('right');celebrate(false)
+  if(round===size){
+   wonSpot=j===frontier()&&firstLesson(j)<0&&!medals[medalId(j)]
+   if(wonSpot)recordWin(j)
+   medals[medalId(j)]=true;save()
+  }
+  demoTimer=setTimeout(round===size?win:playRound,1050)
+ }
+ function win(){finish(wonSpot,true)}
+ playRound()
+}
+
+
+function listenFamily(j){
+ if(!openStation(j))return blocked()
+ if(muted)flipSound()
+ speak(family[term][j])
+}
+function familyCard(j){
+ return '<details class="family"><summary>和家人一起做　<span>＋</span></summary><p>'+family[term][j]+'</p>'+btn(icon()+' 听一听','listenFamily('+j+')','smallbtn')+'</details>'
+}
+function book(){
+ header('book')
+ const list=chapters[term],allTasks=list.reduce((n,c)=>n+c.lessons.reduce((m,o)=>m+o.tasks.length,0),0)
+ app.innerHTML=html('panel book',html('between',back('home()')+'<h2>'+(term?'下':'上')+'册 · 教材对照</h2>')+
+ html('module','<p>人教版一年级'+(term?'下册（2025 春）':'上册（2024 秋）')+' · '+list.length+' 站 · '+total()+' 关 · '+allTasks+' 题</p><p>已完成 '+earned()+' 关。每站集齐星星和小游戏徽章，就能去下一站。</p>'+bar(earned(),total())+list.map((c,j)=>'<h2>'+c.label+' · '+c.name+' <small>第 '+pages[term][j]+' 页起</small></h2><p class="focus">'+yearTopics[term][j]+'</p>'+html('topics',c.lessons.map((o,i)=>lessonLink(j,i,o,true)).join(''))+familyCard(j)).join('')+
+ '<h2>给家长</h2><p class="muted">按教材单元与知识点编排的原创练习。★ 表示已通关，锁表示还没走到这一关。写数请和孩子对照范字，口头表达和实物操作可参照「和家人一起做」，不自动判分。游戏用合成女声读题，进度保存在当前浏览器。</p><a href="https://www.soqun.cc/shu1s/files/basic-html/page5.html" target="_blank" rel="noopener">上册目录</a>　<a href="https://www.dzkbxz.com/book/48" target="_blank" rel="noopener">下册目录</a>'))
+}
+
+function start(j,k){
+ if(!openLesson(j,k))return blocked(openStation(j))
+ wonSpot=false
+ u=j;l=k;quiz=chapters[term][u].lessons[l]
+ step=done[code()]?0:(saved.progress?.[code()]||0)
+ if(step>=quiz.tasks.length)step=0
+ play()
+}
+function play(){
+ header('play');solved=false;current=quiz.tasks[step]
+ app.innerHTML=html('panel',html('between subbar',back('unitPage(u)')+'<h2>'+quiz.name+'</h2><b>'+(step+1)+' / '+quiz.tasks.length+'</b>')+
+ html('module play',html('between barline',html('marks',repeat(quiz.tasks.length,i=>'<i class="'+(i<step?'pass':i===step?'now':'')+'">★</i>'))+'<div class="speakrow"><button class="auto" aria-pressed="'+autoRead+'" onclick="toggleRead(this)">'+(autoRead?'自动听题 ✓':'自动听题')+'</button><button id="listen" class="smallbtn" onclick="readAloud()">'+icon()+'听题</button></div>')+
+ '<h1>'+current.title+'</h1><div class="board" id="board"></div><div class="answers" id="answers"></div><div id="explain" class="help"></div><div id="msg" class="feedback" aria-live="polite"></div><div class="tools" id="ctrl">'+btn('看提示','showHint()','hint')+btn('再试一次','play()','reset')+'</div>'))
+ if(autoRead&&!muted)narrate()
+ if(current.type)activities[current.type](current.data)
+ else{
+  $('#board').innerHTML=current.board
+  const pic=$('[data-solid]');if(pic)drawSolid(pic,pic.dataset.solid)
+  if($('[data-join]'))drawBlocks($('[data-join]'),2,1,1,.39,false,false)
+  if($('[data-tan]'))tangram($('[data-tan]'))
+  answer(current.answer,current.options,current.explain)
+  if(hasWords(current))$('#ctrl').insertAdjacentHTML('afterbegin',btn('听选项','readChoices()'))
+ }
+}
+const sounds={"一个也没有，用零表示。":"voice00-0-18000.mp3","一个加数不变，另一个加数多一，和多几？":"voice00-18000-27504.mp3","一个十里面有几个一？":"voice00-45504-16848.mp3","一个十，零个一，写成几？":"voice00-62352-20592.mp3","一个百里有几个十？":"voice00-82944-15840.mp3","一个角朝下。":"voice00-98784-11520.mp3","一元可以换几个一角？":"voice00-110304-15408.mp3","一共有九个，拿走三只小狐玩偶，求剩下的数量，选哪道算式？":"voice00-125712-40608.mp3","一共有二十元，买八元的书和五元的笔，还剩几元？":"voice00-166320-33264.mp3","一共有八个，拿走三只小狐玩偶，求剩下的数量，选哪道算式？":"voice00-199584-40608.mp3","一共有六个，拿走二只小狐玩偶，求剩下的数量，选哪道算式？":"voice00-240192-41184.mp3","一共有几只？。":"voice00-281376-11520.mp3","一共用了几块小正方体？":"voice00-292896-16560.mp3","一副标准七巧板里有几个三角形？":"voice00-309456-23904.mp3","一加二。":"voice00-333360-11232.mp3","一号，一。":"voice00-344592-11376.mp3","一号，一个角朝下。":"voice00-355968-15840.mp3","一号，一共有几只。":"voice00-371808-15696.mp3","一号，一加二。":"voice00-387504-13392.mp3","一号，一样多。":"voice00-400896-13392.mp3","一号，一百。":"voice00-414288-12240.mp3","一号，七。":"voice00-426528-11664.mp3","一号，七加六。":"voice00-438192-13824.mp3","一号，三。":"voice00-452016-11520.mp3","一号，三加二。":"voice00-463536-13680.mp3","一号，三十。":"voice00-477216-13392.mp3","一号，三十一。":"voice00-490608-13536.mp3","一号，三十三。":"voice00-504144-13824.mp3","一号，三十二。":"voice00-517968-13392.mp3","一号，三角形。":"voice00-531360-14544.mp3","一号，上面。":"voice00-545904-12816.mp3","一号，上面多。":"voice00-558720-13680.mp3","一号，下面。":"voice00-572400-12960.mp3","一号，下面多。":"voice00-585360-13680.mp3","一号，不能确定。":"voice00-599040-14400.mp3","一号，个位。":"voice00-613440-12528.mp3","一号，九。":"voice00-625968-11664.mp3","一号，九减三。":"voice00-637632-13824.mp3","一号，九减六。":"voice00-651456-13680.mp3","一号，九加三。":"voice00-665136-13968.mp3","一号，九十七。":"voice00-679104-13536.mp3","一号，九十九。":"voice00-692640-13680.mp3","一号，九十八。":"voice00-706320-13104.mp3","一号，书和球。":"voice00-719424-14400.mp3","一号，书和笔。":"voice00-733824-13968.mp3","一号，书本。":"voice00-747792-12528.mp3","一号，书本和铅笔。":"voice00-760320-16416.mp3","一号，二。":"voice00-776736-11376.mp3","一号，二减一。":"voice00-788112-13824.mp3","一号，二加一。":"voice00-801936-13680.mp3","一号，二十。":"voice00-815616-13104.mp3","一号，二十一。":"voice00-828720-13104.mp3","一号，二十七。":"voice00-841824-13536.mp3","一号，二十三。":"voice00-855360-13536.mp3","一号，二十九。":"voice00-868896-13824.mp3","一号，二十二。":"voice00-882720-13104.mp3","一号，二十元。":"voice00-895824-13536.mp3","一号，二十八。":"voice00-909360-13248.mp3","一号，五。":"voice00-922608-11664.mp3","一号，五加三。":"voice00-934272-13680.mp3","一号，五十七。":"voice00-947952-13536.mp3","一号，五十三。":"voice00-961488-13248.mp3","一号，五十九。":"voice00-974736-13536.mp3","一号，五十五。":"voice00-988272-13536.mp3","一号，五十元。":"voice01-0-13824.mp3","一号，五十八。":"voice01-13824-13104.mp3","一号，五十六。":"voice01-26928-13248.mp3","一号，五十四。":"voice01-40176-13536.mp3","一号，付十元，找三元。":"voice01-53712-20160.mp3","一号，付十元，找四元。":"voice01-73872-20160.mp3","一号，价格加找零等于付款。":"voice01-94032-21600.mp3","一号，元。":"voice01-115632-11664.mp3","一号，先听，再举手。":"voice01-127296-18720.mp3","一号，八。":"voice01-146016-11232.mp3","一号，八减三。":"voice01-157248-13824.mp3","一号，八减五。":"voice01-171072-14256.mp3","一号，八加三。":"voice01-185328-13968.mp3","一号，六。":"voice01-199296-11376.mp3","一号，六减二。":"voice01-210672-13824.mp3","一号，六减四。":"voice01-224496-14256.mp3","一号，六加三。":"voice01-238752-13824.mp3","一号，六加二。":"voice01-252576-13680.mp3","一号，分。":"voice01-266256-11376.mp3","一号，十。":"voice01-277632-11952.mp3","一号，十一。":"voice01-289584-12384.mp3","一号，十七。":"voice01-301968-13104.mp3","一号，十三。":"voice01-315072-12672.mp3","一号，十九。":"voice01-327744-12960.mp3","一号，十二。":"voice01-340704-12096.mp3","一号，十五。":"voice01-352800-12672.mp3","一号，十位。":"voice01-365472-12672.mp3","一号，十元。":"voice01-378144-13104.mp3","一号，十八。":"voice01-391248-12528.mp3","一号，十六。":"voice01-403776-12816.mp3","一号，十四。":"voice01-416592-12960.mp3","一号，只数硬币个数。":"voice01-429552-17712.mp3","一号，右边。":"voice01-447264-12672.mp3","一号，商品的价格。":"voice01-459936-15984.mp3","一号，四。":"voice01-475920-11664.mp3","一号，四加九。":"voice01-487584-14112.mp3","一号，四加二。":"voice01-501696-13536.mp3","一号，圆。":"voice01-515232-11664.mp3","一号，圆柱。":"voice01-526896-12816.mp3","一号，大于。":"voice01-539712-12528.mp3","一号，大面朝下。":"voice01-552240-14976.mp3","一号，奖杯。":"voice01-567216-12672.mp3","一号，完全正确。":"voice01-579888-15408.mp3","一号，小于。":"voice01-595296-12672.mp3","一号，小狐。":"voice01-607968-12816.mp3","一号，左边。":"voice01-620784-12672.mp3","一号，平整收好。":"voice01-633456-15408.mp3","一号，平行四边形。":"voice01-648864-16992.mp3","一号，忘了进一。":"voice01-665856-14112.mp3","一号，正方体。":"voice01-679968-13824.mp3","一号，正方形。":"voice01-693792-14112.mp3","一号，玩具和糖果。":"voice01-707904-16128.mp3","一号，球。":"voice01-724032-11664.mp3","一号，直接打断。":"voice01-735696-14544.mp3","一号，祖国的名胜。":"voice01-750240-15984.mp3","一号，笔和球。":"voice01-766224-13968.mp3","一号，等于。":"voice01-780192-12384.mp3","一号，能确定。":"voice01-792576-13536.mp3","一号，苹果。":"voice01-806112-12960.mp3","一号，角。":"voice01-819072-11520.mp3","一号，长方体。":"voice01-830592-14256.mp3","一号，长方形。":"voice01-844848-14256.mp3","一号，随手涂画。":"voice01-859104-14976.mp3","一号，零。":"voice01-874080-11520.mp3","一号，飞走了几只。":"voice02-0-16128.mp3","一小捆是一个十。看看一百根小棒分成了几捆。":"voice02-16128-33408.mp3","一把椅子配一只小狐。":"voice02-49536-17280.mp3","一捆是十根。这里一共几根小棒？":"voice02-66816-24912.mp3","一排有十四人。小狐左边有八人，右边有几人？":"voice02-91728-33984.mp3","一样多。":"voice02-125712-11232.mp3","一样多的部分再加上多出的。":"voice02-136944-19872.mp3","一袋苹果六元，哪条购物记录正确？":"voice02-156816-25776.mp3","一角可以换几个一分？":"voice02-182592-14976.mp3","一队三十二人，二队比一队少七人。两队共几人？":"voice02-197568-35568.mp3","七减四等于三，那么，七减几等于四？":"voice02-233136-26352.mp3","七加三十五。从个位算起，完成竖式。":"voice02-259488-30384.mp3","七加三十，等于几呢？点一下，帮小狐过河。":"voice02-289872-33120.mp3","七加五，等于几呢？点一下，帮小狐过河。":"voice02-322992-31536.mp3","七加八，先填满十格盘":"voice02-354528-19296.mp3","七加六。":"voice02-373824-11232.mp3","七加六，先填满十格盘":"voice02-385056-19296.mp3","七十六减三十。先算七十减三十，得几？":"voice02-404352-32256.mp3","七十六减三十四。从个位算起，完成竖式。":"voice02-436608-32976.mp3","七十减四十二。从个位算起，完成竖式。":"voice02-469584-31536.mp3","七可以分成四和几？":"voice02-501120-15984.mp3","七在十位上，表示多少？":"voice02-517104-18864.mp3","三加二。":"voice02-535968-11232.mp3","三加八，先填满十格盘":"voice02-547200-19728.mp3","三十一加四十五。从个位算起，完成竖式。":"voice02-566928-32976.mp3","三十七加十八，和八十一减二十六，比一比，中间放哪个符号？":"voice02-599904-40320.mp3","三十五加四。从个位算起，完成竖式。":"voice02-640224-30672.mp3","三十八加七。先把三十八凑成四十，还要加几？":"voice02-670896-35280.mp3","三十六加七，等于几呢？点一下，帮小狐过河。":"voice02-706176-34416.mp3","三十六加四十四。从个位算起，完成竖式。":"voice02-740592-33264.mp3","三十四减十五，等于几呢？点一下，帮小狐过河。":"voice02-773856-35424.mp3","三号，一。":"voice02-809280-11664.mp3","三号，一加二。":"voice02-820944-13824.mp3","三号，一样多。":"voice02-834768-13824.mp3","三号，一百。":"voice02-848592-12960.mp3","三号，七。":"voice02-861552-11952.mp3","三号，七加六。":"voice02-873504-14256.mp3","三号，三。":"voice02-887760-11952.mp3","三号，三加二。":"voice02-899712-14256.mp3","三号，三十。":"voice02-913968-13824.mp3","三号，三十一。":"voice02-927792-14112.mp3","三号，三十三。":"voice02-941904-14256.mp3","三号，三十二。":"voice02-956160-13968.mp3","三号，三角形。":"voice02-970128-14976.mp3","三号，上面多。":"voice02-985104-14256.mp3","三号，下面多。":"voice02-999360-14400.mp3","三号，九。":"voice02-1013760-11952.mp3","三号，九减三。":"voice02-1025712-14400.mp3","三号，九减六。":"voice02-1040112-14400.mp3","三号，九加三。":"voice02-1054512-14544.mp3","三号，九十七。":"voice02-1069056-14112.mp3","三号，九十九。":"voice02-1083168-14256.mp3","三号，九十八。":"voice02-1097424-13680.mp3","三号，书和球。":"voice02-1111104-14976.mp3","三号，书和笔。":"voice02-1126080-14544.mp3","三号，二。":"voice02-1140624-11808.mp3","三号，二减一。":"voice02-1152432-14256.mp3","三号，二加一。":"voice02-1166688-14256.mp3","三号，二十。":"voice02-1180944-13680.mp3","三号，二十一。":"voice02-1194624-13680.mp3","三号，二十七。":"voice02-1208304-14256.mp3","三号，二十三。":"voice02-1222560-13968.mp3","三号，二十九。":"voice02-1236528-14400.mp3","三号，二十二。":"voice02-1250928-13680.mp3","三号，二十元。":"voice03-0-14112.mp3","三号，二十八。":"voice03-14112-13824.mp3","三号，五。":"voice03-27936-11952.mp3","三号，五加三。":"voice03-39888-14256.mp3","三号，五十七。":"voice03-54144-13968.mp3","三号，五十三。":"voice03-68112-13680.mp3","三号，五十九。":"voice03-81792-13824.mp3","三号，五十五。":"voice03-95616-13824.mp3","三号，五十元。":"voice03-109440-14112.mp3","三号，五十八。":"voice03-123552-13536.mp3","三号，五十六。":"voice03-137088-14112.mp3","三号，五十四。":"voice03-151200-13824.mp3","三号，元。":"voice03-165024-11952.mp3","三号，八。":"voice03-176976-11808.mp3","三号，八减三。":"voice03-188784-14400.mp3","三号，八减五。":"voice03-203184-14400.mp3","三号，八加三。":"voice03-217584-14544.mp3","三号，六。":"voice03-232128-12096.mp3","三号，六减二。":"voice03-244224-14256.mp3","三号，六减四。":"voice03-258480-14688.mp3","三号，六加三。":"voice03-273168-14400.mp3","三号，六加二。":"voice03-287568-14256.mp3","三号，分。":"voice03-301824-11952.mp3","三号，十。":"voice03-313776-12384.mp3","三号，十一。":"voice03-326160-12960.mp3","三号，十七。":"voice03-339120-13392.mp3","三号，十三。":"voice03-352512-13248.mp3","三号，十九。":"voice03-365760-13536.mp3","三号，十二。":"voice03-379296-12672.mp3","三号，十五。":"voice03-391968-13248.mp3","三号，十元。":"voice03-405216-13536.mp3","三号，十八。":"voice03-418752-12816.mp3","三号，十六。":"voice03-431568-13104.mp3","三号，十四。":"voice03-444672-13392.mp3","三号，四。":"voice03-458064-12096.mp3","三号，四加九。":"voice03-470160-14688.mp3","三号，四加二。":"voice03-484848-14112.mp3","三号，圆。":"voice03-498960-11952.mp3","三号，圆柱。":"voice03-510912-13248.mp3","三号，大于。":"voice03-524160-13104.mp3","三号，奖杯。":"voice03-537264-13104.mp3","三号，小于。":"voice03-550368-13248.mp3","三号，小狐。":"voice03-563616-13536.mp3","三号，平行四边形。":"voice03-577152-17568.mp3","三号，正方体。":"voice03-594720-14688.mp3","三号，正方形。":"voice03-609408-14688.mp3","三号，球。":"voice03-624096-12096.mp3","三号，笔和球。":"voice03-636192-14400.mp3","三号，等于。":"voice03-650592-12672.mp3","三号，苹果。":"voice03-663264-13248.mp3","三号，角。":"voice03-676512-11952.mp3","三号，长方体。":"voice03-688464-14688.mp3","三号，长方形。":"voice03-703152-14976.mp3","三号，零。":"voice03-718128-11952.mp3","三的后面是四，再接着数一个。":"voice03-730080-21456.mp3","三角形。":"voice03-751536-11232.mp3","上下两个苹果配一对，看看哪排有多余的。":"voice03-762768-26352.mp3","上下各有一个圆面。":"voice03-789120-14832.mp3","上下对起来看，几只兔子还没有草莓？":"voice03-803952-25200.mp3","上下是两个一样大的圆，侧面是弯的。":"voice03-829152-24624.mp3","上面。":"voice03-853776-11232.mp3","上面五颗，下面三颗。合起来有几颗？":"voice03-865008-29232.mp3","上面多。":"voice03-894240-11232.mp3","下面。":"voice03-905472-11232.mp3","下面多。":"voice04-0-11232.mp3","两两配对，拼成两个小正方形。":"voice04-11232-22608.mp3","两个一样的小正方体，整面贴紧拼成什么？":"voice04-33840-27216.mp3","两个数加起来是总数，从总数里减去一个，还剩另一个。":"voice04-61056-34992.mp3","两个数换个位置，合起来的数量不变。":"voice04-96048-24480.mp3","两个端点都要数。":"voice04-120528-14112.mp3","两头的红点不算，只数中间的蓝点。":"voice04-134640-24624.mp3","两排苹果合起来有几个？":"voice04-159264-17424.mp3","两组各七个。":"voice04-176688-11664.mp3","两边分别算出得数，再比较大小。":"voice04-188352-23904.mp3","两部分合起来用加法。":"voice04-212256-16128.mp3","两队相差多少，就补多少。":"voice04-228384-19872.mp3","两队都有小朋友。一共十六人，能算出每队各有几人吗？":"voice04-248256-37008.mp3","两颗红珠子和几颗蓝珠子合起来是五颗？":"voice04-285264-28368.mp3","个位。":"voice04-313632-11232.mp3","个位不够减，从十位退一。十位还剩几个十？":"voice04-324864-33552.mp3","个位不够减，拆开一个十来帮忙。":"voice04-358416-21888.mp3","个位八加四满十，十位还要加一。":"voice04-380304-23184.mp3","个位和六相加，得数的个位是四，别忘了向十位进一。":"voice04-403488-34704.mp3","中间白线是拼缝，最下面连起来是一条直边。":"voice04-438192-30528.mp3","九人和七人可以，八人和八人也可以。":"voice04-468720-25200.mp3","九再添几就到十？":"voice04-493920-13824.mp3","九减三。":"voice04-507744-11232.mp3","九减六。":"voice04-518976-11232.mp3","九前面的一个数是几？":"voice04-530208-15408.mp3","九加七，先填满十格盘":"voice04-545616-19872.mp3","九加三。":"voice04-565488-11232.mp3","九加九，先填满十格盘":"voice04-576720-19728.mp3","九加二，先填满十格盘":"voice04-596448-19296.mp3","九加五，先填满十格盘":"voice04-615744-19584.mp3","九加五，等于几呢？点一下，帮小狐过河。":"voice04-635328-31248.mp3","九加八等于十七。想一想，十七减八等于几？":"voice04-666576-32688.mp3","九加四。先把十格盘填满，外面还剩几颗蓝珠子？":"voice04-699264-36864.mp3","九十三减五十五。从个位算起，完成竖式。":"voice04-736128-32400.mp3","九十九再添一是几？":"voice04-768528-15264.mp3","九只小狐在跑，六只在休息。一共有几只？":"voice04-783792-32112.mp3","九可以分成二和几？":"voice04-815904-14832.mp3","九可以分成六和几？":"voice04-830736-14832.mp3","九本书先借走二本，再借走三本，还剩几本？":"voice04-845568-30240.mp3","书七元，笔五元，球九元。十二元正好买哪两样？":"voice04-875808-38880.mp3","书和球。":"voice04-914688-11232.mp3","书和笔。":"voice04-925920-11232.mp3","书本。":"voice04-937152-11232.mp3","书本和铅笔。":"voice04-948384-12528.mp3","书本在小狐的哪里？":"voice04-960912-15264.mp3","书本放在左上角。右下角有几颗星星？":"voice04-976176-30240.mp3","买一盒彩笔，付十二元。点一点，选出合适的钱。":"voice04-1006416-36864.mp3","买完东西，怎样检查找零？":"voice04-1043280-19872.mp3","买本子，正好付三元二角。点一点，选出合适的钱。":"voice04-1063152-38880.mp3","二元三角等于多少角？":"voice04-1102032-17856.mp3","二元就是二十角。":"voice04-1119888-14688.mp3","二减一。":"voice04-1134576-11232.mp3","二加一。":"voice04-1145808-11232.mp3","二加九，先填满十格盘":"voice04-1157040-19296.mp3","二加几等于五？看一看红珠子和蓝珠子。":"voice04-1176336-29664.mp3","二加四再加三，只算第一步，得几？":"voice04-1206000-25632.mp3","二十七加三十五等于六十二。六十二减二十七等于几？":"voice04-1231632-37152.mp3","二十五个苹果，每六个装一盒，最多装满几盒？":"voice04-1268784-30672.mp3","二十五个苹果，每六个装一盒，装满后剩几个？":"voice04-1299456-30384.mp3","二十元。":"voice04-1329840-11232.mp3","二十元换成五元，能换几张？":"voice04-1341072-21024.mp3","二十元，五十元，十元。哪张纸币的面额最大？":"voice04-1362096-35712.mp3","二十八加三十六。从个位算起，完成竖式。":"voice04-1397808-32688.mp3","二十八加十二，等于几呢？点一下，帮小狐过河。":"voice04-1430496-34992.mp3","二十六加三十七。从个位算起，完成竖式。":"voice05-0-32832.mp3","二十六加三十七，等于几呢？点一下，帮小狐过河。":"voice05-32832-36576.mp3","二十四加三十二。从个位算起，完成竖式。":"voice05-69408-32400.mp3","二十四根小棒，每八根一捆，可以捆几捆？":"voice05-101808-27936.mp3","二十里面有几个十？":"voice05-129744-14688.mp3","二可以分成一和几？":"voice05-144432-15264.mp3","二号，一。":"voice05-159696-11376.mp3","二号，一个角朝下。":"voice05-171072-15984.mp3","二号，一共有几只。":"voice05-187056-15840.mp3","二号，一加二。":"voice05-202896-13536.mp3","二号，一样多。":"voice05-216432-13680.mp3","二号，一百。":"voice05-230112-12672.mp3","二号，七。":"voice05-242784-11808.mp3","二号，七加六。":"voice05-254592-14112.mp3","二号，三。":"voice05-268704-11664.mp3","二号，三加二。":"voice05-280368-13824.mp3","二号，三十。":"voice05-294192-13536.mp3","二号，三十一。":"voice05-307728-13680.mp3","二号，三十三。":"voice05-321408-13968.mp3","二号，三十二。":"voice05-335376-13536.mp3","二号，三角形。":"voice05-348912-14688.mp3","二号，上面。":"voice05-363600-12960.mp3","二号，上面多。":"voice05-376560-13824.mp3","二号，下面。":"voice05-390384-12960.mp3","二号，下面多。":"voice05-403344-13968.mp3","二号，不能确定。":"voice05-417312-14544.mp3","二号，个位。":"voice05-431856-12672.mp3","二号，九。":"voice05-444528-11664.mp3","二号，九减三。":"voice05-456192-14112.mp3","二号，九减六。":"voice05-470304-14256.mp3","二号，九加三。":"voice05-484560-14112.mp3","二号，九十七。":"voice05-498672-13680.mp3","二号，九十九。":"voice05-512352-13824.mp3","二号，九十八。":"voice05-526176-13248.mp3","二号，书和球。":"voice05-539424-14688.mp3","二号，书和笔。":"voice05-554112-14256.mp3","二号，书本。":"voice05-568368-12960.mp3","二号，书本和铅笔。":"voice05-581328-16560.mp3","二号，二。":"voice05-597888-11376.mp3","二号，二减一。":"voice05-609264-13968.mp3","二号，二加一。":"voice05-623232-14112.mp3","二号，二十。":"voice05-637344-13248.mp3","二号，二十一。":"voice05-650592-13392.mp3","二号，二十七。":"voice05-663984-13680.mp3","二号，二十三。":"voice05-677664-13680.mp3","二号，二十九。":"voice05-691344-14112.mp3","二号，二十二。":"voice05-705456-13392.mp3","二号，二十元。":"voice05-718848-13824.mp3","二号，二十八。":"voice05-732672-13392.mp3","二号，五。":"voice05-746064-11376.mp3","二号，五加三。":"voice05-757440-13824.mp3","二号，五十七。":"voice05-771264-13536.mp3","二号，五十三。":"voice05-784800-13392.mp3","二号，五十九。":"voice05-798192-13536.mp3","二号，五十五。":"voice05-811728-13392.mp3","二号，五十元。":"voice05-825120-13824.mp3","二号，五十八。":"voice05-838944-13392.mp3","二号，五十六。":"voice05-852336-13536.mp3","二号，五十四。":"voice05-865872-13680.mp3","二号，付十元，找三元。":"voice05-879552-20448.mp3","二号，付十元，找四元。":"voice05-900000-20448.mp3","二号，价格加找零等于付款。":"voice05-920448-21888.mp3","二号，元。":"voice05-942336-11664.mp3","二号，先听，再举手。":"voice05-954000-19008.mp3","二号，八。":"voice06-0-11376.mp3","二号，八减三。":"voice06-11376-14256.mp3","二号，八减五。":"voice06-25632-14400.mp3","二号，八加三。":"voice06-40032-14112.mp3","二号，六。":"voice06-54144-11520.mp3","二号，六减二。":"voice06-65664-14112.mp3","二号，六减四。":"voice06-79776-14400.mp3","二号，六加三。":"voice06-94176-13968.mp3","二号，六加二。":"voice06-108144-13536.mp3","二号，分。":"voice06-121680-11520.mp3","二号，十。":"voice06-133200-11952.mp3","二号，十一。":"voice06-145152-12672.mp3","二号，十七。":"voice06-157824-13248.mp3","二号，十三。":"voice06-171072-12816.mp3","二号，十九。":"voice06-183888-13104.mp3","二号，十二。":"voice06-196992-12528.mp3","二号，十五。":"voice06-209520-12816.mp3","二号，十位。":"voice06-222336-12960.mp3","二号，十元。":"voice06-235296-13248.mp3","二号，十八。":"voice06-248544-12528.mp3","二号，十六。":"voice06-261072-12816.mp3","二号，十四。":"voice06-273888-13104.mp3","二号，只数硬币个数。":"voice06-286992-18144.mp3","二号，右边。":"voice06-305136-12816.mp3","二号，商品的价格。":"voice06-317952-16416.mp3","二号，四。":"voice06-334368-12096.mp3","二号，四加九。":"voice06-346464-14400.mp3","二号，四加二。":"voice06-360864-13680.mp3","二号，圆。":"voice06-374544-11664.mp3","二号，圆柱。":"voice06-386208-12816.mp3","二号，大于。":"voice06-399024-13104.mp3","二号，大面朝下。":"voice06-412128-15264.mp3","二号，奖杯。":"voice06-427392-12816.mp3","二号，完全正确。":"voice06-440208-15696.mp3","二号，小于。":"voice06-455904-12672.mp3","二号，小狐。":"voice06-468576-12960.mp3","二号，左边。":"voice06-481536-12816.mp3","二号，平整收好。":"voice06-494352-15552.mp3","二号，平行四边形。":"voice06-509904-17280.mp3","二号，忘了进一。":"voice06-527184-14688.mp3","二号，正方体。":"voice06-541872-14256.mp3","二号，正方形。":"voice06-556128-14256.mp3","二号，玩具和糖果。":"voice06-570384-16416.mp3","二号，球。":"voice06-586800-11952.mp3","二号，直接打断。":"voice06-598752-14688.mp3","二号，祖国的名胜。":"voice06-613440-16128.mp3","二号，笔和球。":"voice06-629568-14112.mp3","二号，等于。":"voice06-643680-12384.mp3","二号，能确定。":"voice06-656064-13680.mp3","二号，苹果。":"voice06-669744-13248.mp3","二号，角。":"voice06-682992-11520.mp3","二号，长方体。":"voice06-694512-14400.mp3","二号，长方形。":"voice06-708912-14400.mp3","二号，随手涂画。":"voice06-723312-15408.mp3","二号，零。":"voice06-738720-11520.mp3","二号，飞走了几只。":"voice06-750240-16272.mp3","五个十，一个一也没有。写成哪个数？":"voice06-766512-28224.mp3","五元、十元……一直数到二十元。":"voice06-794736-22752.mp3","五加七，先填满十格盘":"voice06-817488-19584.mp3","五加三。":"voice06-837072-11232.mp3","五十三加二十，等于几呢？点一下，帮小狐过河。":"voice06-848304-34992.mp3","五十二减二十六。从个位算起，完成竖式。":"voice06-883296-32112.mp3","五十二减二十六，等于几呢？点一下，帮小狐过河。":"voice06-915408-35856.mp3","五十元。":"voice06-951264-11232.mp3","五十八减二十三。从个位算起，完成竖式。":"voice07-0-31968.mp3","五十八加四十二。从个位算起，完成竖式。":"voice07-31968-31824.mp3","五十四减三。从个位算起，完成竖式。":"voice07-63792-29952.mp3","五十四减八。先从十位拿出一个十，和个位上的四合起来是几？":"voice07-93744-41184.mp3","五只小狐，四把椅子，每只坐一把。几只没座位？":"voice07-134928-36144.mp3","五只小鸟飞走二只，还剩几只？":"voice07-171072-22608.mp3","五可以分成一和几？":"voice07-193680-14688.mp3","五可以分成二和几？":"voice07-208368-14400.mp3","五可以分成四和几？":"voice07-222768-14688.mp3","五号，三角形。":"voice07-237456-14256.mp3","五号，圆。":"voice07-251712-11232.mp3","五号，平行四边形。":"voice07-262944-16704.mp3","五号，正方形。":"voice07-279648-13968.mp3","五号，长方形。":"voice07-293616-14112.mp3","五格里还有几个空位？":"voice07-307728-16272.mp3","人民币上的建筑和风景能帮助我们了解什么？":"voice07-324000-27648.mp3","从一个角直直剪到对面的角。":"voice07-351648-21024.mp3","从一开始，往后数六个。":"voice07-372672-18144.mp3","从七开始数，数到十二为止。":"voice07-390816-21024.mp3","从七开始，往前数五个。":"voice07-411840-18720.mp3","从三开始，再往后数二个数，数到几？":"voice07-430560-27360.mp3","从三开始，往前数二个。":"voice07-457920-19008.mp3","从三开始，往后数七个。":"voice07-476928-19008.mp3","从三开始，往后数二个。":"voice07-495936-19008.mp3","从三开始，往后数五个。":"voice07-514944-18432.mp3","从三开始，往后数六个。":"voice07-533376-18720.mp3","从上往下数第八行，从左往右第六格，应该填几？":"voice07-552096-34416.mp3","从上往下看。":"voice07-586512-12096.mp3","从两个数的和里减去一个数，得到另一个数。":"voice07-598608-28368.mp3","从九开始，往前数六个。":"voice07-626976-18864.mp3","从二十一里减掉少的部分。":"voice07-645840-19584.mp3","从二十四里连续去掉八。":"voice07-665424-18864.mp3","从二开始，往后数一个。":"voice07-684288-18144.mp3","从二开始，往后数七个。":"voice07-702432-18864.mp3","从二开始，往后数二个。":"voice07-721296-18432.mp3","从二开始，往后数四个。":"voice07-739728-18720.mp3","从五开始，往前数一个。":"voice07-758448-18288.mp3","从五开始，往后数五个。":"voice07-776736-18144.mp3","从五往回数两步，划掉的两只飞走了。":"voice07-794880-24624.mp3","从五接着数下面的三颗蓝珠子。":"voice07-819504-21024.mp3","从八开始，往前数五个。":"voice07-840528-18720.mp3","从六开始，往前数四个。":"voice07-859248-19008.mp3","从十元里去掉五元，剩下的都用一元来凑。":"voice07-878256-29664.mp3","从十开始，往前数八个。":"voice07-907920-19152.mp3","从十开始，往前数十个。":"voice07-927072-19296.mp3","从十里面拿走，再把剩下的两部分合起来。":"voice07-946368-26784.mp3","从原来的总数里去掉吃掉的。":"voice07-973152-20880.mp3","从右往左是个位、十位、百位。一颗十位珠表示十。":"voice07-994032-38592.mp3","从右数，点第一个苹果":"voice07-1032624-18432.mp3","从右数，点第二个苹果":"voice07-1051056-17856.mp3","从右数，点第六个苹果":"voice07-1068912-18432.mp3","从右数，点第四个苹果":"voice07-1087344-18864.mp3","从右边数第一位是个位，第二位是十位，第三位是百位。":"voice07-1106208-36144.mp3","从右边看，第一位是个位，第二位是十位。":"voice07-1142352-28368.mp3","从各个方向看都是圆鼓鼓的。":"voice07-1170720-20592.mp3","从四开始，往前数一个。":"voice07-1191312-18432.mp3","从四开始，往前数四个。":"voice07-1209744-19152.mp3","从图中选出求总数的算式。":"voice07-1228896-20016.mp3","从小狐的成绩减去八分。":"voice07-1248912-19008.mp3","从左到右，每个苹果点一次，再选出总数。":"voice07-1267920-28512.mp3","从左往右算，先算一加六，再用得数加三。":"voice07-1296432-29520.mp3","从左往右算，先算九减二，再用得数减四。":"voice07-1325952-30096.mp3","从左往右算，先算二加三，再用得数加四。":"voice07-1356048-30240.mp3","从左往右算，先算五加三，再用得数减四。":"voice07-1386288-29808.mp3","从左往右算，先算五加五，再用得数减二。":"voice08-0-29664.mp3","从左往右算，先算八减五，再用得数加六。":"voice08-29664-30816.mp3","从左往右算，先算八加六，再用得数减九。":"voice08-60480-30384.mp3","从左往右算，先算八十三减二十五，再用得数减十九。":"voice08-90864-35856.mp3","从左往右算，先算六十四减二十七，再用得数加十六。":"voice08-126720-36864.mp3","从左往右算，先算十三减七，再用得数加五。":"voice08-163584-31680.mp3","从左往右算，先算十减三，再用得数减五。":"voice08-195264-30384.mp3","从左往右算，先算十减六，再用得数加三。":"voice08-225648-29664.mp3","从左往右算，先算十减四，再用得数减二。":"voice08-255312-30384.mp3","从左往右算，先算十四减四，再用得数减二。":"voice08-285696-31392.mp3","从左数第二个到第四个，共几个？":"voice08-317088-22752.mp3","从左数，点第三个苹果":"voice08-339840-18864.mp3","从左数，点第二个苹果":"voice08-358704-18288.mp3","从左边数，前三个格子里有几个苹果？":"voice08-376992-26928.mp3","从总数里减掉拿走的部分。":"voice08-403920-20160.mp3","从总数里去掉右边的数。":"voice08-424080-18864.mp3","从总数里去掉小狐的数量。":"voice08-442944-20304.mp3","从收到的钱里，去掉找给顾客的钱。":"voice08-463248-23616.mp3","从整排人数里，先去掉左边的，再去掉小狐自己。":"voice08-486864-32976.mp3","从最便宜的开始搭配。交换两件的顺序，只算一种。":"voice08-519840-36288.mp3","从最高位读起，末尾的零不用读。":"voice08-556128-22752.mp3","从现在的总数中去掉新来的。":"voice08-578880-21168.mp3","从第七棵到第十二棵树，两头都浇，共浇几棵？":"voice08-600048-31968.mp3","从足球下面找一找。":"voice08-632016-15264.mp3","从这一行的第一个数开始，往右每走一格多一。":"voice08-647280-29808.mp3","从这四件商品里选两件，正好花十四元。有几种选法？":"voice08-677088-39456.mp3","从零开始，往后数五个。":"voice08-716544-18288.mp3","仔细看一看，这个足球，最像哪一种形状呢？":"voice08-734832-28944.mp3","仔细看，哪一个像三角形呢？把它送回家吧。":"voice08-763776-31392.mp3","仔细看，哪一个像圆呢？把它送回家吧。":"voice08-795168-28944.mp3","仔细看，哪一个像圆柱呢？把它送回家吧。":"voice08-824112-30096.mp3","仔细看，哪一个像平行四边形呢？把它送回家吧。":"voice08-854208-33696.mp3","仔细看，哪一个像正方体呢？把它送回家吧。":"voice08-887904-31248.mp3","仔细看，哪一个像正方形呢？把它送回家吧。":"voice08-919152-30960.mp3","仔细看，哪一个像球呢？把它送回家吧。":"voice08-950112-28944.mp3","仔细看，哪一个像长方体呢？把它送回家吧。":"voice08-979056-31104.mp3","仔细看，哪一个像长方形呢？把它送回家吧。":"voice08-1010160-31104.mp3","付十元，找三元。":"voice08-1041264-15984.mp3","付十元，找四元。":"voice08-1057248-15984.mp3","付款五十元，消费四十二元，找零多少？。点一点，选出合适的钱。":"voice08-1073232-46080.mp3","付款减去价格就是找零。":"voice08-1119312-19584.mp3","以你看图的方向为准。":"voice08-1138896-15984.mp3","价格加找零等于付款。":"voice08-1154880-16992.mp3","伸出小手，跟着浅色的数字，写一写，一。":"voice08-1171872-30240.mp3","伸出小手，跟着浅色的数字，写一写，一百。":"voice08-1202112-31104.mp3","伸出小手，跟着浅色的数字，写一写，七。":"voice08-1233216-30672.mp3","伸出小手，跟着浅色的数字，写一写，三。":"voice08-1263888-30672.mp3","伸出小手，跟着浅色的数字，写一写，九。":"voice08-1294560-30528.mp3","伸出小手，跟着浅色的数字，写一写，二。":"voice08-1325088-30240.mp3","伸出小手，跟着浅色的数字，写一写，五。":"voice08-1355328-30528.mp3","伸出小手，跟着浅色的数字，写一写，五十。":"voice08-1385856-32256.mp3","伸出小手，跟着浅色的数字，写一写，八。":"voice08-1418112-30240.mp3","伸出小手，跟着浅色的数字，写一写，八十二。":"voice08-1448352-32400.mp3","伸出小手，跟着浅色的数字，写一写，六。":"voice08-1480752-30384.mp3","伸出小手，跟着浅色的数字，写一写，十。":"voice08-1511136-31248.mp3","伸出小手，跟着浅色的数字，写一写，十九。":"voice08-1542384-32256.mp3","伸出小手，跟着浅色的数字，写一写，十二。":"voice08-1574640-31392.mp3","伸出小手，跟着浅色的数字，写一写，四。":"voice08-1606032-30816.mp3","伸出小手，跟着浅色的数字，写一写，零。":"voice08-1636848-30384.mp3","你帮小狐拿到了探险徽章！回到岛上看一看吧！":"voice08-1667232-31824.mp3","你观察得真仔细！":"voice08-1699056-14112.mp3","借走的和剩下的合起来是原来的本数。":"voice08-1713168-25056.mp3","做得好，继续加油哦！":"voice08-1738224-15984.mp3","元。":"voice08-1754208-11232.mp3","先从七个十里去掉三个十。":"voice09-0-20592.mp3","先从九里拿走两本，再从剩下的里面拿走三本。":"voice09-20592-32112.mp3","先从四颗蓝珠子里借一颗填满十格。":"voice09-52704-25776.mp3","先减去下车的人，再加上车的人。":"voice09-78480-22896.mp3","先凑成下一个整十数，再加剩下的。":"voice09-101376-24480.mp3","先听，再举手。":"voice09-125856-14544.mp3","先在小狐这里，集齐星星和徽章，再去下一站吧！":"voice09-140400-31104.mp3","先填满十格盘，再看看外面还剩几颗。":"voice09-171504-28224.mp3","先完成亮起来的这一关吧！":"voice09-199728-17136.mp3","先找到起点，起点的苹果是第一个。":"voice09-216864-24048.mp3","先找重复出现的一组。":"voice09-240912-16272.mp3","先把一元换成角，再把硬币加上去。":"voice09-257184-24768.mp3","先拼两个小正方形，再合起来。":"voice09-281952-21744.mp3","先按整捆估一估。":"voice09-303696-14256.mp3","先数一捆，再从十接着数旁边散开的小棒。":"voice09-317952-29664.mp3","先数有几个满框，再数不满一框的珠子。":"voice09-347616-25776.mp3","先数空格，再想七和几能凑成十。":"voice09-373392-25200.mp3","先求小熊读了几页。":"voice09-398592-15552.mp3","先用手指遮住最后两个格子。":"voice09-414144-21024.mp3","先留出小兔班的座位，再看剩下的空座够哪个班坐。":"voice09-435168-33696.mp3","先相加，看够不够五十元，再算优惠。":"voice09-468864-26208.mp3","先看下面的积木会不会滚，再比一比谁高。":"voice09-495072-27936.mp3","先看十位，十位一样大，再看个位。":"voice09-523008-25488.mp3","先看小旗在哪两个整十数之间，再看它靠近哪一端。":"voice09-548496-34128.mp3","先看比它大还是小，再比较相差的多少。":"voice09-582624-27360.mp3","先看第一行，再看第二行。":"voice09-609984-19440.mp3","先算三十二减七，再加三十二。":"voice09-629424-22464.mp3","先算小兔有几颗，再从小兔的数量往上加。":"voice09-651888-28656.mp3","先算花了多少，再算还剩多少。":"voice09-680544-22320.mp3","先算黄花有几朵，再加上红花。":"voice09-702864-22608.mp3","先计算左边的得数，再和右边的数比较。":"voice09-725472-26784.mp3","八减三。":"voice09-752256-11232.mp3","八减三再加二。先算八减三，还剩几个？":"voice09-763488-30960.mp3","八减五。":"voice09-794448-11232.mp3","八加七。先让八凑成十，需要把七分成二和几？":"voice09-805680-34848.mp3","八加七，等于几呢？点一下，帮小狐过河。":"voice09-840528-31536.mp3","八加三。":"voice09-872064-11232.mp3","八加五，先填满十格盘":"voice09-883296-19152.mp3","八加八，先填满十格盘":"voice09-902448-19296.mp3","八加八，等于几呢？点一下，帮小狐过河。":"voice09-921744-31392.mp3","八十九减四十九。从个位算起，完成竖式。":"voice09-953136-32688.mp3","八十减四十三。从个位算起，完成竖式。":"voice09-985824-31536.mp3","八可以分成三和五。换一换，八还可以分成五和几？":"voice09-1017360-36720.mp3","八可以分成六和几？":"voice09-1054080-14976.mp3","八和二先凑十，七拿出二以后还剩几？":"voice09-1069056-28080.mp3","六减二。":"voice09-1097136-11232.mp3","六减四。":"voice09-1108368-11232.mp3","六加三。":"voice09-1119600-11232.mp3","六加二。":"voice09-1130832-11232.mp3","六加八，先填满十格盘":"voice09-1142064-19152.mp3","六加八，等于几呢？点一下，帮小狐过河。":"voice09-1161216-31536.mp3","六十一减五十四。从个位算起，完成竖式。":"voice09-1192752-32400.mp3","六十七个苹果，每十个装一袋，能装满几袋？":"voice09-1225152-28800.mp3","六十七个苹果，每十个装一袋，装满后还剩几个？":"voice09-1253952-32112.mp3","六十七更接近哪个整十数？":"voice09-1286064-18864.mp3","六十五减三十九，等于几呢？点一下，帮小狐过河。":"voice09-1304928-36432.mp3","六十五减八，等于几呢？点一下，帮小狐过河。":"voice09-1341360-33552.mp3","六十减二十四。从个位算起，完成竖式。":"voice09-1374912-31392.mp3","六十减二十，等于几呢？点一下，帮小狐过河。":"voice09-1406304-34128.mp3","六表示六个一。":"voice09-1440432-12240.mp3","再数数看，少了就添上，多了可以点篮子里的苹果拿回来。":"voice09-1452672-35712.mp3","再添几颗，正好是三十颗？":"voice09-1488384-19728.mp3","写竖式时，一位数六应该对齐三十五的哪一位？":"voice09-1508112-30672.mp3","减数不变，被减数每次多一。":"voice09-1538784-21600.mp3","减法表的问号里填几？":"voice10-0-16416.mp3","几加五，等于七呢？":"voice10-16416-15408.mp3","几加五，等于八呢？":"voice10-31824-15120.mp3","几加八，等于九呢？":"voice10-46944-15120.mp3","几加六，等于十呢？":"voice10-62064-15408.mp3","出发啦！":"voice10-77472-11232.mp3","分。":"voice10-88704-11232.mp3","别忘了自己也占一个位置。":"voice10-99936-18864.mp3","别着急，看看小提示吧。":"voice10-118800-17856.mp3","到啦！欢迎来到七巧营地。":"voice10-136656-22464.mp3","到啦！欢迎来到书本城。":"voice10-159120-21600.mp3","到啦！欢迎来到天平花园。":"voice10-180720-23040.mp3","到啦！欢迎来到小棒磨坊。":"voice10-203760-22896.mp3","到啦！欢迎来到小狐学校。":"voice10-226656-22464.mp3","到啦！欢迎来到星星王宫。":"voice10-249120-22176.mp3","到啦！欢迎来到星星神殿。":"voice10-271296-22752.mp3","到啦！欢迎来到火箭站。":"voice10-294048-21600.mp3","到啦！欢迎来到积木城堡。":"voice10-315648-22320.mp3","到啦！欢迎来到算盘亭。":"voice10-337968-21600.mp3","到啦！欢迎来到苹果园。":"voice10-359568-21744.mp3","到啦！欢迎来到草莓屋。":"voice10-381312-21600.mp3","到啦！欢迎来到萝卜农场。":"voice10-402912-22464.mp3","到啦！欢迎来到购物街。":"voice10-425376-20880.mp3","到啦！欢迎来到饼干屋。":"voice10-446256-21312.mp3","前一个加数少一，另一个就要多一。":"voice10-467568-22608.mp3","前面有八人，后面有五人，算上自己，这一队有几人？":"voice10-490176-34272.mp3","加上零或减去零，原来的数不变。":"voice10-524448-23040.mp3","加减混合也从左往右算。":"voice10-547488-19728.mp3","加数加加数等于和。被减数减减数等于差。":"voice10-567216-34272.mp3","加法把两个部分合起来。":"voice10-601488-16128.mp3","加法表的问号里填几？":"voice10-617616-16128.mp3","十一减三，从十格盘里拿走三颗":"voice10-633744-25776.mp3","十一减九等于二，十二减九等于三。那么，十三减九等于几呢？":"voice10-659520-43200.mp3","十一减二，从十格盘里拿走二颗":"voice10-702720-25344.mp3","十一减六，从十格盘里拿走六颗":"voice10-728064-25488.mp3","十一加七等于十八。算式里的第一个加数是多少？":"voice10-753552-34560.mp3","十七减五等于十二。算式里的减数是多少？":"voice10-788112-30384.mp3","十七减八，等于几呢？点一下，帮小狐过河。":"voice10-818496-33120.mp3","十三减七，从十格盘里拿走七颗":"voice10-851616-26352.mp3","十三减九，等于几呢？点一下，帮小狐过河。":"voice10-877968-33408.mp3","十三减五，从十格盘里拿走五颗":"voice10-911376-25488.mp3","十三减八，从十格盘里拿走八颗":"voice10-936864-25920.mp3","十三减六，和十四减几的得数一样？":"voice10-962784-24624.mp3","十三可以分成九和几？":"voice10-987408-17424.mp3","十三更接近哪个整十数？":"voice10-1004832-18144.mp3","十九减六等于十三。算式里的差是多少？":"voice10-1022976-29664.mp3","十二减九，从十格盘里拿走九颗":"voice10-1052640-25488.mp3","十二减五，等于几呢？点一下，帮小狐过河。":"voice10-1078128-32688.mp3","十二减四，从十格盘里拿走四颗":"voice10-1110816-25632.mp3","十二加五等于十七。算式里的第二个加数是多少？":"voice10-1136448-34128.mp3","十二加六，等于几呢？点一下，帮小狐过河。":"voice10-1170576-32976.mp3","十五减九，从十格盘里拿走九颗":"voice10-1203552-25488.mp3","十五减八，等于几呢？点一下，帮小狐过河。":"voice10-1229040-32976.mp3","十五可以分成八和几？":"voice10-1262016-16992.mp3","十位。":"voice10-1279008-11232.mp3","十位上写几个十，个位上没有，也要写一个零。":"voice10-1290240-30096.mp3","十位上可以放零颗、一颗，一直到九颗。别忘了零颗也算一种。":"voice10-1320336-43776.mp3","十位写一，个位上没有散的，用零占位。":"voice10-1364112-27360.mp3","十位可以从零颗开始，每次多放一颗，一直摆到全部放在十位。":"voice10-1391472-40176.mp3","十元。":"voice10-1431648-11232.mp3","十八减九，从十格盘里拿走九颗":"voice10-1442880-25776.mp3","十八减八，等于几呢？点一下，帮小狐过河。":"voice10-1468656-33120.mp3","十八减六，等于几呢？点一下，帮小狐过河。":"voice10-1501776-33120.mp3","十八更接近哪个整十数？":"voice10-1534896-18144.mp3","十六减八，从十格盘里拿走八颗":"voice11-0-25200.mp3","十六减四等于十二。算式里的被减数是多少？":"voice11-25200-31824.mp3","十分正好是一角。":"voice11-57024-14256.mp3","十加五，等于几呢？点一下，帮小狐过河。":"voice11-71280-31680.mp3","十加四等于十四。算式里的和是多少？":"voice11-102960-28656.mp3","十可以分成一和几？":"voice11-131616-15408.mp3","十可以分成七和几？":"voice11-147024-15984.mp3","十可以分成三和几？":"voice11-163008-15696.mp3","十可以分成九和几？":"voice11-178704-15840.mp3","十可以分成二和几？":"voice11-194544-15552.mp3","十可以分成五和几？":"voice11-210096-15552.mp3","十可以分成八和几？":"voice11-225648-15696.mp3","十可以分成六和几？":"voice11-241344-15552.mp3","十可以分成四和几？":"voice11-256896-15696.mp3","十四减七，从十格盘里拿走七颗":"voice11-272592-26208.mp3","十四减六，先减四，得到十。还要再减几呢？":"voice11-298800-34848.mp3","十根捆成一捆，看看这里有几捆。":"voice11-333648-23040.mp3","十格盘里还要添几颗才满？":"voice11-356688-20592.mp3","十角正好是一元。":"voice11-377280-14256.mp3","单位相同，比较前面的数。":"voice11-391536-19008.mp3","原来有五十四本书，借走一些，还剩二十九本。借走几本？":"voice11-410544-39312.mp3","反复减去六，看看最多能减几次。":"voice11-449856-23328.mp3","只找和鸟有关的两个数。":"voice11-473184-16992.mp3","只数小狐，每只数一次。":"voice11-490176-18576.mp3","只数白色的圈。":"voice11-508752-13392.mp3","只数硬币个数。":"voice11-522144-13536.mp3","只数第五、六、七、八位。":"voice11-535680-22320.mp3","只用已经知道的信息。":"voice11-558000-15552.mp3","只算绿线上的两个数。":"voice11-573552-15984.mp3","可以用加法检查减法。":"voice11-589536-16560.mp3","可以看到平平的长方形面。":"voice11-606096-18144.mp3","可以转一转，再把每层分开数，别漏掉后面的小方块。":"voice11-624240-33696.mp3","右边。":"voice11-657936-11232.mp3","右边比左边多一，下边比上边多十。":"voice11-669168-26208.mp3","合起来有七个，拿走三个，还剩几个？":"voice11-695376-25632.mp3","合起来有九个，拿走四个，还剩几个？":"voice11-721008-25344.mp3","合起来有十个，拿走四个，还剩几个？":"voice11-746352-25632.mp3","同一群小狐里，八只背黄包，七只背蓝包。共有几只？":"voice11-771984-39024.mp3","同学正在发言，你可以怎样做？":"voice11-811008-21168.mp3","同样的形状放一组，可以分成几组？":"voice11-832176-23328.mp3","和家人轮流出一道口算题。讲一讲你是怎样把几十和几分开算的。":"voice11-855504-43920.mp3","和家人轮流发口令。举起右手，摸摸左耳，再说说自己的前面、后面分别有什么。":"voice11-899424-54864.mp3","哪一个数比七十六少一些？":"voice11-954288-17712.mp3","哪一个数比二十八多一些？":"voice11-972000-17712.mp3","哪一个数比二十六多得多？":"voice11-989712-17568.mp3","哪一个数比八十八少得多？":"voice11-1007280-18000.mp3","哪幅图表示两部分合起来呢？点一点图的号码。":"voice11-1025280-32976.mp3","哪种积木横放会滚，竖放能站稳？":"voice11-1058256-23904.mp3","哪道算式，和九加四的得数相同呢？":"voice11-1082160-24192.mp3","哪道算式，和六加七的得数相同呢？":"voice11-1106352-24336.mp3","商品的价格。":"voice11-1130688-12096.mp3","四加九。":"voice11-1142784-11232.mp3","四加九，先填满十格盘":"voice11-1154016-19728.mp3","四加九，换成九加四。从四里拿出几，可以先让九凑成十？":"voice11-1173744-41184.mp3","四加二。":"voice11-1214928-11232.mp3","四十七加二十五。从个位算起，完成竖式。":"voice11-1226160-32976.mp3","四十三加二十六。从个位算起，完成竖式。":"voice11-1259136-32544.mp3","四十九加二十五。从个位算起，完成竖式。":"voice11-1291680-32976.mp3","四十二减二，等于几呢？点一下，帮小狐过河。":"voice11-1324656-33696.mp3","四十二减六。从个位算起，完成竖式。":"voice11-1358352-30096.mp3","四十二更接近哪个整十数？":"voice11-1388448-19584.mp3","四十八加三十二，等于几呢？点一下，帮小狐过河。":"voice11-1408032-36288.mp3","四十六加二十七，等于几呢？点一下，帮小狐过河。":"voice11-1444320-36144.mp3","四十减七，等于几呢？点一下，帮小狐过河。":"voice11-1480464-33552.mp3","四号，三角形。":"voice12-0-14832.mp3","四号，圆。":"voice12-14832-11952.mp3","四号，圆柱。":"voice12-26784-13104.mp3","四号，平行四边形。":"voice12-39888-17424.mp3","四号，正方体。":"voice12-57312-14400.mp3","四号，正方形。":"voice12-71712-14688.mp3","四号，球。":"voice12-86400-12240.mp3","四号，长方体。":"voice12-98640-14688.mp3","四号，长方形。":"voice12-113328-14832.mp3","四盒一共装了二十四个。":"voice12-128160-17568.mp3","图中有几只小狐？":"voice12-145728-14400.mp3","图中有几条斜边？":"voice12-160128-13824.mp3","图里小狐的右边是什么？":"voice12-173952-16128.mp3","图里有几个三角形？":"voice12-190080-14832.mp3","圆。":"voice12-204912-11232.mp3","圆柱。":"voice12-216144-11232.mp3","在家里开个小商店，给物品标价。轮流当顾客和店员，付钱、找零，再把买卖记下来。":"voice12-227376-57168.mp3","在数尺上从九往左走一格。":"voice12-284544-20448.mp3","在方格纸上竖着写一道两位数加法，用减法检查。说一说个位满十了怎么办。":"voice12-304992-49680.mp3","在点子图上连出三角形":"voice12-354672-18864.mp3","在点子图上连出平行四边形":"voice12-373536-21888.mp3","在点子图上连出正方形":"voice12-395424-18576.mp3","在点子图上连出长方形":"voice12-414000-18864.mp3","多出来的一段和少的那一段一样长。":"voice12-432864-22608.mp3","大于。":"voice12-455472-11232.mp3","大小和颜色先不管，图里共有几种形状？":"voice12-466704-27792.mp3","大面朝下。":"voice12-494496-11232.mp3","太棒了，给你击个掌！":"voice12-505728-15552.mp3","太棒啦！又闯过一关，和小狐击个掌吧！":"voice12-521280-28800.mp3","奖杯。":"voice12-550080-11232.mp3","完全正确。":"voice12-561312-11232.mp3","对啦，薯片罐像圆柱，竖着能站稳，横着能滚动。":"voice12-572544-33408.mp3","对啦，足球像球，往哪个方向都能滚。":"voice12-605952-26064.mp3","小于。":"voice12-632016-11232.mp3","小兔少，小熊就多。把少的六颗补上。":"voice12-643248-29376.mp3","小兔有十二朵花，小狐比它多五朵。小狐有几朵？":"voice12-672624-34416.mp3","小兔有十八颗星，比小熊少六颗。小熊有几颗？":"voice12-707040-35136.mp3","小旗大约在哪个数的位置？":"voice12-742176-18432.mp3","小熊和小兔都不用数。":"voice12-760608-16704.mp3","小熊在小兔的前面。它们中间有几只小动物？":"voice12-777312-33120.mp3","小狐。":"voice12-810432-11232.mp3","小狐三十四分，小鹿比小狐少八分。小鹿得了几分？":"voice12-821664-37584.mp3","小狐卖出一本书，收了二十元，找回七元。这本书卖了几元？":"voice12-859248-41328.mp3","小狐吃光了苹果，盘里还有几个？":"voice12-900576-22320.mp3","小狐在等你，一起出发吧！":"voice12-922896-19008.mp3","小狐排第四，小鹿排第九。它们中间有几个伙伴？":"voice12-941904-34704.mp3","小狐有二十一朵花，小鹿比它少六朵。小鹿有几朵？":"voice12-976608-36288.mp3","小狐有十七朵花，比小鹿多五朵。小鹿有几朵？":"voice12-1012896-33696.mp3","小狐有十五颗星，小熊有九颗。小狐多几颗？":"voice12-1046592-33696.mp3","小狐算七十减三十四，忘了在十位减去借走的一个十。正确的得数是多少？":"voice12-1080288-49104.mp3","小狐算三十八加二十四等于五十二，哪里错了？":"voice12-1129392-30672.mp3","小狐算出九减四等于五。再把五和四加起来，应该得到几？":"voice12-1160064-41184.mp3","小狐要去购物啦！看一看钱包里的钱，正好可以买哪一样？":"voice12-1201248-36576.mp3","小狐采了一颗草莓，又采了四颗。现在有几颗？":"voice12-1237824-33552.mp3","小狐采了三十七颗草莓，又采了九颗。现在有几颗？":"voice12-1271376-36432.mp3","小狐采了三十八颗草莓，又采了二十四颗。现在有几颗？":"voice12-1307808-39168.mp3","小狐采了九颗草莓，又采了六颗。现在有几颗？":"voice12-1346976-33840.mp3","小狐采了二十三颗草莓，又采了十七颗。现在有几颗？":"voice12-1380816-37728.mp3","小狐采了二十九颗草莓，又采了四十四颗。现在有几颗？":"voice12-1418544-38736.mp3","小狐采了二颗草莓，又采了三颗。现在有几颗？":"voice12-1457280-33984.mp3","小狐采了八颗草莓，又采了七颗。现在有几颗？":"voice12-1491264-34272.mp3","小狐采了八颗草莓，又采了四颗。现在有几颗？":"voice12-1525536-33984.mp3","小狐采了四十七颗草莓，又采了三十三颗。现在有几颗？":"voice12-1559520-39456.mp3","小狐采了四颗草莓，又采了五颗。现在有几颗？":"voice12-1598976-33696.mp3","小鸟站在从左数第几格？":"voice13-0-18432.mp3","小鹿有二十六颗星。小兔比小鹿少七颗，小熊比小兔多三颗。小熊有几颗？":"voice13-18432-55296.mp3","小鹿有二十四颗星，小鸟有三十一颗。小鹿少几颗？":"voice13-73728-37872.mp3","小鹿的花更少，求较小数。":"voice13-111600-20016.mp3","小鹿读了二十三页，小熊比它多读六页。两人共读几页？":"voice13-131616-40032.mp3","尺子从几开始？":"voice13-171648-13248.mp3","左边。":"voice13-184896-11232.mp3","左边有十颗。估一估，右边大约有多少颗？":"voice13-196128-31968.mp3","左边每次多一个，右边就少一个。":"voice13-228096-22320.mp3","左边的小兔站在第一格。":"voice13-250416-18432.mp3","左边第一个数增加了一，要让得数不变，减去的数也要增加一。":"voice13-268848-39168.mp3","左边这一行是十二，上面这一列是八。":"voice13-308016-23760.mp3","平平的大面贴着桌面更稳。":"voice13-331776-20304.mp3","平整收好。":"voice13-352080-11232.mp3","平行四边形。":"voice13-363312-12960.mp3","开口朝向大数，一样大用等号。":"voice13-376272-21456.mp3","形状相同的放一组。":"voice13-397728-15552.mp3","往右走一格，数就多一。":"voice13-413280-17856.mp3","忘了进一。":"voice13-431136-11232.mp3","怎样爱护人民币？":"voice13-442368-13536.mp3","总数里去掉盘子里的三颗。":"voice13-455904-19296.mp3","总数里拿出一个，数一数还剩几个。":"voice13-475200-23328.mp3","总数里拿出七个，数一数还剩几个。":"voice13-498528-24192.mp3","总数里拿出三个，数一数还剩几个。":"voice13-522720-24048.mp3","总数里拿出九个，数一数还剩几个。":"voice13-546768-24192.mp3","总数里拿出二个，数一数还剩几个。":"voice13-570960-23904.mp3","总数里拿出五个，数一数还剩几个。":"voice13-594864-23904.mp3","总数里拿出八个，数一数还剩几个。":"voice13-618768-23760.mp3","总数里拿出六个，数一数还剩几个。":"voice13-642528-24048.mp3","总数里拿出四个，数一数还剩几个。":"voice13-666576-24192.mp3","恭喜你！这一关的题目，你都完成啦！":"voice13-690768-26928.mp3","想一想自己的左手在哪边。":"voice13-717696-19440.mp3","想一想，左边盖住右边后，露出的那一半是什么形状？":"voice13-737136-34704.mp3","想一想，应该选哪一个呢？":"voice13-771840-18000.mp3","想想贴着纸的面是什么形状。":"voice13-789840-20160.mp3","想想饮料罐。":"voice13-810000-12096.mp3","慢慢来，你可以的。":"voice13-822096-14976.mp3","我有七元，正好可以买哪一样呢？":"voice13-837072-21888.mp3","我有九元，正好可以买哪一样呢？":"voice13-858960-21312.mp3","我有五元，正好可以买哪一样呢？":"voice13-880272-21600.mp3","找一找和上面形状相同的图形，点一下，送它回家。":"voice13-901872-32688.mp3","找一找家里能滚动的物品。试着把它们搭在一起，怎样放得又高又稳？":"voice13-934560-46080.mp3","找一找纸币上的风景。":"voice13-980640-16128.mp3","找一找，哪件物品和上面的立体图形最像？把它送回家吧。":"voice13-996768-39456.mp3","找有三条直边的图形。":"voice13-1036224-16128.mp3","把一个十和四个一合起来。":"voice13-1052352-19296.mp3","把一样多的部分去掉。":"voice13-1071648-14832.mp3","把七拆开，先给三十八补足四十。":"voice13-1086480-25056.mp3","把七颗珠子分成两组，左边放三颗。点一点珠子，移到左边吧。":"voice13-1111536-43632.mp3","把三颗珠子分成两组，左边放一颗。点一点珠子，移到左边吧。":"voice13-1155168-42192.mp3","把两块三角形拼成正方形":"voice13-1197360-21312.mp3","把两排黄花放在一起数。":"voice13-1218672-18000.mp3","把两次采到的合起来。":"voice13-1236672-15984.mp3","把两部分合起来。":"voice13-1252656-13104.mp3","把两队的数量加起来。":"voice13-1265760-15408.mp3","把九颗珠子分成两组，左边放五颗。点一点珠子，移到左边吧。":"voice13-1281168-43056.mp3","把五颗珠子分成两组，左边放三颗。点一点珠子，移到左边吧。":"voice13-1324224-43200.mp3","把八颗珠子分成两组，左边放四颗。点一点珠子，移到左边吧。":"voice13-1367424-43344.mp3","把六拆成四和几？":"voice13-1410768-14400.mp3","把六颗珠子分成两组，左边放二颗。点一点珠子，移到左边吧。":"voice13-1425168-42768.mp3","把几个十、几个一分开算，再合起来。":"voice13-1467936-25344.mp3","把十几拆成十和几，先从十里减，再加盘外的珠子。":"voice13-1493280-34416.mp3","把十根小棒捆成一捆，再添三根。说说写数时，哪个数字表示一捆，哪个表示三根。":"voice13-1527696-54144.mp3","把四块三角形拼成一个长方形":"voice13-1581840-23040.mp3","把四颗珠子分成两组，左边放二颗。点一点珠子，移到左边吧。":"voice14-0-42912.mp3","把所有苹果放一组，小狐放另一组。":"voice14-42912-23040.mp3","把拿走的和剩下的合起来，检查是不是原来的总数。":"voice14-65952-31968.mp3","把每一对价格相加。":"voice14-97920-14688.mp3","把每一道算式都算一遍，找出得数相同的。":"voice14-112608-27072.mp3","把每张卡片的两个数字分别加一加。":"voice14-139680-24480.mp3","把每盒的草莓数一个一个加起来。":"voice14-164160-21744.mp3","把纸币和硬币合起来，一共是几角？":"voice14-185904-23904.mp3","把送出的和剩下的合起来。":"voice14-209808-17280.mp3","把问号左边的行头和上面的列头相加。":"voice14-227088-25344.mp3","把飞走的和剩下的合起来。":"voice14-252432-17712.mp3","抓一把小棒，先估计有多少根。再十根一捆数一数，看看估得准不准。":"voice14-270144-44640.mp3","拨一拨，摆出一百":"voice14-314784-15264.mp3","拨一拨，摆出九十":"voice14-330048-15984.mp3","拨一拨，摆出九十九":"voice14-346032-16848.mp3","拨一拨，摆出二":"voice14-362880-14112.mp3","拨一拨，摆出二十":"voice14-376992-15984.mp3","拨一拨，摆出二十六":"voice14-392976-16416.mp3","拨一拨，摆出八十三":"voice14-409392-16416.mp3","拨一拨，摆出六十":"voice14-425808-16128.mp3","拨一拨，摆出十":"voice14-441936-15264.mp3","拨一拨，摆出十一":"voice14-457200-15264.mp3","拨一拨，摆出十七":"voice14-472464-15840.mp3","拨一拨，摆出十三":"voice14-488304-15552.mp3","拨一拨，摆出十八":"voice14-503856-15408.mp3","拨一拨，摆出十六":"voice14-519264-15552.mp3","拼出一个长方形":"voice14-534816-13824.mp3","拿五支笔，分给两个人，每人至少一支。按顺序摆一摆，说说有几种分法。":"voice14-548640-48960.mp3","拿六个圆片，正面朝上四个，反面朝上两个。看着圆片，说出两道加法和两道减法。":"voice14-597600-57168.mp3","拿出一元五角。点一点，选出合适的钱。":"voice14-654768-31104.mp3","拿出八分。点一点，选出合适的钱。":"voice14-685872-28800.mp3","拿出十三根小棒，去掉八根。先试试破十法，再用加法检查。":"voice14-714672-43200.mp3","拿到徽章啦！把这一站的星星收集齐吧！":"voice14-757872-27936.mp3","按从小到大排，哪一个数排在中间？":"voice14-785808-24480.mp3","按排看，每排六朵，两排共有几朵？":"voice14-810288-26064.mp3","按活动分成两组，再合起来。":"voice14-836352-21168.mp3","按种类分一分，一共有几类？":"voice14-857520-20160.mp3","按虚线依次点亮各个顶点，最后回到起点。":"voice14-877680-29232.mp3","按顺序读一读，一，三，空格，七，九。空格里填几呢？":"voice14-906912-42912.mp3","按顺序读一读，一，二，三，空格，五。空格里填几呢？":"voice14-949824-42768.mp3","按顺序读一读，一，二，空格，四，五。空格里填几呢？":"voice14-992592-42912.mp3","按顺序读一读，九十八，九十七，空格，九十五，九十四。空格里填几呢？":"voice14-1035504-51120.mp3","按顺序读一读，九十六，九十七，九十八，九十九，空格。空格里填几呢？":"voice14-1086624-51264.mp3","按顺序读一读，九，八，七，空格，五。空格里填几呢？":"voice14-1137888-42624.mp3","按顺序读一读，二十八，二十九，空格，三十一，三十二。空格里填几呢？":"voice14-1180512-51696.mp3","按顺序读一读，二十，空格，十八，十七，十六。空格里填几呢？":"voice14-1232208-48096.mp3","按顺序读一读，五，六，空格，八，九。空格里填几呢？":"voice14-1280304-42336.mp3","按顺序读一读，五，空格，三，二，一。空格里填几呢？":"voice14-1322640-42624.mp3","按顺序读一读，八十五，八十，七十五，空格，六十五。空格里填几呢？":"voice14-1365264-50256.mp3","按顺序读一读，六十，七十，八十，九十，空格。空格里填几呢？":"voice14-1415520-49104.mp3","按顺序读一读，十一，十二，空格，十四，十五。空格里填几呢？":"voice14-1464624-47808.mp3","按顺序读一读，十九，十八，空格，十六，十五。空格里填几呢？":"voice14-1512432-47664.mp3","按顺序读一读，十二，二十二，空格，四十二，五十二。空格里填几呢？":"voice14-1560096-49248.mp3","按顺序读一读，十八，二十八，空格，四十八，五十八。空格里填几呢？":"voice14-1609344-49824.mp3","按顺序读一读，十六，十七，空格，十九，二十。空格里填几呢？":"voice14-1659168-48816.mp3","按顺序读一读，十，十二，空格，十六，十八。空格里填几呢？":"voice14-1707984-46368.mp3","按顺序读一读，四十，四十五，空格，五十五，六十。空格里填几呢？":"voice14-1754352-50688.mp3","按顺序读一读，空格，一，二，三，四。空格里填几呢？":"voice14-1805040-43344.mp3","挑一道你最喜欢的题，先说知道了什么，再说你是怎样想的。让家人也出一道吧。":"voice14-1848384-51840.mp3","换一种分法，总数不变。":"voice14-1900224-18144.mp3","换种分法，七朵红花和几朵黄花合起来是十二朵？":"voice14-1918368-32400.mp3","摆出九颗红豆和六颗绿豆。移动一颗绿豆凑成十，再换一种方法算一算。":"voice14-1950768-48528.mp3","摘一个苹果，放进篮子里。装够了，就点装好了。":"voice14-1999296-34848.mp3","摘七个苹果，放进篮子里。装够了，就点装好了。":"voice14-2034144-34848.mp3","摘三个苹果，放进篮子里。装够了，就点装好了。":"voice15-0-34992.mp3","摘九个苹果，放进篮子里。装够了，就点装好了。":"voice15-34992-34704.mp3","摘二个苹果，放进篮子里。装够了，就点装好了。":"voice15-69696-34848.mp3","摘五个苹果，放进篮子里。装够了，就点装好了。":"voice15-104544-34272.mp3","摘八个苹果，放进篮子里。装够了，就点装好了。":"voice15-138816-34704.mp3","摘六个苹果，放进篮子里。装够了，就点装好了。":"voice15-173520-34704.mp3","摘十个苹果，放进篮子里。装够了，就点装好了。":"voice15-208224-35136.mp3","摘四个苹果，放进篮子里。装够了，就点装好了。":"voice15-243360-34992.mp3","收了二十元，书价十三元，找给顾客多少钱？。点一点，选出合适的钱。":"voice15-278352-48384.mp3","收了十元，商品六元五角，找给顾客多少钱？。点一点，选出合适的钱。":"voice15-326736-49104.mp3","收集一个苹果。":"voice15-375840-12672.mp3","收集七个苹果。":"voice15-388512-13392.mp3","收集三个苹果。":"voice15-401904-13680.mp3","收集九个苹果。":"voice15-415584-13536.mp3","收集二个苹果。":"voice15-429120-13248.mp3","收集五个苹果。":"voice15-442368-13104.mp3","收集八个苹果。":"voice15-455472-13392.mp3","收集六个苹果。":"voice15-468864-13536.mp3","收集十个苹果。":"voice15-482400-13392.mp3","收集四个苹果。":"voice15-495792-13536.mp3","数一数两块大的、一块中等的和两块小的。":"voice15-509328-29088.mp3","数一数花与花之间的空隙，两端不放。":"voice15-538416-26928.mp3","数一数轮子的位置，再减去已经有的圆。":"voice15-565344-26784.mp3","数一数黄色格子里的数，每次少几？":"voice15-592128-24192.mp3","数一数，这一捆里有几根小棒。":"voice15-616320-22752.mp3","数完上面六朵，再加下面六朵。":"voice15-639072-22032.mp3","数完啦。现在，选一选吧！":"voice15-661104-23040.mp3","数尺上的十六再往右走一格，是几？":"voice15-684144-25920.mp3","数表里，向右走一格，数会多几？":"voice15-710064-24192.mp3","星星集齐啦！再玩一次小游戏，拿到徽章就能出发啦。":"voice15-734256-36144.mp3","最上面是第一行。找到第四行，最右边的数是三十九。":"voice15-770400-37584.mp3","有七个红球，蓝球和红球一样多。合起来有几个球？":"voice15-807984-36000.mp3","有十三朵花，其中八朵红花，其余是黄花。送给三个班。黄花有几朵？":"voice15-843984-51120.mp3","朝着箭头的方向是前面。":"voice15-895104-17424.mp3","来了四只小狐，现在有十四只。原来有几只？":"voice15-912528-32688.mp3","标价五元，用的是什么单位？":"voice15-945216-19584.mp3","树上原有八只鸟，飞走三只。树下有二只兔子。树上还剩几只鸟？":"voice15-964800-49968.mp3","树上有六只鸟，地上有五只。可以解决哪个问题？":"voice15-1014768-34704.mp3","横着每格差一，竖着每格差十。":"voice15-1049472-23040.mp3","正方体。":"voice15-1072512-11232.mp3","正方形。":"voice15-1083744-11232.mp3","正方形沿一条对角线剪开，得到几个三角形？":"voice15-1094976-29808.mp3","正方形沿虚线对折，折好后像什么图形？":"voice15-1124784-29520.mp3","每三个物品一组，先放一个球，接着放两个盒子。":"voice15-1154304-30672.mp3","每两朵相邻的红花中间，放一朵黄花。要几朵黄花？":"voice15-1184976-36000.mp3","每个满框有十颗珠子。一共有多少颗？":"voice15-1220976-27936.mp3","每只兔子分一颗草莓，还缺几颗？":"voice15-1248912-22752.mp3","每层摆两排，每排两块，最少要叠两层。":"voice15-1271664-29664.mp3","每捆有十根，还有二根散的。小棒总数最接近几？":"voice15-1301328-35856.mp3","每次往前数一。":"voice15-1337184-13104.mp3","每次往前数五。":"voice15-1350288-13248.mp3","每次往后数一。":"voice15-1363536-12960.mp3","每次往后数二。":"voice15-1376496-12960.mp3","每次往后数五。":"voice15-1389456-13104.mp3","每次往后数十。":"voice15-1402560-13536.mp3","每盒装七颗草莓，三盒共有几颗？":"voice15-1416096-24192.mp3","每行合起来是五。问号里填几？":"voice15-1440288-25056.mp3","每行合起来是六。问号里填几？":"voice15-1465344-24624.mp3","每辆小车用二个圆。摆四辆小车，已有五个圆，还缺几个？":"voice15-1489968-40032.mp3","比一比往前和往后各要走几步。":"voice15-1530000-22320.mp3","比一比，七　和　八。中间应该放哪个符号？":"voice15-1552320-34704.mp3","比一比，七十　和　七十。中间应该放哪个符号？":"voice15-1587024-38016.mp3","比一比，七十二减六　和　七十。问号里应该填什么符号？":"voice15-1625040-41760.mp3","比一比，三　和　三。中间应该放哪个符号？":"voice15-1666800-34848.mp3","比一比，三　和　二。中间应该放哪个符号？":"voice16-0-34848.mp3","比一比，三十九加四　和　三十八。问号里应该填什么符号？":"voice16-34848-42912.mp3","比一比，九　和　六。中间应该放哪个符号？":"voice16-77760-34704.mp3","比一比，九十九　和　一百。中间应该放哪个符号？":"voice16-112464-37728.mp3","比一比，二十　和　十二。中间应该放哪个符号？":"voice16-150192-37008.mp3","比一比，五十六　和　五十九。中间应该放哪个符号？":"voice16-187200-38736.mp3","比一比，五十六　和　六十五。中间应该放哪个符号？":"voice16-225936-38736.mp3","比一比，八十六　和　六十八。中间应该放哪个符号？":"voice16-264672-38736.mp3","比一比，十七　和　十六。中间应该放哪个符号？":"voice16-303408-37440.mp3","比一比，十二　和　十九。中间应该放哪个符号？":"voice16-340848-37008.mp3","比一比，十八加二十　和　三十八。问号里应该填什么符号？":"voice16-377856-42768.mp3","比一比，哪排苹果多？":"voice16-420624-16848.mp3","比一比，四　和　五。中间应该放哪个符号？":"voice16-437472-34848.mp3","比一比，四十二　和　三十九。中间应该放哪个符号？":"voice16-472320-39456.mp3","比一比，零　和　三。中间应该放哪个符号？":"voice16-511776-34704.mp3","比较两个得数。":"voice16-546480-12528.mp3","求黄花数量，用不到班级数。":"voice16-559008-20448.mp3","没关系，咱们再试一次。":"voice16-579456-17568.mp3","沿最外面走一圈。看看上面和下面，再看两条斜边。":"voice16-597024-36144.mp3","沿着圆柱的底面描一圈，得到什么？":"voice16-633168-22752.mp3","沿着故事书这一行，从原有的本数里减去借出的本数。":"voice16-655920-34992.mp3","沿着正方体的一个面描一圈，得到什么？":"voice16-690912-24768.mp3","沿着长方体纸盒上长长的面描一圈，得到什么？":"voice16-715680-30816.mp3","满五十元减十元。买二十八元和二十四元的两件商品，实付几元？":"voice16-746496-44352.mp3","满十个十，就有一百。":"voice16-790848-16704.mp3","点一点红苹果，把它们装进篮子。装够了，就点装好了。":"voice16-807552-37728.mp3","点一点，数一数，一共有几个苹果呢？":"voice16-845280-25056.mp3","点珠子，把它移到另一边，再数数右边剩下几颗。":"voice16-870336-31536.mp3","点绿色珠子或把它拖进空格。满十后，再加盘外剩下的。":"voice16-901872-39888.mp3","点选或拖动三角形，放进形状相同的空位。":"voice16-941760-30096.mp3","点面额放入钱袋，点钱袋里的钱可以取回。一元等于十角，一角等于十分。":"voice16-971856-48384.mp3","照上面的顺序摆，第六个要选下面的几号物品？":"voice16-1020240-29232.mp3","照这样排，接下来放什么？":"voice16-1049472-18288.mp3","照这样排，问号处放什么图形？":"voice16-1067760-22320.mp3","玩具和糖果。":"voice16-1090080-11952.mp3","球。":"voice16-1102032-11232.mp3","用一张五元和几张一元，能换一张十元？":"voice16-1113264-26928.mp3","用一样大的小正方体拼成一个更大的正方体，至少需要几块？":"voice16-1140192-37296.mp3","用三颗珠子，在十位和个位能摆出几个不同的数？":"voice16-1177488-32544.mp3","用九颗珠子，在十位和个位能摆出几个不同的数？":"voice16-1210032-32256.mp3","用二颗珠子，在十位和个位能摆出几个不同的数？":"voice16-1242288-32256.mp3","用四颗珠子，在十位和个位能摆出几个不同的数？":"voice16-1274544-32688.mp3","用多的减去少的。":"voice16-1307232-13536.mp3","用手指或鼠标在田字格里描写，写好后对照范字。":"voice16-1320768-34992.mp3","用纸描一描盒子的面。再把正方形纸沿不同的方向对折，比一比能折出哪些图形。":"voice16-1355760-52848.mp3","用这两块一样的三角形拼在一起，外面有几条直边？":"voice16-1408608-31968.mp3","画两排小星星，一排八颗，一排五颗。你能提出两个不同的数学问题吗？":"voice16-1440576-46800.mp3","留意边的数量、长短和角的样子。":"voice16-1487376-23904.mp3","百数表中藏起来的是几？":"voice16-1511280-17856.mp3","百数表的一小块。问号里填几？":"voice16-1529136-24624.mp3","盘子和篮子里一共有八颗草莓，盘子里有三颗。篮子里有几颗？":"voice16-1553760-42912.mp3","目标总数减去做好的个数。":"voice16-1596672-19584.mp3","直接打断。":"voice16-1616256-11232.mp3","相同数位上的数相减。":"voice16-1627488-17136.mp3","相同数位对齐。加法满十进一，减法个位不够减就从十位退一。":"voice16-1644624-46224.mp3","看一看减法表，找到问号。它的左边和上面各是几？这里应该填几呢？":"voice16-1690848-49536.mp3","看一看，一前面的数是什么？":"voice16-1740384-19152.mp3","看一看，十五，十位上的一表示多少？":"voice16-1759536-25200.mp3","看一看，十六，个位上的数字是几？":"voice16-1784736-24480.mp3","看个位数字。":"voice16-1809216-11520.mp3","看借书记录，故事书还剩几本？":"voice16-1820736-22176.mp3","看十位数字。":"voice16-1842912-12096.mp3","看图，哪道加法表示总数？":"voice16-1855008-19728.mp3","看它有没有平面、曲面，几个面是不是一样。":"voice16-1874736-29088.mp3","看数字后面的字。":"voice17-0-13824.mp3","看看今天要用什么学习。":"voice17-13824-17136.mp3","看看右边大约有几组这样的十颗。":"voice17-30960-22032.mp3","看看它是不是变长了。":"voice17-52992-17280.mp3","看看它的六个面，是一样大的正方形。":"voice17-70272-24048.mp3","看看左右两边。":"voice17-94320-12816.mp3","看看最后一框里还有几个空位。":"voice17-107136-20448.mp3","看竖式，一个三十几的数，加二十六，等于六十四。被挡住的个位数字是几？":"voice17-127584-49104.mp3","看第一个圆的后面跟着谁。":"voice17-176688-17568.mp3","看见黄花就停一下，只数红花。":"voice17-194256-21600.mp3","看问号左边这一行的第一个数，减去上面这一列的第一个数。":"voice17-215856-35424.mp3","真不错，你找到答案啦！":"voice17-251280-16848.mp3","真了不起！这学期的星星，你全部集齐啦！":"voice17-268128-30672.mp3","真棒！整座岛都点亮啦！你最喜欢哪一题呢？讲给家人听吧。":"voice17-298800-46512.mp3","真棒，骰子的六个面都是一样大的正方形。":"voice17-345312-27936.mp3","祖国的名胜。":"voice17-373248-11664.mp3","笔和球。":"voice17-384912-11232.mp3","第一站，七巧营地。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-396144-46656.mp3","第一站，小狐学校。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-442800-46800.mp3","第七站，星星神殿。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-489600-46944.mp3","第七站，购物街。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-536544-45648.mp3","第三站，算盘亭。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-582192-46944.mp3","第三站，萝卜农场。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-629136-46944.mp3","第二站，苹果园。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-676080-45648.mp3","第二站，饼干屋。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-721728-45360.mp3","第五站，书本城。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-767088-45936.mp3","第五站，小棒磨坊。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-813024-46800.mp3","第八站，星星王宫。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-859824-46800.mp3","第六站，天平花园。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-906624-47376.mp3","第六站，草莓屋。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-954000-45792.mp3","第十一个和第十六个之间，有几个伙伴？":"voice17-999792-24912.mp3","第四站，火箭站。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-1024704-46224.mp3","第四站，积木城堡。点亮这里的星星，再拿一枚徽章，就可以去下一站啦。":"voice17-1070928-47232.mp3","等于。":"voice17-1118160-11232.mp3","答对啦！送你一颗小星星。":"voice17-1129392-21744.mp3","算一算，一加六加三等于几呢？":"voice17-1151136-21744.mp3","算一算，一加六等于几呢？":"voice17-1172880-18864.mp3","算一算，一百减二十等于几呢？":"voice17-1191744-21456.mp3","算一算，七减五等于几呢？":"voice17-1213200-18864.mp3","算一算，七加九等于几呢？":"voice17-1232064-19152.mp3","算一算，七十三加九等于几呢？":"voice17-1251216-21888.mp3","算一算，七十六减三十等于几呢？":"voice17-1273104-23328.mp3","算一算，七十四减九等于几呢？":"voice17-1296432-21744.mp3","算一算，三减二等于几呢？":"voice17-1318176-19008.mp3","算一算，三加七等于几呢？":"voice17-1337184-19440.mp3","算一算，三加二等于几呢？":"voice17-1356624-18864.mp3","算一算，三加五等于几呢？":"voice17-1375488-18864.mp3","算一算，三加六等于几呢？":"voice17-1394352-19152.mp3","算一算，三加零等于几呢？":"voice17-1413504-19296.mp3","算一算，三十一加二十六等于几呢？":"voice17-1432800-24192.mp3","算一算，三十二减八等于几呢？":"voice17-1456992-21312.mp3","算一算，三十二加五等于几呢？":"voice17-1478304-21600.mp3","算一算，三十六加七等于几呢？":"voice17-1499904-22176.mp3","算一算，三十减二十等于几呢？":"voice17-1522080-21744.mp3","算一算，三十加五十等于几呢？":"voice17-1543824-21024.mp3","算一算，三十加六等于几呢？":"voice17-1564848-20160.mp3","算一算，九减二减四等于几呢？":"voice17-1585008-22176.mp3","算一算，九减六等于几呢？":"voice17-1607184-19296.mp3","算一算，九加七十四等于几呢？":"voice17-1626480-21024.mp3","算一算，九加七十等于几呢？":"voice17-1647504-20016.mp3","算一算，九加八等于几呢？":"voice17-1667520-18864.mp3","算一算，九加六等于几呢？":"voice17-1686384-18864.mp3","算一算，九十七加三等于几呢？":"voice17-1705248-22032.mp3","算一算，九十二减二等于几呢？":"voice17-1727280-21168.mp3","算一算，九十六减六等于几呢？":"voice18-0-21600.mp3","算一算，九十减四十等于几呢？":"voice18-21600-21888.mp3","算一算，九十加八等于几呢？":"voice18-43488-20304.mp3","算一算，二加一等于几呢？":"voice18-63792-19584.mp3","算一算，二加七等于几呢？":"voice18-83376-19296.mp3","算一算，二加三加四等于几呢？":"voice18-102672-21888.mp3","算一算，二加二等于几呢？":"voice18-124560-19008.mp3","算一算，二加四等于几呢？":"voice18-143568-19440.mp3","算一算，二十五加三十等于几呢？":"voice18-163008-23328.mp3","算一算，二十四加三十二等于几呢？":"voice18-186336-24192.mp3","算一算，五减一等于几呢？":"voice18-210528-18864.mp3","算一算，五减零等于几呢？":"voice18-229392-19008.mp3","算一算，五加三减四等于几呢？":"voice18-248400-21600.mp3","算一算，五加九等于几呢？":"voice18-270000-18864.mp3","算一算，五加五减二等于几呢？":"voice18-288864-21168.mp3","算一算，五加五等于几呢？":"voice18-310032-18720.mp3","算一算，五十八减三等于几呢？":"voice18-328752-21168.mp3","算一算，五十八加二等于几呢？":"voice18-349920-21168.mp3","算一算，五十减六等于几呢？":"voice18-371088-20016.mp3","算一算，八减五加六等于几呢？":"voice18-391104-23184.mp3","算一算，八减五等于几呢？":"voice18-414288-19008.mp3","算一算，八加七等于几呢？":"voice18-433296-19296.mp3","算一算，八加六减九等于几呢？":"voice18-452592-21456.mp3","算一算，八加六等于几呢？":"voice18-474048-19008.mp3","算一算，八十一减五等于几呢？":"voice18-493056-21168.mp3","算一算，八十三减二十五减十九等于几呢？":"voice18-514224-29664.mp3","算一算，八十六减三十四等于几呢？":"voice18-543888-24048.mp3","算一算，八十减四十等于几呢？":"voice18-567936-21744.mp3","算一算，六减四等于几呢？":"voice18-589680-19440.mp3","算一算，六加十等于几呢？":"voice18-609120-19584.mp3","算一算，六十一减六十等于几呢？":"voice18-628704-23040.mp3","算一算，六十五加八等于几呢？":"voice18-651744-21312.mp3","算一算，六十加二十四等于几呢？":"voice18-673056-22608.mp3","算一算，六十加四十等于几呢？":"voice18-695664-22176.mp3","算一算，六十四减二十七加十六等于几呢？":"voice18-717840-28512.mp3","算一算，十一减五等于几呢？":"voice18-746352-20016.mp3","算一算，十一加八等于几呢？":"voice18-766368-20304.mp3","算一算，十三减七加五等于几呢？":"voice18-786672-23472.mp3","算一算，十九减七等于几呢？":"voice18-810144-21024.mp3","算一算，十九减十等于几呢？":"voice18-831168-20736.mp3","算一算，十二减六等于几呢？":"voice18-851904-20160.mp3","算一算，十二加五等于几呢？":"voice18-872064-20304.mp3","算一算，十五减七等于几呢？":"voice18-892368-20592.mp3","算一算，十五减八等于几呢？":"voice18-912960-20448.mp3","算一算，十八减八等于几呢？":"voice18-933408-20304.mp3","算一算，十六减四等于几呢？":"voice18-953712-20736.mp3","算一算，十减三减五等于几呢？":"voice18-974448-21600.mp3","算一算，十减八等于几呢？":"voice18-996048-19296.mp3","算一算，十减六加三等于几呢？":"voice18-1015344-21744.mp3","算一算，十减十等于几呢？":"voice18-1037088-19440.mp3","算一算，十减四减二等于几呢？":"voice18-1056528-21888.mp3","算一算，十加七等于几呢？":"voice18-1078416-19296.mp3","算一算，十加二十等于几呢？":"voice18-1097712-19872.mp3","算一算，十加六等于几呢？":"voice18-1117584-18864.mp3","算一算，十四减十等于几呢？":"voice18-1136448-20736.mp3","算一算，十四减四减二等于几呢？":"voice18-1157184-23040.mp3","算一算，四减一等于几呢？":"voice18-1180224-19296.mp3","算一算，四减四等于几呢？":"voice18-1199520-19296.mp3","算一算，四加五十三等于几呢？":"voice18-1218816-21024.mp3","算一算，四十七减二十五等于几呢？":"voice18-1239840-23904.mp3","算一算，四十三减六等于几呢？":"voice18-1263744-21744.mp3","算一算，四十六减六等于几呢？":"voice18-1285488-21744.mp3","算一算，四十六减四十等于几呢？":"voice18-1307232-23760.mp3","算一算，四十加五十等于几呢？":"voice18-1330992-21456.mp3","算一算，四十加八等于几呢？":"voice19-0-20304.mp3","算一算，点亮写着正确答案的石头，帮小狐过河。":"voice19-20304-32688.mp3","算一算，零加五等于几呢？":"voice19-52992-18864.mp3","算一算，零加零等于几呢？":"voice19-71856-19296.mp3","篮里有七十五颗草莓，吃了二十八颗，还剩几颗？":"voice19-91152-31248.mp3","篮里有九颗草莓，吃了二颗，还剩几颗？":"voice19-122400-26352.mp3","篮里有九颗草莓，吃了五颗，还剩几颗？":"voice19-148752-26352.mp3","篮里有五颗草莓，吃了二颗，还剩几颗？":"voice19-175104-26064.mp3","篮里有五颗草莓，吃了五颗，还剩几颗？":"voice19-201168-26208.mp3","篮里有八十三颗草莓，吃了三十七颗，还剩几颗？":"voice19-227376-31824.mp3","篮里有六十颗草莓，吃了八颗，还剩几颗？":"voice19-259200-27504.mp3","篮里有十二颗草莓，吃了七颗，还剩几颗？":"voice19-286704-27792.mp3","篮里有四十九颗草莓，吃了十六颗，还剩几颗？":"voice19-314496-30384.mp3","红色的一表示多少？":"voice19-344880-14832.mp3","红花十二朵，黄花比红花少四朵。两种花共几朵？":"voice19-359712-37008.mp3","红队三十八人，蓝队二十六人。蓝队再来几人就一样多？":"voice19-396720-39456.mp3","红队比蓝队多七人。蓝队比红队少几人？":"voice19-436176-30816.mp3","苹果。":"voice19-466992-11232.mp3","苹果在小狐的哪边？":"voice19-478224-14976.mp3","要做十六个面包，已做好九个，还要做几个？":"voice19-493200-28080.mp3","要爱护人民币。":"voice19-521280-12672.mp3","见到红花拍一下手，一共拍几下？":"voice19-533952-22176.mp3","角。":"voice19-556128-11232.mp3","认一认，这是什么？":"voice19-567360-14976.mp3","认真听别人的想法。":"voice19-582336-14832.mp3","让大的数字站在十位上。":"voice19-597168-19296.mp3","课前要先准备什么？":"voice19-616464-15120.mp3","足球、罐子和盒子的形状各不相同。":"voice19-631584-27216.mp3","车上有七人，先下去三人，又上来四人。车上有几人？":"voice19-658800-38592.mp3","车里有四十八个空座。小兔班有二十三人，再来哪个班能一起坐下？":"voice19-697392-43488.mp3","这一站通关啦！跟着小狐，去下一站吧！":"voice19-740880-27792.mp3","这两块三角形合在一起，外面一圈是什么形状？":"voice19-768672-30960.mp3","这两张卡片都用上，能摆出的最大两位数是几？":"voice19-799632-30384.mp3","这个数怎样读？":"voice19-830016-12528.mp3","这个薯片罐最像哪种形状？":"voice19-842544-19872.mp3","这个骰子最像哪种形状？":"voice19-862416-18288.mp3","这四道加法的得数都是十三。最后一道，六加几等于十三？":"voice19-880704-41040.mp3","这张表从零开始。第四行从右数第三个数是几？":"voice19-921744-35280.mp3","这是什么图形？":"voice19-957024-12240.mp3","这是什么立体图形？":"voice19-969264-14400.mp3","这是哪一种立体图形？":"voice19-983664-15408.mp3","这道题有几个答案可以选。听完，点一下你选的那一张。":"voice19-999072-36720.mp3","送出七本书，还剩六本。原来有几本？":"voice19-1035792-29088.mp3","送出了十八枚贴纸，手里还剩二十五枚，原来有几枚？":"voice19-1064880-35424.mp3","送出的和剩下的合起来就是原来的。":"voice19-1100304-23328.mp3","选一张做过的题卡，换几个数，给家人讲一个新的数学故事。":"voice19-1123632-36576.mp3","选一选，哪一座搭得稳，还比第一座高？":"voice19-1160208-25776.mp3","选出十位和个位上的数字加起来等于九的数。":"voice19-1185984-30816.mp3","长方体。":"voice19-1216800-11232.mp3","长方体盒子怎样放更稳？":"voice19-1228032-19008.mp3","长方形。":"voice19-1247040-11232.mp3","闯关成功！这一关的小星星，送给认真思考的你！":"voice19-1258272-33984.mp3","队伍向左走，谁在小狐后面？":"voice19-1292256-20304.mp3","随手涂画。":"voice19-1312560-11232.mp3","飞走了几只？。":"voice19-1323792-11664.mp3","飞走八只鸟，还剩九只。原来有几只？":"voice19-1335456-30096.mp3"}
+const speaker=new Audio()
+let context,master,delay,muted=!!saved.muted,autoRead=saved.autoRead!==false,voiceIndex=0
+const icon=(off=false)=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h4l6-5v18l-6-5H2Z"/><path d="'+(off?'M16 9l6 6m-6 0 6-6':'M15 8q4 4 0 8M18 5q7 7 0 14')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+function silence(){
+ clearTimeout(delay)
+ $('.reading')?.classList.remove('reading')
+ speaker.onended=stopReading
+ speaker.pause()
+ $('#listen')?.classList.remove('talking')
+}
+function stopReading(){$('#listen')?.classList.remove('talking');$('.reading')?.classList.remove('reading')}
+
+function speak(s,wait=0,reading=false){
+ silence()
+ if(muted||!sounds[s])return
+ function say(){
+  speaker.src=sounds[s]
+  if(reading)$('#listen')?.classList.add('talking')
+  speaker.play().catch(()=>{if(speaker.paused)stopReading()})
+ }
+ if(wait)delay=setTimeout(say,wait)
+ else say()
+}
+function flipSound(){
+ muted=!muted
+ if(master)master.gain.value=muted?0:.78
+ if(muted)silence()
+ else tune('tap')
+ save()
+ $('#sound').innerHTML=icon(muted)
+ $('#sound').setAttribute('aria-label',muted?'开启声音':'静音')
+}
+function readAloud(){
+ if(muted)flipSound()
+ if($('#listen').classList.contains('talking')){silence();return}
+ narrate()
+}
+function toggleRead(el){
+ autoRead=!autoRead;save()
+ el.textContent=autoRead?'自动听题 ✓':'自动听题'
+ el.setAttribute('aria-pressed',autoRead)
+ if(autoRead){if(muted)flipSound();narrate()}
+ else silence()
+}
+function showHint(){ $('#explain').textContent=current.hint;speak(clean(current.hint)) }
+function tune(kind){
+ if(muted||!window.AudioContext)return
+ if(!context){
+  context=new AudioContext()
+  master=context.createGain()
+  master.gain.value=.78
+  const filter=context.createBiquadFilter()
+  filter.frequency.value=2350
+  filter.connect(master).connect(context.destination)
+  master.input=filter
+ }
+ if(context.state==='suspended')context.resume()
+ const notes={foot:[234],tap:[523],spark:[784,1047],right:[523,659,784,1047],win:[523,659,784,1047,988,1175,1319,1568],soft:[493,440]}[kind]
+ const base=context.currentTime
+ notes.forEach((hz,i)=>{
+  const time=base+i*(kind==='win'?.118:.083)
+  const length=kind==='foot'?.09:kind==='tap'?.15:kind==='win'?.69:.4
+  for(const [k,vol] of [[1,.108],[2,.024]]){
+   const wave=context.createOscillator(),amp=context.createGain()
+   wave.frequency.value=hz*k
+   amp.gain.setValueAtTime(.0001,time)
+   amp.gain.exponentialRampToValueAtTime((kind==='foot'?.25:kind==='tap'?.42:kind==='soft'?.58:1)*vol,time+.015)
+   amp.gain.exponentialRampToValueAtTime(.0001,time+length)
+   wave.connect(amp).connect(master.input)
+   wave.start(time);wave.stop(time+length)
+  }
+ })
+}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)flipSound()})
+document.addEventListener('click',e=>{
+ if(e.isTrusted&&e.target.closest('button:not(:disabled)')&&!e.target.closest('.option,.prop,#sound,#listen'))tune('tap')
+},true)
+function celebrate(big){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const sparks=document.createElement('div')
+ sparks.className='sparks'
+ sparks.setAttribute('aria-hidden','true')
+ document.body.append(sparks)
+ const area=(big?$('.reward'):$('.option.good')||$('#board')).getBoundingClientRect()
+ for(let i=0;i<(big?84:18);i++){
+  const el=document.createElement('i'),star=i%4===0
+  el.style.color=['#f7bc28','#fa795e','#55c1ec','#38c597','#ad83fa'][i%5]
+  if(star)el.textContent='★'
+  else el.style.background='currentColor'
+  const x=big?Math.random()*innerWidth:area.left+area.width/2,y=big?-30:area.top+area.height/2
+  el.style.left=x+'px';el.style.top=y+'px'
+  sparks.append(el)
+  const dx=(Math.random()-.5)*(big?240:360),dy=big?innerHeight+70:Math.random()*130+60
+  el.animate([{transform:'scale(.6)'},{transform:'translate('+dx*.48+'px,'+(big?dy*.35:-dy)+'px) rotate(150deg)',opacity:1,offset:.38},{transform:'translate('+dx+'px,'+(big?dy:22)+'px) rotate(430deg)',opacity:0}],{duration:(big?1850:710)+Math.random()*370,delay:Math.random()*(big?1150:90),fill:'both',easing:big?'linear':'ease-out'})
+ }
+ setTimeout(()=>sparks.remove(),big?3500:1250)
+}
+function compliment(){
+ const n=$('.prop')?.dataset.object
+ const line=({'0':other[0],'1':other[1],'3':other[2]})[n]
+ const options=current.type==='count'||current.type==='trace'||current.type==='cube'?[2,1,3]:[0,1,3,4]
+ const text=line||praise[options[voiceIndex++%options.length]]
+ tune('right')
+ speak(text,310)
+ celebrate(false)
+ $('.marks .now').className='pass burst'
+ const medal=document.createElement('div')
+ medal.className='medal'
+ medal.innerHTML=sticker(7)+'<b>'+(line||text.split(/[！。]/)[0]+'！')+'</b>'
+ $('#board').append(medal)
+}
+function readChoices(){
+ if(muted)flipSound()
+ const options=Array.from(document.querySelectorAll('#answers .option'))
+ function next(i){
+  if(!options[i]||solved){stopReading();return}
+  const b=options[i]
+  speak(promptChoice(b.dataset.value,i))
+  b.classList.add('reading')
+  speaker.onended=()=>next(i+1)
+ }
+ next(0)
+}
+function narrate(){
+ if(mode==='mini')return speak(miniText,0,true)
+ speak(spoken(current),0,true)
+ if(!solved&&hasWords(current))speaker.onended=readChoices
+}
+function placeOrPicture(q,n){
+ if(q.pictures?.[n])return q.pictures[n]
+ const icons={'玩具和糖果':0,'书本和铅笔':1,'先听，再举手':2,'直接打断':3,'书本':4,'平整收好':8,'随手涂画':9,'祖国的名胜':10,'商品的价格':11,'只数硬币个数':12,'一共有几只？':13,'飞走了几只？':14}
+ if(n in icons)return kid(icons[n])
+ const direction={'左边':'←','右边':'→','上面':'↑','下面':'↓','上面多':'↑','下面多':'↓','一样多':'＝','完全正确':'✓','忘了进一':'＋1','个位':'1','十位':'10','元':'1 元','角':'1 角','分':'1 分','价格加找零等于付款':'＋ ＝'}
+ if(n in direction)return '<span class="direction">'+direction[n]+'</span>'
+ const pairs={'书和笔':[4,5],'书和球':[4,6],'笔和球':[5,6]}
+ if(pairs[n])return html('picturePair',pairs[n].map(kid).join(''))
+ if(n==='大面朝下'||n==='一个角朝下')return html('boxPose'+(n==='大面朝下'?'':' tilted'),sticker(2))
+ if(n==='苹果')return sticker(4)
+ if(n==='小狐')return art(7)
+ if(n==='奖杯')return art(6)
+ if(n.startsWith('付 10 元'))return html('coins',repeat(n.includes('4')?4:3,()=>'<i></i>'))
+ if(n.endsWith(' 元'))return kid(8)
+ return ''
+}
+function optionImage(b,n,i,numbered){
+ b.dataset.value=String(n)
+ const shapeIndex=names.indexOf(n)
+ if(solids.includes(n)){
+  const c=document.createElement('canvas')
+  c.width=210;c.height=145;c.setAttribute('aria-hidden',true)
+  drawSolid(c,n);b.prepend(c)
+ }else if(shapeIndex>=0)b.insertAdjacentHTML('afterbegin','<span class="form">'+shape(shapeIndex)+'</span>')
+ else if(numbered)b.insertAdjacentHTML('afterbegin',placeOrPicture(current,n))
+ if(b.firstElementChild)b.classList.add('illustrated')
+ if(String(n).length>5)b.classList.add('long')
+ if(numbered){
+  b.classList.add('numbered')
+  b.dataset.index=i+1
+  b.setAttribute('aria-label',(i+1)+'号，'+n)
+ }
+}
+function answer(a,opts=choices(a),explain){
+ const el=$('#answers'),numbered=hasWords(current)
+ el.innerHTML=''
+ el.classList.toggle('withNumbers',!!numbered)
+ const ordered=current.title.includes('几号物品')||current.title.includes('第 1 座')
+ const list=ordered?opts.slice().sort((a,b)=>a-b):shuffle(opts)
+ for(const [i,n] of list.entries()){
+   const b=document.createElement('button');b.className='option';b.textContent=n;optionImage(b,n,i,numbered)
+   b.onclick=()=>{if(solved)return
+    if(n===a){b.classList.add('good');success(explain||'答对啦！答案是 '+a+'。')}
+    else{b.classList.add('bad');b.disabled=true;msg('再试一次吧！');$('#explain').textContent=current.hint;tune('soft');speak(again[voiceIndex++%again.length],190)}}
+   el.appendChild(b)
+ }
+}
+function msg(s){$('#msg').textContent=s}
+document.addEventListener('keydown',e=>{
+ if(mode!=='play'||solved||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!hasWords(current)||!/^[1-5]$/.test(e.key))return
+ document.querySelector('#answers [data-index="'+e.key+'"]')?.click()
+})
+
+
+function success(s){
+ if(solved)return
+ solved=true
+ compliment()
+ $('#explain').textContent=''
+ $('#msg').className='feedback success burst';msg('✓ '+s)
+ const last=step+1===quiz.tasks.length
+ if(!saved.progress)saved.progress={}
+ saved.progress[code()]=last?0:step+1
+ if(last){
+  wonSpot=u===frontier()&&!!medals[medalId(u)]&&!done[code()]&&score(u)+1===chapters[term][u].lessons.length
+  if(wonSpot)recordWin(u)
+  done[code()]=true
+ }
+ save()
+ $('#ctrl').innerHTML=btn(last?'领取星星 ★':'下一题　›','advance()','action')
+ document.querySelectorAll('#board button,#answers button').forEach(b=>b.disabled=true)
+ const next=$('#ctrl .action')
+ if(next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({block:'nearest'})
+}
+function advance(){
+ if(!solved||mode!=='play')return
+ if(++step<quiz.tasks.length){play();return}
+ finish(wonSpot,false)
+}
+function buttons(el,values,fun,cls='key'){
+ el.innerHTML=''
+ values.forEach((v,i)=>{const b=document.createElement('button');b.className=cls;b.textContent=v;b.onclick=()=>{if(!solved)fun(v,i,b)};el.appendChild(b)})
+}
+function pointerMove(b,drop,fn){
+ let start=null,ghost
+ b.onpointerdown=e=>{
+  if(solved||start)return
+  start=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)
+  ghost=b.cloneNode(true);ghost.disabled=true;ghost.style.cssText='position:fixed;pointer-events:none;z-index:5;opacity:.8;left:'+e.clientX+'px;top:'+e.clientY+'px;transform:translate(-50%,-50%)'
+  document.body.appendChild(ghost)
+ }
+ b.onpointermove=e=>{if(!start)return;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}
+ b.onpointercancel=()=>{start=null;ghost?.remove()}
+ b.onpointerup=e=>{
+  if(!start)return
+  ghost.remove()
+  const tap=Math.hypot(start[0]-e.clientX,start[1]-e.clientY)<12
+  start=null
+  const target=document.elementFromPoint(e.clientX,e.clientY)
+  if(!solved&&(tap||target?.closest(drop)))fn(tap?null:target.closest(drop))
+ }
+ b.onclick=e=>{if(!e.detail&&!solved)fn(null)}
+}
+function frame([a,b],minus){
+ const board=$('#board'),need=minus?b:10-a
+ let m=0,demo=false,removed=new Set()
+ $('#ctrl').insertAdjacentHTML('afterbegin','<button id="demo">看演示</button>')
+ $('#demo').onclick=()=>{speak(other[minus?4:3]);demo=true;m=0;removed.clear();$('#demo').disabled=true;$('#answers').innerHTML='';msg('');paint()}
+ function paint(){
+  const outer=minus?a-10:b-m
+  board.innerHTML=note(m<need?(minus?'点盘里的橙色珠子，拿走 '+b+' 颗':'点或拖动绿色珠子，把十格盘填满'):'看着珠子，选出得数。')+
+   html('frames',html('tray',repeat(10,i=>{
+    const filled=minus||i<a+m
+    const item=filled?'<i class="dot '+(!minus&&i>=a?'blue':'')+'"></i>':''
+    return '<button data-pos="'+i+'" class="slot '+(minus&&(demo?i>=10-m:removed.has(i))?'gone':'')+(!minus&&i>=a&&filled?' new':'')+'" aria-label="第'+(i+1)+'格">'+item+'</button>'
+   }))+html('pool',repeat(outer,()=>'<button class="berry" aria-label="绿色珠子"><i class="dot blue"></i></button>')))+
+   html('equation',minus?'10 − '+m+' ＋ '+outer+' ＝ ?':(a+m)+' ＋ '+outer+' ＝ ?')
+  if(demo){
+    board.querySelectorAll('button').forEach(b=>b.disabled=true)
+    const line=board.querySelector('.note')
+    line.textContent=m===need?(minus?'把剩下的两部分合起来。':'十格盘满了，看看外面还有几颗。'):(minus?'先从 10 里拿走 '+b+' 颗。':'还差 '+(need-m)+' 颗就满十了。')
+    if(m===need)board.querySelector('.equation').textContent=minus?(10-b)+' ＋ '+outer+' ＝ '+(a-b):'10 ＋ '+outer+' ＝ '+(10+outer)
+    demoTimer=setTimeout(()=>{if(m<need){m++;paint()}else{demo=false;m=0;paint();msg('轮到你了！');$('#demo').disabled=false}},m===need?2400:650)
+    return
+  }
+  if(m===need){speak(other[6]);answer(minus?a-b:a+b,undefined,minus?'10 − '+b+' ＝ '+(10-b)+'，再加 '+outer+'，得 '+(a-b)+'。':'先凑成 10，再加 '+outer+'，得 '+(10+outer)+'。');return}
+  if(minus)document.querySelectorAll('.slot:not(.gone)').forEach(t=>t.onclick=()=>{m++;removed.add(Number(t.dataset.pos));paint()})
+  else document.querySelectorAll('.berry').forEach(t=>pointerMove(t,'.tray',()=>{if(m<need){m++;paint()}}))
+ }
+ paint()
+}
+const activities={
+ trace(n){
+  const target={0:[6,8,18,16],1:[5,9,19,15],2:[7,19,15],4:[6,9,18,15]}[n]
+  const board=$('#board');board.innerHTML='<div style="width:240px;height:240px;position:relative"><canvas width="240" height="240"></canvas></div>'+note('沿虚线点顶点，再点起点围起来。')
+  const path=[],ctx=board.querySelector('canvas').getContext('2d'),pt=i=>[24+i%5*48,24+Math.floor(i/5)*48]
+  function line(ids,fill){
+   ctx.beginPath();ids.forEach(i=>ctx.lineTo(...pt(i)));ctx.lineWidth=4;ctx.setLineDash(fill?[]:[6,5]);ctx.strokeStyle=fill?'#107b6d':'#8bafca';ctx.stroke()
+  }
+  line(target.concat(target[0]),false)
+  for(const i of range(25)){
+    const [x,y]=pt(i),b=document.createElement('button');b.setAttribute('aria-label','点'+i);b.style.cssText='position:absolute;left:'+(x-21)+'px;top:'+(y-21)+'px;width:42px;height:42px;background:transparent;padding:0;color:#285777;font-size:25px';b.textContent='•';board.firstChild.append(b)
+    b.onclick=()=>{
+     const k=target.indexOf(i),last=target.indexOf(path.at(-1)),diff=Math.abs(k-last)
+     if(k===-1||(path.length&&diff!==1&&diff!==target.length-1)||(path.includes(i)&&!(path.length===target.length&&i===path[0]))){msg('找一找虚线的下一个拐角。');return}
+     path.push(i);b.style.color='#f1741e';line(path,true);msg('')
+     if(path.length===target.length+1)success('你围出了'+names[n]+'，它有 '+target.length+' 条边。')
+    }
+  }
+ },
+ ten:d=>frame(d,false),take:d=>frame(d,true),
+ count(n){
+  $('#board').innerHTML=html('items',repeat(n,()=>'<button class="tile" aria-label="数苹果">'+art(1)+'</button>'))+note('每个苹果点一次')
+  let j=0;document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{b.classList.add('tapped');b.disabled=true;$('.note').textContent='已经数到 '+(++j);b.dataset.count=j;if(j===n){speak(other[5]);answer(n)}})
+ },
+ order([n,k,rev]){
+  $('#board').innerHTML='<div class="items ordered" style="--n:'+n+'">'+repeat(n,()=>'<button class="tile" aria-label="苹果">'+art(1)+'</button>')+'</div>'+note(rev?'← 从右数':'从左数 →')
+  document.querySelectorAll('.tile').forEach((b,i)=>{const place=rev?n-i:i+1;b.onclick=()=>{if(place===k){b.classList.add('good');success('找到了！从'+(rev?'右':'左')+'数第 '+k+' 个。')}else{msg('你点的是第 '+place+' 个，再数一数。')}}})
+ },
+ split([n,p]){
+  let x=0
+  function draw(){
+   $('#board').innerHTML=html('frames',html('pool left',repeat(x,()=>'<button class="berry" aria-label="移到右边"><i class="dot"></i></button>'))+'<b>｜</b>'+html('pool right',repeat(n-x,()=>'<button class="berry" aria-label="移到左边"><i class="dot blue"></i></button>')))+note('左边 '+x+' 颗，右边有几颗？')
+   document.querySelectorAll('.berry').forEach(b=>b.onclick=()=>{x+=b.closest('.left')?-1:1;draw()})
+   $('#answers').innerHTML=''
+   if(x===p)answer(n-p,undefined,n+' 分成 '+p+' 和 '+(n-p)+'。')
+  }
+  draw()
+ },
+ beads(n){
+  let digits=[0,0,0]
+  function paint(){
+   $('#board').innerHTML=html('beads',digits.map((d,i)=>'<div class="pole '+(i===1?'ten':'')+'"><b>'+['百位','十位','个位'][i]+'</b>'+html('rod',repeat(d,()=>'<i class="bead"></i>'))+'<b>'+d+'</b>'+html('row','<button class="key" aria-label="减一">−</button><button class="key" aria-label="加一">＋</button>')+'</div>').join(''))
+   document.querySelectorAll('.pole button').forEach((b,i)=>b.onclick=()=>{const k=Math.floor(i/2);digits[k]=Math.min(k?9:1,Math.max(0,digits[k]+(i%2?1:-1)));paint()})
+  }
+  paint()
+  buttons($('#answers'),['摆好了'],()=>{const v=digits[0]*100+digits[1]*10+digits[2];if(v===n)success('正好是 '+n+'！');else msg('现在是 '+v+'，再检查一下每个数位。')},'action')
+ },
+ write(n){
+  $('#board').innerHTML='<canvas class="diagram" width="450" height="164"></canvas>'+note('写好后，和范字比一比。')
+  const c=$('canvas'),ctx=c.getContext('2d'),s=String(n)
+  let drawn=new Set(),prev=null
+  function draw(){
+   ctx.clearRect(0,0,c.width,c.height);ctx.lineWidth=2;ctx.strokeStyle='#b7cad6';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 118px Arial'
+   for(let i=0;i<s.length;i++){
+    const x=225+(i-s.length/2)*146
+    ctx.strokeRect(x,9,146,146);ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(x+73,9);ctx.lineTo(x+73,155);ctx.moveTo(x,82);ctx.lineTo(x+146,82);ctx.stroke();ctx.setLineDash([])
+    ctx.fillStyle='#ccdae3';ctx.fillText(s[i],x+73,88)
+   }
+  }
+  draw()
+  const coords=e=>{let r=c.getBoundingClientRect();return [(e.clientX-r.left)*450/r.width,(e.clientY-r.top)*164/r.height]}
+  c.onpointerdown=e=>{if(!solved){c.setPointerCapture(e.pointerId);prev=coords(e)}}
+  c.onpointermove=e=>{
+   if(!prev||solved)return
+   let [x,y]=coords(e);ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(x,y);ctx.strokeStyle='#078976';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();prev=[x,y]
+   if(y>8&&y<156)drawn.add(Math.floor((x-225)/146+s.length/2))
+  }
+  c.onpointerup=c.onpointercancel=()=>prev=null
+  buttons($('#answers'),['对照好了'],()=>{if(range(s.length).every(i=>drawn.has(i)))success('范字是 '+s+'，读作'+word(n)+'。');else msg('请在每个有数字的格子里写一写。')},'action')
+ },
+ column([a,b]){
+  const sum=a+b
+  let stage=0,result='???'.slice(0,Math.max(2,String(sum).length))
+  let carry=b>=0?a%10+b%10>=10:a%10<(-b)%10
+  const marker=b>0?'进':'退'
+  const board=$('#board')
+  function display(){
+   board.innerHTML='<div class="colmath"><div>'+a+'</div><div>'+(b>0?'＋':'−')+String(Math.abs(b)).padStart(2)+'</div><div>'+result+'</div></div>'+note(stage===1&&carry?'要向十位'+marker+'几？':(stage>=2&&carry?'已'+marker+' 1，':'')+'请填'+(stage===0?'个位':stage===3?'百位':'十位'))
+  }
+  display()
+  buttons($('#answers'),range(10),v=>{
+    let idx=stage===0?0:stage===3?2:1
+    const expected=stage===1?1:Math.floor(sum/(10**idx))%10
+    if(v!==expected){msg(stage===1?'想一想，一个十能换多少个一？':'再算一遍这一列。');showHint();return}
+    if(stage!==1)result=result.slice(0,-idx-1)+v+(idx?result.slice(-idx):'')
+    if(stage===0)stage=carry?1:2;else stage++
+    display();msg('')
+    if(!result.includes('?')){board.querySelector('.note').textContent='竖式完成';board.querySelector('.colmath div:last-child').textContent=sum;success(a+(b>0?' ＋ ':' − ')+Math.abs(b)+' ＝ '+sum)}
+  })
+ },
+ cash(cost){
+  const values=[1000,500,100,50,10,5,2,1].filter(x=>x<=cost&&(cost%10!==0||x>=10)&&(cost%100!==0||x>=100))
+  const money=x=>[Math.floor(x/100)?Math.floor(x/100)+'元':'',Math.floor(x%100/10)?Math.floor(x%100/10)+'角':'',x%10?x%10+'分':''].join('')||'0元'
+  let pocket=[]
+  function draw(){
+   $('#board').innerHTML=(current.title.includes('书价')?sticker(6):current.title.includes('本子')||current.title.includes('彩笔')?art(12):'')+note('点面额选钱，再点一次钱袋里的钱可以取回')+html('chips bank','')+html('equation','钱袋里有 '+money(pocket.reduce((a,b)=>a+b,0)))+html('chips bag','')
+   buttons($('.bank'),values.map(money),(_,i)=>{pocket.push(values[i]);draw()},'cash')
+   buttons($('.bag'),pocket.map(money),(_,i)=>{pocket.splice(i,1);draw()},'key')
+  }
+  draw()
+  buttons($('#answers'),['确认金额'],()=>{const v=pocket.reduce((a,b)=>a+b,0);if(v===cost)success('正好是 '+money(cost)+'。');else msg(v>cost?'多了，点钱袋里的钱取回一些。':'还差一些，再添一点。')},'action')
+ },
+ puzzle(wide){
+  const n=wide?4:2,taken=new Set()
+  $('#board').innerHTML='<div class="slots" style="display:flex"></div><div class="chips pieces"></div>'+note('点一块，再点它的位置。也可以直接拖过去。')
+  let selected=null
+  for(let i=0;i<n;i++){
+    if(i%2===0)$('.slots').insertAdjacentHTML('beforeend','<div style="position:relative;width:112px;height:112px;background:white"></div>')
+    const clip=i%2?'polygon(100% 0,100% 100%,0 100%)':'polygon(0 0,100% 0,0 100%)'
+    const dest=document.createElement('button');dest.className='dest';dest.dataset.dir=i%2;dest.setAttribute('aria-label','空位'+(i+1));dest.style.cssText='position:absolute;inset:1px;clip-path:'+clip+';background:'+(i%2?'#cfe2ec':'#dfecf2')+';border-radius:0'
+    $('.slots').lastElementChild.append(dest)
+    dest.onclick=()=>{if(selected)place(selected,dest);else msg('先点下面的一块三角形。')}
+  }
+  function place(b,d){
+   if(!d||taken.has(d)||b.disabled)return
+   if(b.dataset.dir!==d.dataset.dir){msg('转角的方向不同，换一个位置。');return}
+   d.style.background=b.style.background;taken.add(d);b.disabled=true;b.style.opacity=.12;selected=null;msg('')
+   if(taken.size===n)success('拼好啦！'+n+' 个三角形拼成了'+(wide?'长方形':'正方形')+'。')
+  }
+  for(const i of shuffle(range(n))){
+   const b=document.createElement('button');b.className='piece';b.setAttribute('aria-label','三角形'+(i+1));b.dataset.dir=i%2;b.style.cssText='height:65px;width:65px;border-radius:0;touch-action:none;background:'+['#fb9842','#11ae9b','#628bd9','#e66679'][i]+';clip-path:'+document.querySelectorAll('.dest')[i].style.clipPath
+   $('.pieces').append(b)
+   pointerMove(b,'.dest',d=>{if(d)place(b,d);else{selected=b;document.querySelectorAll('.piece').forEach(x=>x.style.filter=x===b?'brightness(.65)':'');msg('现在点上面对应的空位。')}})
+  }
+ },
+ cube([w,d,h]){
+  $('#board').innerHTML='<canvas class="diagram" width="390" height="244"></canvas><div class="tools"></div>'+note('试着转动积木，再分层数一数。')
+  let tilt=.61,top=false,apart=false
+  const c=$('canvas')
+  function paint(){drawBlocks(c,w,d,h,tilt,top,apart)}
+  buttons($('#board .tools'),['转一转','从上看','分层看'],(v,i,b)=>{
+    if(i===0){tilt+=Math.PI/4;top=false}
+    if(i===1){top=!top;if(top)apart=false}
+    if(i===2){apart=!apart;top=false}
+    let bs=$('#board .tools').children;bs[1].classList.toggle('good',top);bs[2].classList.toggle('good',apart);bs[2].textContent=apart?'合起来':'分层看';paint()
+  },'soft')
+  paint()
+  answer(w*d*h,undefined,'每层 '+w*d+' 块，共 '+h+' 层，一共 '+w*d*h+' 块。')
+ }
+}
+
+
+function poly(ctx,points,fill){
+ ctx.fillStyle=fill;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath()
+ for(let [x,y] of points)ctx.lineTo(x,y)
+ ctx.closePath();ctx.fill();ctx.stroke()
+}
+function drawBlocks(c,w,d,h,angle,top,apart){
+ const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height)
+ const ca=Math.cos(angle),sa=Math.sin(angle),s=top?1:.48,v=top?0:Math.sqrt(1-s*s)
+ const height=h+(apart?(h-1)*1.2:0)
+ const scale=Math.min((c.width-22)/(w*Math.abs(ca)+d*Math.abs(sa)),(c.height-14)/((w*Math.abs(sa)+d*Math.abs(ca))*s+height*v))
+ const project=([x,y,z])=>[c.width/2+((x-w/2)*ca-(y-d/2)*sa)*scale,c.height/2+(((x-w/2)*sa+(y-d/2)*ca)*s-(z-height/2)*v)*scale]
+ const list=[]
+ for(let z=0;z<h;z++)for(let x=0;x<w;x++)for(let y=0;y<d;y++)list.push({x,y,z})
+ list.sort((a,b)=>a.z-b.z||(a.x-b.x)*sa+(a.y-b.y)*ca)
+ for(let {x,y,z} of list){
+  const bottom=z*(apart?2.2:1),up=bottom+1
+  const X=x+(sa>=0?1:0),Y=y+(ca>=0?1:0)
+  const colors=z?['#e07829','#f4a137','#ffcf6d']:['#16897d','#2cb9a4','#86decd']
+  if(!top){
+   poly(g,[[X,y,bottom],[X,y+1,bottom],[X,y+1,up],[X,y,up]].map(project),colors[0])
+   poly(g,[[x,Y,bottom],[x+1,Y,bottom],[x+1,Y,up],[x,Y,up]].map(project),colors[1])
+  }
+  poly(g,[[x,y,up],[x+1,y,up],[x+1,y+1,up],[x,y+1,up]].map(project),colors[2])
+ }
+}
+function drawSolid(c,n){
+ const g=c.getContext('2d')
+ if(n===solids[0]||n===solids[1]){drawBlocks(c,1,1,1,.63,false,false);if(n===solids[1])c.style.transform='scaleY(.56)';return}
+ const gradient=g.createRadialGradient(80,38,5,105,76,76)
+ gradient.addColorStop(0,'#ffdf93');gradient.addColorStop(1,'#ec751b');g.fillStyle=gradient
+ if(n==='球'){g.beginPath();g.arc(105,71,60,0,2*Math.PI);g.fill()}
+ else{g.fillRect(56,27,98,90);g.beginPath();g.ellipse(105,117,49,19,0,0,Math.PI);g.fill();g.fillStyle='#ffd47e';g.beginPath();g.ellipse(105,27,49,19,0,0,Math.PI*2);g.fill()}
+}
+function tangram(c){
+ const g=c.getContext('2d')
+ const pieces=[[[0,0],[200,0],[100,100]],[[0,0],[100,100],[0,200]],[[200,0],[200,100],[150,50]],[[150,50],[200,100],[150,150],[100,100]],[[200,100],[200,200],[100,200]],[[100,100],[150,150],[50,150]],[[50,150],[150,150],[100,200],[0,200]]]
+ g.translate(5,5);pieces.forEach((p,i)=>poly(g,p,['#ef7861','#27ac9b','#f6c537','#7285ce','#ec9848','#6eb84c','#ae70c5'][i]))
+}
+home()
+</script></body></html>

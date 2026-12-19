@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e5f9fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小狐数学岛">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./fox180.png">
+<link rel="icon" href="./fox192.png">
+<link rel="manifest" href="./app.webmanifest">
+<title>小狐数学岛</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.6 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;margin:0;color:#183b57;background:linear-gradient(#d6f5ff 0%,#f5fcfa 72%,#d7f5db);min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:16px}
+main{background:#fff;padding:0 24px 24px;width:min(100%,470px);border-radius:30px;box-shadow:0 8px 0 #0d715a19,0 20px 50px #1b69751c;text-align:center;overflow:hidden}
+.banner{margin:0 -24px 0;height:clamp(112px,20vh,188px);background:linear-gradient(0deg,#1531472b,transparent),url(./b2f2b2279698f124d1.webp) center 64%/cover}
+img{width:92px;height:92px;border-radius:23%;border:4px solid white;box-shadow:0 4px 10px #173e5d29;margin:-49px auto 4px;display:block}
+h1{font-size:29px;margin:4px 0 0;color:#114967}p{margin:2px 0 14px;color:#427078;font-size:15px}h2{font-size:19px;text-align:left;margin:0 0 8px;color:#057b67}
+ol{text-align:left;margin:0 0 12px;padding:0;list-style:none;counter-reset:steps}li{position:relative;padding:5px 0 5px 35px;counter-increment:steps}li:before{content:counter(steps);position:absolute;top:6px;left:0;color:#087a67;background:#ddf7ef;line-height:25px;width:25px;text-align:center;border-radius:50%;font-weight:700;font-size:15px}
+small{color:#567482;font-size:14px;display:block;margin-top:13px}
+button{font:inherit;font-weight:bold;color:white;background:#05816e;border:none;padding:11px;border-radius:18px;box-shadow:0 4px #00594a;width:100%;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px);box-shadow:0 2px #00594a}
+progress{width:100%;height:21px;accent-color:#08836e;margin:7px 0 0}progress::-webkit-progress-bar{background:#dcf3ee;border-radius:20px}progress::-webkit-progress-value{background:#07a489;border-radius:20px}
+#busy{padding:15px 0}#status{font-size:19px;font-weight:bold;color:#087864}svg{vertical-align:-3px;color:#0971cf}#wx{padding:12px;color:#874413;background:#fff1d1;border-radius:15px;line-height:1.55;text-align:left}
+</style></head>
+<body><main><div class="banner"></div><img alt="" src="./fox180.png"><h1>小狐数学岛</h1>
+<p>一年级 · 上下册 　|　 15 站 · 97 关</p>
+<div id="install" hidden>
+<p id="wx" hidden>请先点微信右上角的「···」，选择在浏览器中打开，再用 Safari 添加图标。</p>
+<h2>把小狐狸放到主屏幕</h2>
+<ol><li>在 Safari 里点 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H3v13h18V9h-3M12 15V2M7 7l5-5 5 5"/></svg> <b>分享</b>。如果没看到，先点「···」。</li>
+<li>选<b>「添加到主屏幕」</b>，如果有「作为网页 App 打开」，请保持开启，再点「添加」。</li>
+<li>回到主屏幕，点<b>小狐狸图标</b>。第一次联网打开，等小岛出现。</li></ol>
+<button id="trial">先在浏览器里玩</button><small>进度跟着当前设备和打开方式保存</small>
+</div>
+<div hidden id="busy" role="status" aria-live="polite"><div id="status">正在准备小岛…</div><progress value="0" max="100"></progress><small id="detail">第一次需要联网，约 30 MB。请保持页面打开。</small></div>
+<button id="retry" hidden>继续下载</button>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const installed=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches
+el('wx').hidden=!/MicroMessenger/i.test(navigator.userAgent)
+const files=["index.html", "44e3411cb9d112b518.webp", "58befd3d05d384ebb6.webp", "b2f2b2279698f124d1.webp", "0302c1858f08db16d5.webp", "061494db442bb4837d.webp", "7fa7293892a96dde4b.webp", "89b2c75f2bbe05c069.webp", "b7d45a413799f98563.webp", "39e64c3ef0790e1a94.webp", "voice00.bin", "voice01.bin", "voice02.bin", "voice03.bin", "voice04.bin", "voice05.bin", "voice06.bin", "voice07.bin", "voice08.bin", "voice09.bin", "voice10.bin", "voice11.bin", "voice12.bin", "voice13.bin", "voice14.bin", "voice15.bin", "voice16.bin", "voice17.bin", "voice18.bin", "voice19.bin", "play.html", "fox180.png", "fox192.png", "fox512.png", "app.webmanifest"]
+const cacheName='xiaohu-g1-e5e5da351e'
+async function launch(){
+ el('install').hidden=true
+ el('busy').hidden=false
+ el('retry').hidden=true
+ el('detail').textContent='第一次需要联网，约 30 MB。请保持页面打开。'
+ if(!('serviceWorker' in navigator&&'caches' in window)){location.replace('./play.html');return}
+ try{
+  if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register('./sw.js')
+  await navigator.serviceWorker.ready
+  if(!navigator.serviceWorker.controller)await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('等待离线模式超时')),12000)
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve()},{once:true})
+  })
+  const cache=await caches.open(cacheName)
+  const known=new Set((await cache.keys()).map(r=>r.url))
+  const pending=files.filter(f=>!known.has(new URL(f,location.href).href))
+  const setProgress=()=>{
+    const pct=Math.floor(100*complete/files.length)
+    document.querySelector('progress').value=pct
+    el('status').textContent=pct===100?'小岛准备好啦！':'正在准备小岛 '+pct+'%'
+  }
+  let complete=files.length-pending.length
+  setProgress()
+  let failed=false
+  async function load(){
+   while(!failed&&pending.length){
+    let f=pending.shift()
+    try{
+     const res=await fetch(f,{signal:AbortSignal.timeout?.(60000)})
+     if(!res.ok)throw Error(res.status)
+     await cache.put(f,res)
+     complete++;setProgress()
+    }catch{failed=true}
+   }
+  }
+  await Promise.all([load(),load(),load(),load()])
+  if(failed)throw Error('下载中断')
+  location.replace('./play.html')
+ }catch{
+  el('status').textContent='小岛还没准备好'
+  el('detail').textContent='请检查网络和可用空间。已存好的内容会保留。'
+  el('retry').hidden=false
+ }
+}
+el('trial').onclick=el('retry').onclick=launch
+if(installed)launch()
+else el('install').hidden=false
+</script></body></html>
